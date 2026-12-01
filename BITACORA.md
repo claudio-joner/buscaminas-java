@@ -131,14 +131,35 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - `mvn clean test`: 74 tests, 0 fallos, `BUILD SUCCESS`.
 - Al cambiar la firma de `descubrirCelda` cambia el `serialVersionUID` de `Tablero`: los `partida.dat` guardados antes de este cambio ya no se pueden recuperar.
 
+## Sesión 2026-12-01
+
+### 19. Pull request #14
+- La PR de T-003 está mergeada en `main` (`8dba9ae`).
+
+### 20. T-004: celdas descubiertas por jugador
+- Rama `feature/T-004-celdas-por-jugador`.
+- Nuevo método `Tablero.contarCeldasDescubiertas()` (celdas sin mina abiertas); `ganoJugador()` lo reutiliza.
+- `Juego` suma al jugador, con `sumarCeldaDescubiertas()`, las celdas que abre en cada jugada, incluidas las abiertas en cadena. Una jugada inválida o una mina no suman.
+- El conteo todavía no se muestra en pantalla.
+- Se fijó el `serialVersionUID` de `Tablero` al valor que ya tenía, comprobado con `serialver`, para que agregar el método no impida recuperar los `partida.dat`. No se probó con un archivo guardado antes del cambio.
+- En una partida guardada antes de este cambio, las celdas ya abiertas no se atribuyen a ningún jugador.
+- Tests nuevos en `JuegoJugadaTest`. `mvn clean test`: 79 tests, 0 fallos, `BUILD SUCCESS`.
+
+### 21. Pedidos nuevos del usuario
+- Tener los tests en una rama para tests y seguir Git Flow y sus buenas prácticas (T-027).
+- Autoguardado, porque cerrar el programa sin guardar pierde las jugadas (T-026).
+- Se agregaron como tareas; no se cambiaron ramas ni se implementó el autoguardado.
+
 ## Estado actual
-- Rama actual: `feature/T-003-jugada-invalida`.
-- `origin/main` en `4da2a40`.
-- Tareas hechas: T-001, T-002, T-003, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022, T-024 y T-025.
-- Pendientes: T-004 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- Rama actual: `feature/T-004-celdas-por-jugador`, con T-004 en commits locales sin subir.
+- `origin/main` en `8dba9ae`.
+- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022, T-024 y T-025.
+- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021, T-023, T-026 y T-027.
 
 ## Próximos pasos sugeridos
-- Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
-- Implementar T-004 y T-012, en ese orden.
+- Definir el esquema de ramas de T-027 antes de abrir la PR de T-004.
+- Decidir cada cuánto autoguarda T-026.
+- Implementar T-012, que ya tiene T-004 resuelta.
 - Hacer T-017, que ya no depende de otras decisiones.
 - Decidir T-005 y T-006, de las que dependen T-021 y T-023.
+- Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.

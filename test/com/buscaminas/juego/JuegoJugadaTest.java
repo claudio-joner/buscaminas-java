@@ -79,6 +79,62 @@ class JuegoJugadaTest {
         assertEquals(0, juego.getIndiceTurnoActual());
     }
 
+    // ---- T-004: celdas descubiertas por jugador ----
+
+    @Test
+    void cadaJugadorSumaLasCeldasQueAbre() {
+        // (1,3) y (1,4) tienen número: cada una abre solo esa celda.
+        teclear("1", "1", "3", "1", "1", "4", "1", "1", "5", "3");
+        juego.iniciar();
+
+        assertEquals(2, celdasDe(0));
+        assertEquals(1, celdasDe(1));
+    }
+
+    @Test
+    void lasCeldasAbiertasEnCadenaSeSumanAlJugadorQueJugo() {
+        // (4,4) vale 0 y abre en cadena las 54 celdas sin mina, con lo que gana.
+        teclear("1", "4", "4");
+        juego.iniciar();
+
+        assertTrue(texto().contains("GANASTE"));
+        assertEquals(54, celdasDe(0));
+        assertEquals(0, celdasDe(1));
+    }
+
+    @Test
+    void unaCadenaNoVuelveAContarCeldasYaAbiertas() {
+        // El jugador 1 abre (1,3); la cadena del 2 abre las 53 restantes.
+        teclear("1", "1", "3", "1", "4", "4");
+        juego.iniciar();
+
+        assertEquals(1, celdasDe(0));
+        assertEquals(53, celdasDe(1));
+    }
+
+    @Test
+    void unaJugadaInvalidaNoSumaCeldas() {
+        // El jugador 2 repite la celda del 1 y después elige una fuera del tablero.
+        teclear("1", "1", "3", "1", "1", "3", "1", "8", "0", "3");
+        juego.iniciar();
+
+        assertEquals(1, celdasDe(0));
+        assertEquals(0, celdasDe(1));
+    }
+
+    @Test
+    void descubrirUnaMinaNoSumaCeldas() {
+        teclear("1", "0", "0");
+        juego.iniciar();
+
+        assertEquals(0, celdasDe(0));
+        assertEquals(0, celdasDe(1));
+    }
+
+    private int celdasDe(int indice) {
+        return juego.getJugadores().get(indice).getCeldasDescubiertas();
+    }
+
     /** Números de jugador de cada mensaje "Turno del jugador N", en orden de aparición. */
     private List<String> turnosMostrados() {
         return Pattern.compile("Turno del jugador (\\d+)").matcher(texto())
