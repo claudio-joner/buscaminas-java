@@ -176,16 +176,36 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
   - `b053e25` Agregar tests del autoguardado (T-026)
 - T-026 y T-027 quedan hechas.
 
+### 26. Pull requests #15 y #16
+- #15 (T-004) y #16 (T-026 y T-027) se mergearon en `dev`, en ese orden. `dev` quedó en `669f78f`, con 91 tests y 0 fallos.
+
+### 27. Release v0.3
+- Rama `release/v0.3`, creada desde `dev`.
+- `pom.xml`: la versión pasa de `1.0-SNAPSHOT` a `0.3`.
+- `mvn clean test`: 91 tests, 0 fallos, `BUILD SUCCESS`.
+- Los comandos de compilación del README funcionan en bash y PowerShell, y el código compila con `--release 15`.
+- Pruebas con el programa real, con entrada automatizada:
+  - Se recupera el autoguardado después de matar el proceso.
+  - Con partida guardada y autoguardado, el menú pregunta y cada opción carga el archivo que corresponde.
+  - Se recupera una partida guardada con `main` (`8dba9ae`).
+- Una partida guardada con `v0.2` no se puede recuperar: el programa muestra el error y vuelve al menú.
+- No se probó a mano cerrando la ventana de la consola.
+
+### 28. Publicación de v0.3
+- La PR #17 (`release/v0.3`) se mergeó en `main` (`c256d9b`).
+- Se creó la etiqueta anotada `v0.3` sobre `c256d9b` y se subió a `origin`.
+
 ## Estado actual
-- Rama actual: `feature/T-026-autoguardado`.
-- `origin/dev` y `origin/main` en `8dba9ae`.
-- Falta abrir las PR de `feature/T-004-celdas-por-jugador` y `feature/T-026-autoguardado` contra `dev`.
+- Rama actual: `release/v0.3`.
+- `origin/main` en `c256d9b`, etiquetado `v0.3`.
+- Falta integrar `release/v0.3` en `dev`.
 - Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
 - Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
-- Abrir y mergear las PR contra `dev`, primero la de T-004 y después la de T-026 (incluye T-027).
+- Mergear la PR de `release/v0.3` contra `dev`.
+- Después del merge, borrar en local y en el remoto las ramas ya integradas: `feature/junit-setup`, `feature/turnos`, `feature/T-003-jugada-invalida`, `feature/T-004-celdas-por-jugador`, `feature/T-026-autoguardado` y `release/v0.3`. Se conservan `main`, `dev` y `master`.
+- Probar a mano el autoguardado, cerrando la consola en medio de una partida.
 - Implementar T-012, que ya tiene T-004 resuelta.
 - Hacer T-017, que ya no depende de otras decisiones.
 - Decidir T-005 y T-006, de las que dependen T-021 y T-023.
-- Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
