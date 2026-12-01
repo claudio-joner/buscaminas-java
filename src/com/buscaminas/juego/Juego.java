@@ -9,11 +9,16 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Juego implements Serializable {
+    // Valor fijado para que se sigan pudiendo recuperar las partidas guardadas.
+    private static final long serialVersionUID = -8831331546147812356L;
+
     private Tablero tablero;
     private boolean jugando ;
     private transient Scanner teclado;
     private List<Jugador> jugadores;
     private int indiceTurnoActual;
+    /** Indica que el autoguardado que hay en disco es de esta partida. */
+    private transient boolean autoguardada;
 
 
     //SETTERS and GETTERS
@@ -32,6 +37,10 @@ public class Juego implements Serializable {
 
     public void setIndiceTurnoActual(int indiceTurnoActual) {
         this.indiceTurnoActual = indiceTurnoActual;
+    }
+
+    public void setAutoguardada(boolean autoguardada) {
+        this.autoguardada = autoguardada;
     }
 
     public List<Jugador> getJugadores() {
@@ -154,6 +163,8 @@ public class Juego implements Serializable {
             return;
         }
 
+        int descubiertasAntes = tablero.contarCeldasDescubiertas();
+
         ResultadoJugada resultado = tablero.descubrirCelda(fila,columna);
 
         if (resultado == ResultadoJugada.INVALIDA){
@@ -165,17 +176,44 @@ public class Juego implements Serializable {
             tablero.mostrar();
             System.out.println("\nMensaje: BOOM... PERDISTE.");
             setJugando(false);
+            descartarAutoguardado();
             return;
         }
+
+        sumarCeldas(jugador, tablero.contarCeldasDescubiertas() - descubiertasAntes);
 
         if(tablero.ganoJugador()){
             tablero.mostrar();
             System.out.println("\nMensaje: GANASTE");
             setJugando(false);
+            descartarAutoguardado();
         }
 
         if(getJugando()){
             cambiarTurno();
+            // Después de cambiar el turno, para que al recuperar siga el jugador que corresponde.
+            autoguardar();
+        }
+    }
+
+    private void autoguardar(){
+        if (new GestorPartidas().autoguardar(this)) {
+            autoguardada = true;
+        }
+    }
+
+    /** Borra el autoguardado de una partida terminada, sin tocar el de otra partida. */
+    private void descartarAutoguardado(){
+        if (autoguardada) {
+            new GestorPartidas().borrarAutoguardado();
+            autoguardada = false;
+        }
+    }
+
+    /** Anota al jugador las celdas que abrió, incluidas las abiertas en cadena. */
+    private void sumarCeldas(Jugador jugador, int cantidad){
+        for (int i = 0; i < cantidad; i++) {
+            jugador.sumarCeldaDescubiertas();
         }
     }
 

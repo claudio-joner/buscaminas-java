@@ -1,45 +1,24 @@
 package com.buscaminas.persistencia;
 
+import com.buscaminas.RespaldoDePartidas;
 import com.buscaminas.juego.Celda;
 import com.buscaminas.juego.Juego;
 import com.buscaminas.juego.Tablero;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.reflect.Field;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** GestorPartidas usa "partida.dat" en el directorio actual: se respalda y restaura para no pisar una partida real. */
+@ExtendWith(RespaldoDePartidas.class)
 class GestorPartidasTest {
 
-    private static final Path ARCHIVO = Path.of("partida.dat");
-    private static final Path RESPALDO = Path.of("partida.dat.test-bak");
-
     private final GestorPartidas gestor = new GestorPartidas();
-
-    @BeforeEach
-    void respaldar() throws Exception {
-        if (Files.exists(ARCHIVO)) {
-            Files.move(ARCHIVO, RESPALDO, StandardCopyOption.REPLACE_EXISTING);
-        }
-    }
-
-    @AfterEach
-    void restaurar() throws Exception {
-        Files.deleteIfExists(ARCHIVO);
-        if (Files.exists(RESPALDO)) {
-            Files.move(RESPALDO, ARCHIVO);
-        }
-    }
 
     @Test
     void recuperarDevuelveNullSiNoExisteElArchivo() {

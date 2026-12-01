@@ -9,7 +9,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-001 | Hecha | Implementar recuperación de partida guardada |
 | T-002 | Hecha | Agregar un README con descripción, cómo compilar/ejecutar y reglas del juego |
 | T-003 | Hecha | Distinguir jugada inválida de jugada válida en `descubrirCelda` (devolver `INVALIDA`, `SEGURA` o `MINA`) para no consumir turno ni cambiar de jugador por una celda ya abierta |
-| T-004 | Pendiente | Usar `sumarCeldaDescubiertas()` desde `Juego` para llevar el conteo por jugador, o eliminar el contador |
+| T-004 | Hecha | Usar `sumarCeldaDescubiertas()` desde `Juego` para llevar el conteo por jugador, o eliminar el contador |
 | T-005 | Pendiente | Validar la entrada por consola (`nextInt()` falla con texto) en menús y en `JugadorHumano` |
 | T-006 | Pendiente | Compartir un único `Scanner` en lugar de varios sobre `System.in` |
 | T-007 | Pendiente | Preguntar si guardar al salir de una partida |
@@ -31,3 +31,5 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-023 | Pendiente | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
 | T-024 | Hecha | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
 | T-025 | Hecha | Analizar el modo Jugador vs CPU y elegir el modo de juego (cómo juega la CPU y quién gana), antes de implementar T-012 |
+| T-026 | Hecha | Autoguardar la partida después de cada jugada válida, en un archivo aparte de `partida.dat`, para no perder jugadas si se cierra el programa sin guardar |
+| T-027 | Hecha | Adoptar Git Flow: `main`, `dev` como integración y ramas `feature/`, `test/`, `release/` y `hotfix/` (esquema en el README) |

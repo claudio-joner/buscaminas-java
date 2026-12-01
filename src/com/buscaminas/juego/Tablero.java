@@ -5,6 +5,9 @@ import java.io.Serializable;
 import java.util.Random;
 
 public class Tablero implements Serializable {
+    // Valor fijado para que se sigan pudiendo recuperar las partidas guardadas.
+    private static final long serialVersionUID = 1134790075867591306L;
+
     private Celda[][] tablero;
     public static final int FILAS = 8;
     public static final int COLUMNAS = 8;
@@ -133,6 +136,11 @@ public class Tablero implements Serializable {
     }
 
     public boolean ganoJugador(){
+        return contarCeldasDescubiertas() == (FILAS * COLUMNAS - CANT_MINAS);
+    }
+
+    /** Cantidad de celdas sin mina que están descubiertas. */
+    public int contarCeldasDescubiertas(){
         int descubiertas = 0;
         for (int fila = 0; fila < FILAS; fila++) {
             for (int columna = 0; columna < COLUMNAS; columna++) {
@@ -143,7 +151,7 @@ public class Tablero implements Serializable {
             }
 
         }
-        return descubiertas ==(FILAS * COLUMNAS - CANT_MINAS);
+        return descubiertas;
     }
 
     public void revelarMinas(){

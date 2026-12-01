@@ -131,14 +131,77 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - `mvn clean test`: 74 tests, 0 fallos, `BUILD SUCCESS`.
 - Al cambiar la firma de `descubrirCelda` cambia el `serialVersionUID` de `Tablero`: los `partida.dat` guardados antes de este cambio ya no se pueden recuperar.
 
+## Sesión 2026-12-01
+
+### 19. Pull request #14
+- La PR de T-003 está mergeada en `main` (`8dba9ae`).
+
+### 20. T-004: celdas descubiertas por jugador
+- Rama `feature/T-004-celdas-por-jugador`.
+- Nuevo método `Tablero.contarCeldasDescubiertas()` (celdas sin mina abiertas); `ganoJugador()` lo reutiliza.
+- `Juego` suma al jugador, con `sumarCeldaDescubiertas()`, las celdas que abre en cada jugada, incluidas las abiertas en cadena. Una jugada inválida o una mina no suman.
+- El conteo todavía no se muestra en pantalla.
+- Se fijó el `serialVersionUID` de `Tablero` al valor que ya tenía, comprobado con `serialver`, para que agregar el método no impida recuperar los `partida.dat`. No se probó con un archivo guardado antes del cambio.
+- En una partida guardada antes de este cambio, las celdas ya abiertas no se atribuyen a ningún jugador.
+- Tests nuevos en `JuegoJugadaTest`. `mvn clean test`: 79 tests, 0 fallos, `BUILD SUCCESS`.
+
+### 21. Pedidos nuevos del usuario
+- Tener los tests en una rama para tests y seguir Git Flow y sus buenas prácticas (T-027).
+- Autoguardado, porque cerrar el programa sin guardar pierde las jugadas (T-026).
+- Se agregaron como tareas; no se cambiaron ramas ni se implementó el autoguardado.
+
+### 22. Decisiones del usuario
+- T-027: se usa el esquema de ramas propuesto (`main`, `dev`, `feature/`, `test/`, `release/`, `hotfix/`).
+- T-026: se autoguarda después de cada jugada.
+
+### 23. T-027: Git Flow
+- La rama local `dev` se adelantó hasta `origin/main` (`8dba9ae`). `origin/dev` todavía no se actualizó.
+- El esquema quedó descrito en el README, sección "Flujo de ramas".
+
+### 24. T-026: autoguardado
+- Rama `feature/T-026-autoguardado`, creada desde `feature/T-004-celdas-por-jugador` porque T-004 todavía no está integrada en `dev`.
+- Después de cada jugada válida se guarda en `autoguardado.dat`, sin tocar `partida.dat`. Se escribe en un archivo temporal y se renombra.
+- El autoguardado se borra al ganar o perder, solo si es de esa partida. Caso no cubierto: si se recupera la partida guardada y termina en la primera jugada, el autoguardado anterior queda.
+- "Recuperar Partida" carga el archivo que exista; si están los dos, pregunta cuál.
+- Se fijó el `serialVersionUID` de `Juego` al valor que ya tenía, para no invalidar las partidas guardadas.
+- `.gitignore`: se agregaron los archivos de partidas.
+- Tests: nuevo `AutoguardadoTest`; `RespaldoDePartidas` reemplaza el respaldo repetido en cada clase. `mvn clean test`: 91 tests, 0 fallos, `BUILD SUCCESS`.
+- Prueba con el programa real: se hizo una jugada, se mató el proceso y al reabrirlo se recuperó el mismo tablero.
+
+### 25. Commits y push
+- Se subieron `dev` (`043a69d..8dba9ae`), `feature/T-004-celdas-por-jugador` y `feature/T-026-autoguardado`.
+- Commits en `feature/T-026-autoguardado`:
+  - `17f3856` Describir el flujo de ramas Git Flow en el README (T-027)
+  - `df5b3ac` Autoguardar la partida después de cada jugada válida (T-026)
+  - `b053e25` Agregar tests del autoguardado (T-026)
+- T-026 y T-027 quedan hechas.
+
+### 26. Pull requests #15 y #16
+- #15 (T-004) y #16 (T-026 y T-027) se mergearon en `dev`, en ese orden. `dev` quedó en `669f78f`, con 91 tests y 0 fallos.
+
+### 27. Release v0.3
+- Rama `release/v0.3`, creada desde `dev`.
+- `pom.xml`: la versión pasa de `1.0-SNAPSHOT` a `0.3`.
+- `mvn clean test`: 91 tests, 0 fallos, `BUILD SUCCESS`.
+- Los comandos de compilación del README funcionan en bash y PowerShell, y el código compila con `--release 15`.
+- Pruebas con el programa real, con entrada automatizada:
+  - Se recupera el autoguardado después de matar el proceso.
+  - Con partida guardada y autoguardado, el menú pregunta y cada opción carga el archivo que corresponde.
+  - Se recupera una partida guardada con `main` (`8dba9ae`).
+- Una partida guardada con `v0.2` no se puede recuperar: el programa muestra el error y vuelve al menú.
+- No se probó a mano cerrando la ventana de la consola.
+
 ## Estado actual
-- Rama actual: `feature/T-003-jugada-invalida`.
-- `origin/main` en `4da2a40`.
-- Tareas hechas: T-001, T-002, T-003, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022, T-024 y T-025.
-- Pendientes: T-004 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- Rama actual: `release/v0.3`.
+- `origin/dev` en `669f78f`; `origin/main` en `8dba9ae`.
+- Falta mergear `release/v0.3` en `main`.
+- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
+- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
-- Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
-- Implementar T-004 y T-012, en ese orden.
+- Probar a mano el autoguardado, cerrando la consola en medio de una partida.
+- Abrir y mergear la PR de `release/v0.3` contra `main`.
+- Después del merge: etiquetar `v0.3`, integrar `release/v0.3` en `dev` y borrar las ramas ya integradas.
+- Implementar T-012, que ya tiene T-004 resuelta.
 - Hacer T-017, que ya no depende de otras decisiones.
 - Decidir T-005 y T-006, de las que dependen T-021 y T-023.

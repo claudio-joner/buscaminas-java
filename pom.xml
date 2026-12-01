@@ -6,7 +6,7 @@
 
     <groupId>com.buscaminas</groupId>
     <artifactId>buscaminas</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.3</version>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
