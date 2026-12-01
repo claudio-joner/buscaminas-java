@@ -31,5 +31,5 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-023 | Pendiente | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
 | T-024 | Hecha | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
 | T-025 | Hecha | Analizar el modo Jugador vs CPU y elegir el modo de juego (cómo juega la CPU y quién gana), antes de implementar T-012 |
-| T-026 | Pendiente | Autoguardar la partida para no perder jugadas si se cierra el programa sin guardar (falta decidir cada cuánto) |
-| T-027 | Pendiente | Adoptar Git Flow y sus buenas prácticas, con una rama para los tests (falta definir el esquema de ramas) |
+| T-026 | Hecha | Autoguardar la partida después de cada jugada válida, en un archivo aparte de `partida.dat`, para no perder jugadas si se cierra el programa sin guardar |
+| T-027 | Hecha | Adoptar Git Flow: `main`, `dev` como integración y ramas `feature/`, `test/`, `release/` y `hotfix/` (esquema en el README) |
