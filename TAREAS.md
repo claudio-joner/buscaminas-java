@@ -29,5 +29,5 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-021 | Pendiente | Tests de `Juego`: getters y setters, `getTablero` lanza excepción sin tablero, `cambiarTurno` rota entre jugadores y vuelve al primero, y flujo de derrota y victoria |
 | T-022 | Hecha | Tests de `GestorPartidas`: guardar y recuperar devuelve un `Juego` equivalente (tablero, jugadores y turno) y `recuperar` devuelve `null` si no existe el archivo |
 | T-023 | Pendiente | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
-| T-024 | Pendiente | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
+| T-024 | Hecha | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
 | T-025 | Hecha | Analizar el modo Jugador vs CPU y elegir el modo de juego (cómo juega la CPU y quién gana), antes de implementar T-012 |

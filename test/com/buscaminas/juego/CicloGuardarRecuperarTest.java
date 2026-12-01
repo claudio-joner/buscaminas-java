@@ -18,6 +18,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -70,8 +71,10 @@ class CicloGuardarRecuperarTest {
 
         String texto = texto();
         assertTrue(texto.contains("Partida RECUPERADA"));
-        assertTrue(texto.contains("Turno de: Luis"), "debe seguir el jugador que tenía el turno");
-        assertFalse(texto.contains("Turno de: Ana"));
+        // Sigue el jugador 2 (Luis); tras su jugada pasa al 1, que se mantiene al guardar.
+        assertEquals(List.of("2", "1", "1"), turnosMostrados(texto));
+        assertTrue(texto.indexOf("Turno del jugador 2") < texto.indexOf("MENU PARTIDA"),
+                "el turno se muestra antes del menú de partida");
 
         Juego recuperado = new GestorPartidas().recuperar();
         assertNotNull(recuperado);
@@ -144,6 +147,14 @@ class CicloGuardarRecuperarTest {
 
     private static Celda celda(Juego juego, int fila, int columna) {
         return TableroTestUtil.celdas(juego.getTablero())[fila][columna];
+    }
+
+    /** Números de jugador de cada mensaje "Turno del jugador N", en orden de aparición. */
+    private static List<String> turnosMostrados(String texto) {
+        return Pattern.compile("Turno del jugador (\\d+)").matcher(texto)
+                .results()
+                .map(r -> r.group(1))
+                .toList();
     }
 
     private String texto() {

@@ -112,12 +112,20 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Quién gana contra la CPU: se acepta la regla propuesta (requiere T-004).
 - Con esto T-025 queda hecha.
 
+### 16. T-024: mensaje de turno
+- Rama `feature/turnos`, creada desde `main`.
+- `Juego.iniciar()` muestra "Turno del jugador N" entre el tablero y el menú de partida; se repite cada vez que vuelve el menú.
+- Se quitó el mensaje "Turno de: nombre" de `JugadorHumano`.
+- `CicloGuardarRecuperarTest` comprueba la secuencia de turnos y que el mensaje salga antes del menú.
+- `mvn test`: 71 tests, 0 fallos, `BUILD SUCCESS`.
+
 ## Estado actual
+- Rama actual: `feature/turnos`.
 - `origin/main` en `959c719`.
-- Tareas hechas: T-001, T-002, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022 y T-025.
-- Pendientes: T-003 a T-008, T-011, T-012, T-017, T-021, T-023 y T-024.
+- Tareas hechas: T-001, T-002, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022, T-024 y T-025.
+- Pendientes: T-003 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
 - Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
-- Implementar T-024, T-003, T-004 y T-012, en ese orden.
+- Implementar T-003, T-004 y T-012, en ese orden.
 - Decidir T-005 y T-006. T-017, T-021 y T-023 dependen de esas dos y de T-003.

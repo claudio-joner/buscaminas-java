@@ -102,6 +102,8 @@ public class Juego implements Serializable {
 
             getTablero().mostrar();
 
+            System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1));
+
             System.out.print(menu);
 
             int opcion = teclado().nextInt();

@@ -14,7 +14,6 @@ public class JugadorHumano extends Jugador {
         if (teclado == null) {
             teclado = new Scanner(System.in);
         }
-        System.out.println("Turno de: " + getNombre());
         System.out.println("Fila: ");
         int fila = teclado.nextInt();
         System.out.println("Columna: ");
