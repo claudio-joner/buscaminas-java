@@ -8,7 +8,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -20,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -159,43 +159,5 @@ class CicloGuardarRecuperarTest {
 
     private String texto() {
         return salida.toString(StandardCharsets.UTF_8);
-    }
-
-    /** Reemplaza System.in por las líneas indicadas. */
-    private static void teclear(String... lineas) {
-        System.setIn(new ConsolaSimulada(String.join("\n", lineas) + "\n"));
-    }
-
-    /**
-     * Entrega una sola línea por lectura, como una consola interactiva. Es necesario porque el juego usa
-     * varios Scanner sobre System.in (T-006): con un flujo común, el primero se quedaría con toda la entrada.
-     */
-    private static final class ConsolaSimulada extends InputStream {
-        private final ByteArrayInputStream datos;
-
-        ConsolaSimulada(String texto) {
-            datos = new ByteArrayInputStream(texto.getBytes(StandardCharsets.UTF_8));
-        }
-
-        @Override
-        public int read() {
-            return datos.read();
-        }
-
-        @Override
-        public int read(byte[] destino, int desde, int largo) {
-            if (largo == 0) {
-                return 0;
-            }
-            int leidos = 0;
-            int b;
-            while (leidos < largo && (b = datos.read()) != -1) {
-                destino[desde + leidos++] = (byte) b;
-                if (b == '\n') {
-                    break;
-                }
-            }
-            return leidos == 0 ? -1 : leidos;
-        }
     }
 }

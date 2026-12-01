@@ -119,13 +119,26 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - `CicloGuardarRecuperarTest` comprueba la secuencia de turnos y que el mensaje salga antes del menú.
 - `mvn test`: 71 tests, 0 fallos, `BUILD SUCCESS`.
 
+### 17. Pull request #13
+- "Mostrar el turno del jugador antes del menú de partida (T-024)", mergeada en `main` (`4da2a40`).
+- Pedido del usuario: los nombres de rama incluyen el número de tarea.
+
+### 18. T-003: jugada inválida
+- Rama `feature/T-003-jugada-invalida`, creada desde `main`.
+- Nuevo enum `ResultadoJugada` (`INVALIDA`, `SEGURA`, `MINA`); `Tablero.descubrirCelda` lo devuelve en lugar de un `boolean`.
+- `Juego` no cambia de turno si la jugada es `INVALIDA`: se vuelve al menú de partida con el mismo jugador.
+- Tests nuevos en `JuegoJugadaTest` (celda ya descubierta, posición fuera del tablero y mina). `ConsolaSimulada` se separó a su propio archivo para compartirla.
+- `mvn clean test`: 74 tests, 0 fallos, `BUILD SUCCESS`.
+- Al cambiar la firma de `descubrirCelda` cambia el `serialVersionUID` de `Tablero`: los `partida.dat` guardados antes de este cambio ya no se pueden recuperar.
+
 ## Estado actual
-- Rama actual: `feature/turnos`.
-- `origin/main` en `959c719`.
-- Tareas hechas: T-001, T-002, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022, T-024 y T-025.
-- Pendientes: T-003 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- Rama actual: `feature/T-003-jugada-invalida`.
+- `origin/main` en `4da2a40`.
+- Tareas hechas: T-001, T-002, T-003, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022, T-024 y T-025.
+- Pendientes: T-004 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
 - Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
-- Implementar T-003, T-004 y T-012, en ese orden.
-- Decidir T-005 y T-006. T-017, T-021 y T-023 dependen de esas dos y de T-003.
+- Implementar T-004 y T-012, en ese orden.
+- Hacer T-017, que ya no depende de otras decisiones.
+- Decidir T-005 y T-006, de las que dependen T-021 y T-023.
