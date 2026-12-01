@@ -1,10 +1,12 @@
 package com.buscaminas.juego;
 
+import com.buscaminas.RespaldoDePartidas;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -18,6 +20,7 @@ import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Efecto de cada jugada sobre el turno, con la entrada de consola simulada. */
+@ExtendWith(RespaldoDePartidas.class)
 class JuegoJugadaTest {
 
     private InputStream entradaOriginal;

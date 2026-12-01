@@ -8,6 +8,7 @@ Juego de Buscaminas por consola, escrito en Java.
 - Modo un jugador y modo multijugador por turnos (Jugador vs Jugador).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
 - Guardar y recuperar partida (tablero, jugadores y turno) en el archivo `partida.dat`.
+- Autoguardado después de cada jugada válida en `autoguardado.dat`, para no perder jugadas si se cierra el programa.
 
 > Jugador vs CPU aparece en el menú pero todavía no está implementado.
 
@@ -43,6 +44,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
    - `*` mina
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
 5. Desde el menú de partida puedes **Guardar partida** o **Salir**.
+6. La partida se autoguarda después de cada jugada válida, sin pisar la que guardaste. Si existen las dos, **Recuperar Partida** pregunta cuál cargar. El autoguardado se borra cuando la partida termina.
 
 ## Estructura del proyecto
 

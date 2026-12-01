@@ -36,3 +36,8 @@ bin/
 
 ### Maven ###
 target/
+
+### Partidas guardadas ###
+*.dat
+*.dat.tmp
+*.test-bak
