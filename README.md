@@ -56,6 +56,22 @@ src/
     └── persistencia/  GestorPartidas
 ```
 
+## Flujo de ramas
+
+El proyecto sigue Git Flow:
+
+| Rama | Sale de | Se integra en | Uso |
+|---|---|---|---|
+| `main` | | | Versiones estables, con etiqueta (`vX.Y`) |
+| `dev` | `main` | | Integración (la rama `develop` de Git Flow) |
+| `feature/T-NNN-...` | `dev` | `dev` | Una funcionalidad, junto con sus tests |
+| `test/T-NNN-...` | `dev` | `dev` | Tareas que son solo tests |
+| `release/vX.Y` | `dev` | `main` y `dev` | Probar una versión antes de publicarla |
+| `hotfix/T-NNN-...` | `main` | `main` y `dev` | Arreglos urgentes |
+
+- Los cambios se integran con una pull request.
+- Antes de integrar, `mvn test` tiene que pasar.
+
 ## Tareas
 
 El listado de tareas está en [TAREAS.md](TAREAS.md).
