@@ -93,11 +93,31 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - `mvn test`: 71 tests, 0 fallos, `BUILD SUCCESS`.
 - No cubre teclear en una terminal real ni cerrar el programa y volver a abrirlo antes de recuperar.
 
+### 13. Pull request #12
+- Se actualizó la descripción con el test nuevo y se mergeó en `main` (`959c719`).
+
+### 14. Tareas nuevas y análisis
+- Agregadas T-024 (mensaje "Turno del jugador N") y T-025 (análisis y elección del modo Jugador vs CPU).
+- T-003, situación actual: una posición fuera de rango no consume turno, pero una celda ya descubierta sí. Propuesta sin decidir: que `descubrirCelda` devuelva un resultado (`INVALIDA`, `SEGURA`, `MINA`) en lugar de un `boolean`.
+- T-025, hallazgos para implementar T-012:
+  - La opción "Jugador vs CPU" del menú solo imprime un texto.
+  - `elegirCelda()` no recibe el tablero: la CPU necesita una vista de solo lectura, sin acceso a las minas ocultas.
+  - El turno de la CPU debe jugarse sin mostrar el menú de partida.
+  - Los mensajes de fin de partida no dicen quién ganó.
+- T-025, propuesta sin decidir: primero una CPU que elige al azar entre las celdas tapadas y después un nivel con deducción, elegible desde el menú. Pisar una mina hace ganar al rival; si se despeja el tablero, gana quien descubrió más celdas (requiere T-004).
+
+### 15. Decisiones del usuario
+- T-003: opción A, `descubrirCelda` devuelve `INVALIDA`, `SEGURA` o `MINA`.
+- T-012: la CPU se implementa primero en nivel Normal.
+- Quién gana contra la CPU: se acepta la regla propuesta (requiere T-004).
+- Con esto T-025 queda hecha.
+
 ## Estado actual
-- Rama actual: `feature/junit-setup`.
-- Tareas hechas: T-001, T-002, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020 y T-022.
-- Pendientes: T-003 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- `origin/main` en `959c719`.
+- Tareas hechas: T-001, T-002, T-009, T-010, T-013, T-014, T-015, T-016, T-018, T-019, T-020, T-022 y T-025.
+- Pendientes: T-003 a T-008, T-011, T-012, T-017, T-021, T-023 y T-024.
 
 ## Próximos pasos sugeridos
 - Probar a mano el ciclo guardar y recuperar en una terminal real, cerrando el programa antes de recuperar.
-- Decidir T-003, T-005 y T-006, de las que dependen T-017, T-021 y T-023.
+- Implementar T-024, T-003, T-004 y T-012, en ese orden.
+- Decidir T-005 y T-006. T-017, T-021 y T-023 dependen de esas dos y de T-003.
