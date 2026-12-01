@@ -154,6 +154,8 @@ public class Juego implements Serializable {
             return;
         }
 
+        int descubiertasAntes = tablero.contarCeldasDescubiertas();
+
         ResultadoJugada resultado = tablero.descubrirCelda(fila,columna);
 
         if (resultado == ResultadoJugada.INVALIDA){
@@ -168,6 +170,8 @@ public class Juego implements Serializable {
             return;
         }
 
+        sumarCeldas(jugador, tablero.contarCeldasDescubiertas() - descubiertasAntes);
+
         if(tablero.ganoJugador()){
             tablero.mostrar();
             System.out.println("\nMensaje: GANASTE");
@@ -176,6 +180,13 @@ public class Juego implements Serializable {
 
         if(getJugando()){
             cambiarTurno();
+        }
+    }
+
+    /** Anota al jugador las celdas que abrió, incluidas las abiertas en cadena. */
+    private void sumarCeldas(Jugador jugador, int cantidad){
+        for (int i = 0; i < cantidad; i++) {
+            jugador.sumarCeldaDescubiertas();
         }
     }
 
