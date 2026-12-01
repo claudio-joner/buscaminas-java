@@ -150,15 +150,41 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Autoguardado, porque cerrar el programa sin guardar pierde las jugadas (T-026).
 - Se agregaron como tareas; no se cambiaron ramas ni se implementó el autoguardado.
 
+### 22. Decisiones del usuario
+- T-027: se usa el esquema de ramas propuesto (`main`, `dev`, `feature/`, `test/`, `release/`, `hotfix/`).
+- T-026: se autoguarda después de cada jugada.
+
+### 23. T-027: Git Flow
+- La rama local `dev` se adelantó hasta `origin/main` (`8dba9ae`). `origin/dev` todavía no se actualizó.
+- El esquema quedó descrito en el README, sección "Flujo de ramas".
+
+### 24. T-026: autoguardado
+- Rama `feature/T-026-autoguardado`, creada desde `feature/T-004-celdas-por-jugador` porque T-004 todavía no está integrada en `dev`.
+- Después de cada jugada válida se guarda en `autoguardado.dat`, sin tocar `partida.dat`. Se escribe en un archivo temporal y se renombra.
+- El autoguardado se borra al ganar o perder, solo si es de esa partida. Caso no cubierto: si se recupera la partida guardada y termina en la primera jugada, el autoguardado anterior queda.
+- "Recuperar Partida" carga el archivo que exista; si están los dos, pregunta cuál.
+- Se fijó el `serialVersionUID` de `Juego` al valor que ya tenía, para no invalidar las partidas guardadas.
+- `.gitignore`: se agregaron los archivos de partidas.
+- Tests: nuevo `AutoguardadoTest`; `RespaldoDePartidas` reemplaza el respaldo repetido en cada clase. `mvn clean test`: 91 tests, 0 fallos, `BUILD SUCCESS`.
+- Prueba con el programa real: se hizo una jugada, se mató el proceso y al reabrirlo se recuperó el mismo tablero.
+
+### 25. Commits y push
+- Se subieron `dev` (`043a69d..8dba9ae`), `feature/T-004-celdas-por-jugador` y `feature/T-026-autoguardado`.
+- Commits en `feature/T-026-autoguardado`:
+  - `17f3856` Describir el flujo de ramas Git Flow en el README (T-027)
+  - `df5b3ac` Autoguardar la partida después de cada jugada válida (T-026)
+  - `b053e25` Agregar tests del autoguardado (T-026)
+- T-026 y T-027 quedan hechas.
+
 ## Estado actual
-- Rama actual: `feature/T-004-celdas-por-jugador`, con T-004 en commits locales sin subir.
-- `origin/main` en `8dba9ae`.
-- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022, T-024 y T-025.
-- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021, T-023, T-026 y T-027.
+- Rama actual: `feature/T-026-autoguardado`.
+- `origin/dev` y `origin/main` en `8dba9ae`.
+- Falta abrir las PR de `feature/T-004-celdas-por-jugador` y `feature/T-026-autoguardado` contra `dev`.
+- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
+- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
-- Definir el esquema de ramas de T-027 antes de abrir la PR de T-004.
-- Decidir cada cuánto autoguarda T-026.
+- Abrir y mergear las PR contra `dev`, primero la de T-004 y después la de T-026 (incluye T-027).
 - Implementar T-012, que ya tiene T-004 resuelta.
 - Hacer T-017, que ya no depende de otras decisiones.
 - Decidir T-005 y T-006, de las que dependen T-021 y T-023.

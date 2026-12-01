@@ -1,5 +1,6 @@
 package com.buscaminas.juego;
 
+import com.buscaminas.RespaldoDePartidas;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.menu.MenuPrincipal;
@@ -7,14 +8,12 @@ import com.buscaminas.persistencia.GestorPartidas;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -22,24 +21,16 @@ import java.util.regex.Pattern;
 import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Ciclo completo jugar - guardar - salir - recuperar - seguir jugando, con la entrada de consola simulada.
- * GestorPartidas usa "partida.dat" en el directorio actual: se respalda y restaura para no pisar una partida real.
- */
+/** Ciclo completo jugar - guardar - salir - recuperar - seguir jugando, con la entrada de consola simulada. */
+@ExtendWith(RespaldoDePartidas.class)
 class CicloGuardarRecuperarTest {
-
-    private static final Path ARCHIVO = Path.of("partida.dat");
-    private static final Path RESPALDO = Path.of("partida.dat.ciclo-bak");
 
     private InputStream entradaOriginal;
     private PrintStream salidaOriginal;
     private ByteArrayOutputStream salida;
 
     @BeforeEach
-    void preparar() throws Exception {
-        if (Files.exists(ARCHIVO)) {
-            Files.move(ARCHIVO, RESPALDO, StandardCopyOption.REPLACE_EXISTING);
-        }
+    void preparar() {
         entradaOriginal = System.in;
         salidaOriginal = System.out;
         salida = new ByteArrayOutputStream();
@@ -47,13 +38,9 @@ class CicloGuardarRecuperarTest {
     }
 
     @AfterEach
-    void restaurar() throws Exception {
+    void restaurar() {
         System.setIn(entradaOriginal);
         System.setOut(salidaOriginal);
-        Files.deleteIfExists(ARCHIVO);
-        if (Files.exists(RESPALDO)) {
-            Files.move(RESPALDO, ARCHIVO);
-        }
     }
 
     @Test
@@ -65,8 +52,8 @@ class CicloGuardarRecuperarTest {
         original.iniciar();
         salida.reset();
 
-        // Menu: recuperar. Luis descubre (1,4), guarda, sale de la partida y del programa.
-        teclear("2", "1", "1", "4", "2", "3", "3");
+        // Menu: recuperar la partida guardada. Luis descubre (1,4), guarda, sale de la partida y del programa.
+        teclear("2", "1", "1", "1", "4", "2", "3", "3");
         new MenuPrincipal().iniciar();
 
         String texto = texto();

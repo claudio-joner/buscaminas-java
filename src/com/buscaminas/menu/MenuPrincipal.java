@@ -32,13 +32,7 @@ public class MenuPrincipal {
                     menuNuevaPartida();
                     break;
                 case 2:
-                    GestorPartidas gestorPartidas = new GestorPartidas();
-                    Juego guardado = gestorPartidas.recuperar();
-                    if (guardado != null) {
-                        guardado.iniciar();
-                    } else {
-                        System.out.println("No se pudo recuperar la partida.");
-                    }
+                    recuperarPartida();
                     break;
                 case 3:
                     System.out.println("Adios...");
@@ -48,6 +42,58 @@ public class MenuPrincipal {
             }
         }while (opcion != 3);
 
+    }
+
+    /** Carga la partida guardada o el autoguardado; si están los dos, pregunta cuál. */
+    private void recuperarPartida() {
+        GestorPartidas gestor = new GestorPartidas();
+
+        if (!gestor.existeAutoguardado()) {
+            continuar(gestor.recuperar());
+        } else if (!gestor.existePartidaGuardada()) {
+            continuar(gestor.recuperarAutoguardado());
+        } else {
+            menuRecuperarPartida(gestor);
+        }
+    }
+
+    private void menuRecuperarPartida(GestorPartidas gestor) {
+        String mensajeRecuperarPartida = "\n--- RECUPERAR PARTIDA ---" +
+                "\n1. Partida guardada" +
+                "\n2. Autoguardado (última jugada)" +
+                "\n3. Volver" +
+                "\nSelecione una opción";
+        int opcion;
+
+        do {
+            System.out.println(mensajeRecuperarPartida);
+
+            opcion = teclado.nextInt();
+
+            switch (opcion){
+                case 1:
+                    continuar(gestor.recuperar());
+                    return;
+                case 2:
+                    continuar(gestor.recuperarAutoguardado());
+                    return;
+
+                case 3:
+                    return;
+
+                default:
+                    System.out.println("Opción inválida");
+            }
+
+        }while (opcion != 3);
+    }
+
+    private void continuar(Juego juego) {
+        if (juego != null) {
+            juego.iniciar();
+        } else {
+            System.out.println("No se pudo recuperar la partida.");
+        }
     }
 
     private void menuNuevaPartida() {
