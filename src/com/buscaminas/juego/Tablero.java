@@ -101,17 +101,17 @@ public class Tablero implements Serializable {
 
     }
 
-    public boolean descubrirCelda(int fila,int columna){
+    public ResultadoJugada descubrirCelda(int fila,int columna){
         if(!posicionValida(fila,columna)){
             System.out.println("Posicion invalida");
-            return false;
+            return ResultadoJugada.INVALIDA;
         }
 
         Celda celda = tablero[fila][columna];
 
         if(celda.estaDescubierta()){
             System.out.println("Esta celda ya fue descubierta.");
-            return false;
+            return ResultadoJugada.INVALIDA;
         }
 
         if(!celda.tieneMina() && celda.getMinasCercanas()==0){
@@ -125,7 +125,7 @@ public class Tablero implements Serializable {
 
         }
 
-        return celda.tieneMina();
+        return celda.tieneMina() ? ResultadoJugada.MINA : ResultadoJugada.SEGURA;
     }
 
     public boolean posicionValida(int fila, int columna){

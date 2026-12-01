@@ -154,9 +154,13 @@ public class Juego implements Serializable {
             return;
         }
 
-        boolean perdio = tablero.descubrirCelda(fila,columna);
+        ResultadoJugada resultado = tablero.descubrirCelda(fila,columna);
 
-        if (perdio){
+        if (resultado == ResultadoJugada.INVALIDA){
+            return;
+        }
+
+        if (resultado == ResultadoJugada.MINA){
             tablero.revelarMinas();
             tablero.mostrar();
             System.out.println("\nMensaje: BOOM... PERDISTE.");
