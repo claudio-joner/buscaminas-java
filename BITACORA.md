@@ -191,17 +191,21 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Una partida guardada con `v0.2` no se puede recuperar: el programa muestra el error y vuelve al menú.
 - No se probó a mano cerrando la ventana de la consola.
 
+### 28. Publicación de v0.3
+- La PR #17 (`release/v0.3`) se mergeó en `main` (`c256d9b`).
+- Se creó la etiqueta anotada `v0.3` sobre `c256d9b` y se subió a `origin`.
+
 ## Estado actual
 - Rama actual: `release/v0.3`.
-- `origin/dev` en `669f78f`; `origin/main` en `8dba9ae`.
-- Falta mergear `release/v0.3` en `main`.
+- `origin/main` en `c256d9b`, etiquetado `v0.3`.
+- Falta integrar `release/v0.3` en `dev`.
 - Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
 - Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
+- Mergear la PR de `release/v0.3` contra `dev`.
+- Después del merge, borrar en local y en el remoto las ramas ya integradas: `feature/junit-setup`, `feature/turnos`, `feature/T-003-jugada-invalida`, `feature/T-004-celdas-por-jugador`, `feature/T-026-autoguardado` y `release/v0.3`. Se conservan `main`, `dev` y `master`.
 - Probar a mano el autoguardado, cerrando la consola en medio de una partida.
-- Abrir y mergear la PR de `release/v0.3` contra `main`.
-- Después del merge: etiquetar `v0.3`, integrar `release/v0.3` en `dev` y borrar las ramas ya integradas.
 - Implementar T-012, que ya tiene T-004 resuelta.
 - Hacer T-017, que ya no depende de otras decisiones.
 - Decidir T-005 y T-006, de las que dependen T-021 y T-023.
