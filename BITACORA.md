@@ -234,12 +234,28 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - `mvn clean test`: 433 tests, 0 fallos (incluye tests repetidos).
 - Prueba con el programa real, con entrada redirigida: la CPU juega su turno.
 
+### 36. Pull requests #20, #21 y #22
+- Tests, guardado y primera jugada, y CPU se mergearon en `dev`, en ese orden. `dev` quedó en `f4f8a9b`.
+
+### 37. Release v0.4
+- Rama `release/v0.4`, creada desde `dev`.
+- `pom.xml`: la versión pasa de `0.3` a `0.4`.
+- `mvn clean test`: 433 tests, 0 fallos, `BUILD SUCCESS`.
+- Los comandos de compilación del README funcionan en bash y PowerShell, y el código compila con `--release 15`.
+- Pruebas con el programa real, con entrada automatizada:
+  - Se recupera el autoguardado después de matar el proceso.
+  - Se guarda al salir, se rechaza el texto y, con los dos archivos, el menú pregunta cuál recuperar.
+  - Se recupera una partida guardada con `v0.3`.
+  - 15 partidas contra la CPU con jugadas al azar terminaron con un ganador (todas por una mina).
+- No se probó tecleando en una terminal ni cerrando la ventana de la consola.
+
 ## Estado actual
+- Rama actual: `release/v0.4`.
 - `origin/main` en `c256d9b`, etiquetado `v0.3`.
-- `origin/dev` en `ff5420a`.
+- `origin/dev` en `f4f8a9b`.
 - Todas las tareas de `TAREAS.md` (T-001 a T-027) están hechas.
 
 ## Próximos pasos sugeridos
-- Mergear en orden las PR contra `dev`: tests, guardado y primera jugada, CPU.
-- Probar a mano: salir con y sin guardar, jugar contra la CPU y cerrar la ventana a mitad de una partida.
-- Preparar la release `v0.4`.
+- Probar a mano antes de publicar.
+- Mergear `release/v0.4` en `main` y en `dev`, y etiquetar `v0.4` sobre `main`.
+- Borrar las ramas ya integradas.
