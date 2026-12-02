@@ -267,15 +267,30 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
   - T-031: si se pintan las celdas de todos los jugadores o solo las del que tiene el turno.
   - T-032: si se muestra siempre en cada turno o como opción del menú de partida.
 
+### 40. Decisiones del usuario
+- Cada jugador elige su color.
+- El tablero es siempre cuadrado, con un 15 % de minas como mínimo.
+- Las celdas se pintan con el color de quien las descubrió, las de todos los jugadores.
+- Puntajes debajo del tablero en cada turno (propuesta que el usuario dejó sin cambios).
+
+### 41. T-028 a T-032
+- Rama `feature/T-028-jugadores-colores-y-tablero`, creada desde `feature/T-028-registrar-tareas` (`95103f3`).
+- T-028: se pide el nombre de cada jugador. Vacío queda "Jugador N", máximo 15 caracteres, sin repetidos y sin "CPU".
+- T-032: "Puntajes: ..." debajo del tablero en cada turno y al terminar.
+- T-029: enum `ColorJugador` con 6 colores ANSI; no se repiten, así que hay un máximo de 6 jugadores. La CPU toma el primer color libre.
+- T-031: `Celda` guarda el color de quien la descubrió. Se fijó su `serialVersionUID`.
+- T-030: se pide el tamaño, de 5 a 20 (límites elegidos al implementar). Minas: 15 % redondeado hacia arriba (8x8 sigue con 10).
+- `mvn clean test`: 468 tests, 0 fallos (incluye tests repetidos).
+- Prueba con el programa real, con entrada redirigida: se recupera una partida guardada con `v0.4` y se juega contra la CPU en un tablero de 12x12.
+- No se probó cómo se ven los colores en una consola, ni nombres con acentos tecleados en una terminal.
+
 ## Estado actual
-- Rama actual: `feature/T-028-registrar-tareas`, creada desde `dev`.
+- Rama actual: `feature/T-028-jugadores-colores-y-tablero`.
 - `origin/main` en `7ab930d`, etiquetado `v0.4`.
-- `origin/dev` en `2c771f7`.
-- Tareas hechas: T-001 a T-027.
-- Pendientes: T-028 a T-032.
+- Todas las tareas de `TAREAS.md` (T-001 a T-032) están hechas.
 
 ## Próximos pasos sugeridos
-- Decidir los puntos abiertos de T-029 a T-032.
-- Orden propuesto: T-028, T-032, T-029, T-031 y T-030.
-- Probar a mano la v0.4 en una terminal.
+- Probar a mano en la consola los colores y los nombres con acentos.
+- Mergear la PR contra `dev`.
+- Preparar la release `v0.5`.
 - Borrar las ramas ya integradas.
