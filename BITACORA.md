@@ -249,13 +249,33 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
   - 15 partidas contra la CPU con jugadas al azar terminaron con un ganador (todas por una mina).
 - No se probó tecleando en una terminal ni cerrando la ventana de la consola.
 
+### 38. Publicación de v0.4
+- `release/v0.4` se mergeó en `dev` (PR #23, `2c771f7`) y en `main` (PR #24, `7ab930d`).
+- La etiqueta `v0.4` está en `origin`, sobre `7ab930d`.
+- Revisión posterior: `main` y `dev` tienen el mismo contenido y los tests sobre una copia de `main` dan 433, 0 fallos.
+
+### 39. Tareas nuevas
+- El usuario pidió: nombres de los jugadores, color por jugador, ancho del tablero configurable, celdas pintadas según quién las descubrió y resumen de puntajes.
+- Se agregaron como T-028 a T-032. No se implementó ninguna.
+- Observaciones para implementarlas:
+  - T-030: `mostrar()` tiene el encabezado escrito a mano, y la cantidad de minas (10) y el mensaje "use valores de 0 a 7" son fijos. Cambiar `COLUMNAS` de constante a dato de la partida afecta las partidas guardadas.
+  - T-031: hoy `Celda` no registra quién la descubrió; hace falta guardarlo sin invalidar las partidas guardadas.
+  - T-032: el conteo por jugador ya existe (T-004), pero solo se muestra al despejar el tablero contra la CPU.
+- Sin decidir:
+  - T-029: si cada jugador elige su color o se asigna automáticamente.
+  - T-030: si cambia solo el ancho o también el alto, qué límites tiene y cuántas minas lleva.
+  - T-031: si se pintan las celdas de todos los jugadores o solo las del que tiene el turno.
+  - T-032: si se muestra siempre en cada turno o como opción del menú de partida.
+
 ## Estado actual
-- Rama actual: `release/v0.4`.
-- `origin/main` en `c256d9b`, etiquetado `v0.3`.
-- `origin/dev` en `f4f8a9b`.
-- Todas las tareas de `TAREAS.md` (T-001 a T-027) están hechas.
+- Rama actual: `feature/T-028-registrar-tareas`, creada desde `dev`.
+- `origin/main` en `7ab930d`, etiquetado `v0.4`.
+- `origin/dev` en `2c771f7`.
+- Tareas hechas: T-001 a T-027.
+- Pendientes: T-028 a T-032.
 
 ## Próximos pasos sugeridos
-- Probar a mano antes de publicar.
-- Mergear `release/v0.4` en `main` y en `dev`, y etiquetar `v0.4` sobre `main`.
+- Decidir los puntos abiertos de T-029 a T-032.
+- Orden propuesto: T-028, T-032, T-029, T-031 y T-030.
+- Probar a mano la v0.4 en una terminal.
 - Borrar las ramas ya integradas.
