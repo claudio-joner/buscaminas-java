@@ -130,6 +130,17 @@ class JuegoContraCpuTest {
         assertFalse(texto().contains("ya fue descubierta"));
     }
 
+    @RepeatedTest(10)
+    void lasCpuTerminanLaPartidaEnElTableroMasGrandeYEnElMasChico() {
+        for (int tamano : new int[]{Tablero.TAMANO_MINIMO, Tablero.TAMANO_MAXIMO}) {
+            Juego juego = new Juego(new Tablero(tamano), List.of(new JugadorCPU("A"), new JugadorCPU("B")));
+
+            juego.iniciar();
+
+            assertFalse(juego.getJugando());
+        }
+    }
+
     /** Partida del humano contra la CPU con 10 minas conocidas: toda la fila 0, más (7,0) y (7,1). */
     private Juego partida(Jugador cpu) {
         Tablero tablero = TableroTestUtil.conMinas(

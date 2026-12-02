@@ -2,6 +2,7 @@ package com.buscaminas.menu;
 
 import com.buscaminas.consola.Consola;
 import com.buscaminas.juego.Juego;
+import com.buscaminas.juego.Tablero;
 import com.buscaminas.jugadores.ColorJugador;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
@@ -163,6 +164,18 @@ public class MenuPrincipal {
 
     }
 
+    private Tablero pedirTablero() {
+        while (true) {
+            System.out.println("Tamaño del tablero (de " + Tablero.TAMANO_MINIMO
+                    + " a " + Tablero.TAMANO_MAXIMO + "): ");
+            int tamano = Consola.leerEntero();
+            if (tamano >= Tablero.TAMANO_MINIMO && tamano <= Tablero.TAMANO_MAXIMO) {
+                return new Tablero(tamano);
+            }
+            System.out.println("Tamaño inválido.");
+        }
+    }
+
     private Jugador crearJugador(int numero, List<Jugador> anteriores) {
         Jugador jugador = new JugadorHumano(pedirNombre(numero, anteriores));
         jugador.setColor(pedirColor(jugador.getNombre(), anteriores));
@@ -216,18 +229,20 @@ public class MenuPrincipal {
     }
 
     private void iniciarSinglePlayer() {
+        Tablero tablero = pedirTablero();
         List<Jugador> jugadores = new ArrayList<>();
         jugadores.add(crearJugador(1, jugadores));
-        new Juego(jugadores).iniciar();
+        new Juego(tablero, jugadores).iniciar();
     }
 
     private void iniciarContraCPU() {
+        Tablero tablero = pedirTablero();
         List<Jugador> jugadores = new ArrayList<>();
         jugadores.add(crearJugador(1, jugadores));
         Jugador cpu = new JugadorCPU(NOMBRE_CPU);
         cpu.setColor(coloresLibres(jugadores).get(0));
         jugadores.add(cpu);
-        new Juego(jugadores).iniciar();
+        new Juego(tablero, jugadores).iniciar();
     }
 
     private void iniciarPersonaVsPersona() {
@@ -245,11 +260,12 @@ public class MenuPrincipal {
             return;
         }
 
+        Tablero tablero = pedirTablero();
         List<Jugador> jugadores = new ArrayList<>();
 
         for (int i = 1 ; i <= cantidad ; i++) {
             jugadores.add(crearJugador(i, jugadores));
         }
-        new Juego(jugadores).iniciar();
+        new Juego(tablero, jugadores).iniciar();
     }
 }

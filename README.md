@@ -4,7 +4,8 @@ Juego de Buscaminas por consola, escrito en Java.
 
 ## Características
 
-- Tablero de 8x8 con 10 minas colocadas al azar en la primera jugada, que por eso nunca es una mina.
+- Tablero cuadrado de 5x5 a 20x20, con al menos un 15 % de minas (8x8 tiene 10).
+- Las minas se colocan al azar en la primera jugada, que por eso nunca es una mina.
 - Modo un jugador y modo multijugador por turnos (Jugador vs Jugador o Jugador vs CPU).
 - Cada jugador elige su nombre y su color (hasta 6 jugadores).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
@@ -36,7 +37,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
 ## Cómo se juega
 
 1. En el menú principal elige **Nueva Partida** o **Recuperar Partida**.
-2. En cada turno elige **Realizar jugada** e ingresa fila y columna (de 0 a 7).
+2. En cada turno elige **Realizar jugada** e ingresa fila y columna (empiezan en 0).
 3. El tablero muestra:
    - `-` celda sin descubrir
    - un número: cantidad de minas en las 8 celdas vecinas

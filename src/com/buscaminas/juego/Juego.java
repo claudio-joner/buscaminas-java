@@ -164,7 +164,7 @@ public class Juego implements Serializable {
 
 
         if (!tablero.posicionValida(fila,columna)){
-            System.out.println("Fila o columna invalida, use valores de 0 a 7.");
+            System.out.println("Fila o columna invalida, use valores de 0 a " + (tablero.getTamano() - 1) + ".");
             return;
         }
 
