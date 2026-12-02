@@ -28,7 +28,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-020 | Hecha | Tests de `Jugador`/`JugadorHumano`: constructor, getters y setters, `sumarCeldaDescubiertas` y `elegirCelda` simulando `System.in` |
 | T-021 | Hecha | Tests de `Juego`: getters y setters, `getTablero` lanza excepción sin tablero, `cambiarTurno` rota entre jugadores y vuelve al primero, y flujo de derrota y victoria |
 | T-022 | Hecha | Tests de `GestorPartidas`: guardar y recuperar devuelve un `Juego` equivalente (tablero, jugadores y turno) y `recuperar` devuelve `null` si no existe el archivo |
-| T-023 | Pendiente | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
+| T-023 | Hecha | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
 | T-024 | Hecha | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
 | T-025 | Hecha | Analizar el modo Jugador vs CPU y elegir el modo de juego (cómo juega la CPU y quién gana), antes de implementar T-012 |
 | T-026 | Hecha | Autoguardar la partida después de cada jugada válida, en un archivo aparte de `partida.dat`, para no perder jugadas si se cierra el programa sin guardar |
