@@ -9,6 +9,8 @@ import java.util.Scanner;
 public final class Consola {
     private static InputStream origen;
     private static Scanner teclado;
+    /** Queda sin leer el resto de la línea del último número. */
+    private static boolean restoPendiente;
 
     private Consola() {
     }
@@ -28,7 +30,25 @@ public final class Consola {
             }
             System.out.println("Entrada inválida, escribe un número.");
         }
-        return entrada.nextInt();
+        int numero = entrada.nextInt();
+        restoPendiente = true;
+        return numero;
+    }
+
+    /**
+     * Lee una línea de texto, sin los espacios de los extremos. Puede quedar vacía.
+     *
+     * @throws java.util.NoSuchElementException si la entrada se terminó.
+     */
+    public static String leerLinea() {
+        Scanner entrada = teclado();
+        if (restoPendiente) {
+            restoPendiente = false;
+            if (entrada.hasNextLine()) {
+                entrada.nextLine();
+            }
+        }
+        return entrada.nextLine().trim();
     }
 
     private static Scanner teclado() {
@@ -36,6 +56,7 @@ public final class Consola {
         if (origen != System.in) {
             origen = System.in;
             teclado = new Scanner(origen);
+            restoPendiente = false;
         }
         return teclado;
     }

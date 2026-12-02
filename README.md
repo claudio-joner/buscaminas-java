@@ -4,8 +4,10 @@ Juego de Buscaminas por consola, escrito en Java.
 
 ## Características
 
-- Tablero de 8x8 con 10 minas colocadas al azar en la primera jugada, que por eso nunca es una mina.
+- Tablero cuadrado de 5x5 a 20x20, con al menos un 15 % de minas (8x8 tiene 10).
+- Las minas se colocan al azar en la primera jugada, que por eso nunca es una mina.
 - Modo un jugador y modo multijugador por turnos (Jugador vs Jugador o Jugador vs CPU).
+- Cada jugador elige su nombre y su color (hasta 6 jugadores).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
 - Guardar y recuperar partida (tablero, jugadores y turno) en el archivo `partida.dat`.
 - Autoguardado después de cada jugada válida en `autoguardado.dat`, para no perder jugadas si se cierra el programa.
@@ -35,13 +37,15 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
 ## Cómo se juega
 
 1. En el menú principal elige **Nueva Partida** o **Recuperar Partida**.
-2. En cada turno elige **Realizar jugada** e ingresa fila y columna (de 0 a 7).
+2. En cada turno elige **Realizar jugada** e ingresa fila y columna (empiezan en 0).
 3. El tablero muestra:
    - `-` celda sin descubrir
    - un número: cantidad de minas en las 8 celdas vecinas
    - `*` mina
+   - las celdas descubiertas se pintan con el color del jugador que las abrió (usa colores ANSI)
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
    - Contra la CPU: quien pisa una mina hace ganar al rival; con el tablero despejado gana quien abrió más celdas (puede haber empate).
+   - Debajo del tablero se muestran los puntajes: las celdas que lleva abiertas cada jugador.
 5. Desde el menú de partida puedes **Guardar partida** o **Salir**. Al salir pregunta si quieres guardar.
 6. La partida se autoguarda después de cada jugada válida, sin pisar la que guardaste. Si existen las dos, **Recuperar Partida** pregunta cuál cargar. El autoguardado se borra cuando la partida termina.
 
@@ -54,7 +58,7 @@ src/
     ├── consola/       Consola (entrada por teclado)
     ├── menu/          MenuPrincipal
     ├── juego/         Juego, Tablero, VistaTablero, Celda
-    ├── jugadores/     Jugador, JugadorHumano, JugadorCPU
+    ├── jugadores/     Jugador, JugadorHumano, JugadorCPU, ColorJugador
     └── persistencia/  GestorPartidas
 ```
 

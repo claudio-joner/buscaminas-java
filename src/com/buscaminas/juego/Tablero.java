@@ -1,6 +1,8 @@
 package com.buscaminas.juego;
 
 
+import com.buscaminas.jugadores.ColorJugador;
+
 import java.io.Serializable;
 import java.util.Random;
 
@@ -9,21 +11,42 @@ public class Tablero implements Serializable {
     private static final long serialVersionUID = 1134790075867591306L;
 
     private Celda[][] tablero;
+    /** Tamaño por defecto. El tablero siempre es cuadrado. */
     public static final int FILAS = 8;
     public static final int COLUMNAS = 8;
-    private final int CANT_MINAS = 10;
+    public static final int TAMANO_MINIMO = 5;
+    public static final int TAMANO_MAXIMO = 20;
+    private static final int PORCENTAJE_MINAS = 15;
+    private final int CANT_MINAS;
     /** Las minas se colocan en la primera jugada. En las partidas guardadas antes queda en false: ya las tienen. */
     private boolean minasPendientes;
 
     public Tablero(){
-        tablero = new Celda[FILAS][COLUMNAS];
+        this(FILAS);
+    }
+
+    /**
+     * @param tamano cantidad de filas y de columnas, entre {@link #TAMANO_MINIMO} y {@link #TAMANO_MAXIMO}.
+     */
+    public Tablero(int tamano){
+        if (tamano < TAMANO_MINIMO || tamano > TAMANO_MAXIMO) {
+            throw new IllegalArgumentException("Tamaño de tablero fuera de rango: " + tamano);
+        }
+        tablero = new Celda[tamano][tamano];
+        // Al menos el 15 % de las celdas, redondeando hacia arriba.
+        CANT_MINAS = (tamano * tamano * PORCENTAJE_MINAS + 99) / 100;
         inicializar();
         minasPendientes = true;
     }
 
+    /** Cantidad de filas, igual a la de columnas. */
+    public int getTamano(){
+        return tablero.length;
+    }
+
     private void calcularMinasCercanas() {
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++) {
+        for (int fila = 0; fila < getTamano(); fila++) {
+            for (int columna = 0; columna < getTamano(); columna++) {
                 int cantidad = contarMinasAlrededor(fila,columna);
                 tablero[fila][columna].setMinasCercanas(cantidad);
             }
@@ -35,7 +58,7 @@ public class Tablero implements Serializable {
 
         for (int i = fila-1; i <= fila + 1 ; i++) {
             for (int j = columna-1; j <= columna + 1 ; j++) {
-                if(i>= 0 && i < FILAS && j >= 0  && j < COLUMNAS){
+                if(i>= 0 && i < getTamano() && j >= 0  && j < getTamano()){
                     if (!(i == fila && j == columna)) {
 
                         if(tablero[i][j].tieneMina()){
@@ -54,8 +77,8 @@ public class Tablero implements Serializable {
         int minasColocadas = 0;
 
         while(minasColocadas < CANT_MINAS){
-            int fila = random.nextInt(FILAS);
-            int columna = random.nextInt(COLUMNAS);
+            int fila = random.nextInt(getTamano());
+            int columna = random.nextInt(getTamano());
 
             boolean esLaLibre = fila == filaLibre && columna == columnaLibre;
 
@@ -68,8 +91,8 @@ public class Tablero implements Serializable {
     }
 
     private void inicializar() {
-        for (int fila = 0; fila < FILAS ; fila++) {
-            for (int columna = 0; columna < COLUMNAS ; columna++) {
+        for (int fila = 0; fila < getTamano() ; fila++) {
+            for (int columna = 0; columna < getTamano() ; columna++) {
                 tablero[fila][columna] = new Celda();
             }
 
@@ -78,24 +101,25 @@ public class Tablero implements Serializable {
 
     public void mostrar(){
 
-        System.out.println("\n     0  1  2  3  4  5  6  7");
-        System.out.println("   -------------------------");
+        StringBuilder encabezado = new StringBuilder("\n     ");
+        for (int columna = 0; columna < getTamano(); columna++) {
+            encabezado.append(String.format("%2d ", columna));
+        }
+        System.out.println(encabezado);
+        System.out.println("    " + "-".repeat(getTamano() * 3 + 1));
 
-        for(int fila = 0; fila < FILAS; fila++){
+        for(int fila = 0; fila < getTamano(); fila++){
 
-            System.out.print(fila + " | ");
+            System.out.print(String.format("%2d | ", fila));
 
-            for(int columna = 0; columna < COLUMNAS; columna++){
+            for(int columna = 0; columna < getTamano(); columna++){
 
                 Celda celda = tablero[fila][columna];
 
                 if(celda.estaDescubierta()){
-                    if(celda.tieneMina()){
-                        System.out.print(" * ");
-                    }
-                    else {
-                        System.out.print(" " + celda.getMinasCercanas() + " ");
-                    }
+                    String contenido = celda.tieneMina() ? " * " : " " + celda.getMinasCercanas() + " ";
+                    ColorJugador color = celda.getColor();
+                    System.out.print(color == null ? contenido : color.pintar(contenido));
                 }else{
                     System.out.print(" - ");
                 }
@@ -109,6 +133,11 @@ public class Tablero implements Serializable {
     }
 
     public ResultadoJugada descubrirCelda(int fila,int columna){
+        return descubrirCelda(fila, columna, null);
+    }
+
+    /** Igual que {@link #descubrirCelda(int, int)}, pintando lo que se abre con el color indicado. */
+    public ResultadoJugada descubrirCelda(int fila,int columna,ColorJugador color){
         if(!posicionValida(fila,columna)){
             System.out.println("Posicion invalida");
             return ResultadoJugada.INVALIDA;
@@ -129,11 +158,11 @@ public class Tablero implements Serializable {
 
         if(!celda.tieneMina() && celda.getMinasCercanas()==0){
 
-            abrirCeros(fila,columna);
+            abrirCeros(fila,columna,color);
 
         }else{
 
-            celda.descubrir();
+            celda.descubrir(color);
 
 
         }
@@ -146,12 +175,12 @@ public class Tablero implements Serializable {
         return new VistaTablero() {
             @Override
             public int filas() {
-                return FILAS;
+                return getTamano();
             }
 
             @Override
             public int columnas() {
-                return COLUMNAS;
+                return getTamano();
             }
 
             @Override
@@ -170,18 +199,18 @@ public class Tablero implements Serializable {
     }
 
     public boolean posicionValida(int fila, int columna){
-        return fila >= 0 && fila < FILAS && columna >= 0 && columna < COLUMNAS;
+        return fila >= 0 && fila < getTamano() && columna >= 0 && columna < getTamano();
     }
 
     public boolean ganoJugador(){
-        return contarCeldasDescubiertas() == (FILAS * COLUMNAS - CANT_MINAS);
+        return contarCeldasDescubiertas() == (getTamano() * getTamano() - CANT_MINAS);
     }
 
     /** Cantidad de celdas sin mina que están descubiertas. */
     public int contarCeldasDescubiertas(){
         int descubiertas = 0;
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++) {
+        for (int fila = 0; fila < getTamano(); fila++) {
+            for (int columna = 0; columna < getTamano(); columna++) {
                 Celda celda = tablero[fila][columna];
                         if(celda.estaDescubierta() && !celda.tieneMina()){
                             descubiertas++;
@@ -193,8 +222,8 @@ public class Tablero implements Serializable {
     }
 
     public void revelarMinas(){
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++) {
+        for (int fila = 0; fila < getTamano(); fila++) {
+            for (int columna = 0; columna < getTamano(); columna++) {
                 if(tablero[fila][columna].tieneMina()){
                     tablero[fila][columna].descubrir();
                 }
@@ -203,6 +232,10 @@ public class Tablero implements Serializable {
     }
 
     public void abrirCeros(int fila,int columna){
+        abrirCeros(fila, columna, null);
+    }
+
+    private void abrirCeros(int fila,int columna,ColorJugador color){
         if(!posicionValida(fila,columna)){
             return;
         }
@@ -213,7 +246,7 @@ public class Tablero implements Serializable {
             return;
         }
 
-        celda.descubrir();
+        celda.descubrir(color);
 
         if (celda.getMinasCercanas()!= 0){
             return;
@@ -222,7 +255,7 @@ public class Tablero implements Serializable {
         for (int i = fila - 1; i <= fila + 1 ; i++) {
             for (int j = columna - 1 ; j <= columna + 1; j++) {
                 if(!(i == fila && j == columna)){
-                    abrirCeros(i,j);
+                    abrirCeros(i,j,color);
                 }
             }
 

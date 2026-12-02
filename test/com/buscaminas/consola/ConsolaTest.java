@@ -63,6 +63,16 @@ class ConsolaTest {
     }
 
     @Test
+    void despuesDeUnNumeroSeLeeLaLineaSiguiente() {
+        teclear("2\n  Ana María  \n\n3\n");
+
+        assertEquals(2, Consola.leerEntero());
+        assertEquals("Ana María", Consola.leerLinea());
+        assertEquals("", Consola.leerLinea());
+        assertEquals(3, Consola.leerEntero());
+    }
+
+    @Test
     void siLaEntradaSeTerminaLanzaExcepcion() {
         teclear("abc");
 

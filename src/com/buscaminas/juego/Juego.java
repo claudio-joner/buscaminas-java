@@ -8,6 +8,7 @@ import com.buscaminas.persistencia.GestorPartidas;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Juego implements Serializable {
     // Valor fijado para que se sigan pudiendo recuperar las partidas guardadas.
@@ -102,7 +103,7 @@ public class Juego implements Serializable {
 
         while(getJugando()){
 
-            getTablero().mostrar();
+            mostrarEstado();
 
             // La CPU juega sin pasar por el menú de partida.
             if (jugadorActual() instanceof JugadorCPU) {
@@ -111,7 +112,8 @@ public class Juego implements Serializable {
                 continue;
             }
 
-            System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1));
+            System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1)
+                    + " (" + jugadorActual().nombrePintado() + ")");
 
             System.out.print(menu);
 
@@ -137,6 +139,14 @@ public class Juego implements Serializable {
         }
     }
 
+    /** Muestra el tablero y, debajo, las celdas que lleva abiertas cada jugador. */
+    private void mostrarEstado(){
+        getTablero().mostrar();
+        System.out.println("\nPuntajes: " + getJugadores().stream()
+                .map(j -> j.nombrePintado() + " " + j.getCeldasDescubiertas())
+                .collect(Collectors.joining(" | ")));
+    }
+
     private void realizarJugada(){
 
         Tablero tablero = getTablero();
@@ -154,13 +164,13 @@ public class Juego implements Serializable {
 
 
         if (!tablero.posicionValida(fila,columna)){
-            System.out.println("Fila o columna invalida, use valores de 0 a 7.");
+            System.out.println("Fila o columna invalida, use valores de 0 a " + (tablero.getTamano() - 1) + ".");
             return;
         }
 
         int descubiertasAntes = tablero.contarCeldasDescubiertas();
 
-        ResultadoJugada resultado = tablero.descubrirCelda(fila,columna);
+        ResultadoJugada resultado = tablero.descubrirCelda(fila,columna,jugador.getColor());
 
         if (resultado == ResultadoJugada.INVALIDA){
             return;
@@ -168,7 +178,7 @@ public class Juego implements Serializable {
 
         if (resultado == ResultadoJugada.MINA){
             tablero.revelarMinas();
-            tablero.mostrar();
+            mostrarEstado();
             anunciarMina(jugador);
             setJugando(false);
             descartarAutoguardado();
@@ -178,7 +188,7 @@ public class Juego implements Serializable {
         sumarCeldas(jugador, tablero.contarCeldasDescubiertas() - descubiertasAntes);
 
         if(tablero.ganoJugador()){
-            tablero.mostrar();
+            mostrarEstado();
             anunciarTableroDespejado();
             setJugando(false);
             descartarAutoguardado();

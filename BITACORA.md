@@ -249,13 +249,48 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
   - 15 partidas contra la CPU con jugadas al azar terminaron con un ganador (todas por una mina).
 - No se probó tecleando en una terminal ni cerrando la ventana de la consola.
 
+### 38. Publicación de v0.4
+- `release/v0.4` se mergeó en `dev` (PR #23, `2c771f7`) y en `main` (PR #24, `7ab930d`).
+- La etiqueta `v0.4` está en `origin`, sobre `7ab930d`.
+- Revisión posterior: `main` y `dev` tienen el mismo contenido y los tests sobre una copia de `main` dan 433, 0 fallos.
+
+### 39. Tareas nuevas
+- El usuario pidió: nombres de los jugadores, color por jugador, ancho del tablero configurable, celdas pintadas según quién las descubrió y resumen de puntajes.
+- Se agregaron como T-028 a T-032. No se implementó ninguna.
+- Observaciones para implementarlas:
+  - T-030: `mostrar()` tiene el encabezado escrito a mano, y la cantidad de minas (10) y el mensaje "use valores de 0 a 7" son fijos. Cambiar `COLUMNAS` de constante a dato de la partida afecta las partidas guardadas.
+  - T-031: hoy `Celda` no registra quién la descubrió; hace falta guardarlo sin invalidar las partidas guardadas.
+  - T-032: el conteo por jugador ya existe (T-004), pero solo se muestra al despejar el tablero contra la CPU.
+- Sin decidir:
+  - T-029: si cada jugador elige su color o se asigna automáticamente.
+  - T-030: si cambia solo el ancho o también el alto, qué límites tiene y cuántas minas lleva.
+  - T-031: si se pintan las celdas de todos los jugadores o solo las del que tiene el turno.
+  - T-032: si se muestra siempre en cada turno o como opción del menú de partida.
+
+### 40. Decisiones del usuario
+- Cada jugador elige su color.
+- El tablero es siempre cuadrado, con un 15 % de minas como mínimo.
+- Las celdas se pintan con el color de quien las descubrió, las de todos los jugadores.
+- Puntajes debajo del tablero en cada turno (propuesta que el usuario dejó sin cambios).
+
+### 41. T-028 a T-032
+- Rama `feature/T-028-jugadores-colores-y-tablero`, creada desde `feature/T-028-registrar-tareas` (`95103f3`).
+- T-028: se pide el nombre de cada jugador. Vacío queda "Jugador N", máximo 15 caracteres, sin repetidos y sin "CPU".
+- T-032: "Puntajes: ..." debajo del tablero en cada turno y al terminar.
+- T-029: enum `ColorJugador` con 6 colores ANSI; no se repiten, así que hay un máximo de 6 jugadores. La CPU toma el primer color libre.
+- T-031: `Celda` guarda el color de quien la descubrió. Se fijó su `serialVersionUID`.
+- T-030: se pide el tamaño, de 5 a 20 (límites elegidos al implementar). Minas: 15 % redondeado hacia arriba (8x8 sigue con 10).
+- `mvn clean test`: 468 tests, 0 fallos (incluye tests repetidos).
+- Prueba con el programa real, con entrada redirigida: se recupera una partida guardada con `v0.4` y se juega contra la CPU en un tablero de 12x12.
+- No se probó cómo se ven los colores en una consola, ni nombres con acentos tecleados en una terminal.
+
 ## Estado actual
-- Rama actual: `release/v0.4`.
-- `origin/main` en `c256d9b`, etiquetado `v0.3`.
-- `origin/dev` en `f4f8a9b`.
-- Todas las tareas de `TAREAS.md` (T-001 a T-027) están hechas.
+- Rama actual: `feature/T-028-jugadores-colores-y-tablero`.
+- `origin/main` en `7ab930d`, etiquetado `v0.4`.
+- Todas las tareas de `TAREAS.md` (T-001 a T-032) están hechas.
 
 ## Próximos pasos sugeridos
-- Probar a mano antes de publicar.
-- Mergear `release/v0.4` en `main` y en `dev`, y etiquetar `v0.4` sobre `main`.
+- Probar a mano en la consola los colores y los nombres con acentos.
+- Mergear la PR contra `dev`.
+- Preparar la release `v0.5`.
 - Borrar las ramas ya integradas.

@@ -10,6 +10,21 @@ public abstract class Jugador implements Serializable {
 
     private String nombre;
     private int celdasDescubiertas;
+    /** null en las partidas guardadas antes de que hubiera colores. */
+    private ColorJugador color;
+
+    public ColorJugador getColor() {
+        return color;
+    }
+
+    public void setColor(ColorJugador color) {
+        this.color = color;
+    }
+
+    /** El nombre pintado con el color del jugador, si tiene uno. */
+    public String nombrePintado() {
+        return color == null ? nombre : color.pintar(nombre);
+    }
 
     public String getNombre() {
         return nombre;
