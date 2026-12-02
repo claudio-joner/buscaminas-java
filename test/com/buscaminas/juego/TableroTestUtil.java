@@ -35,12 +35,22 @@ final class TableroTestUtil {
             Field campo = Tablero.class.getDeclaredField("tablero");
             campo.setAccessible(true);
             campo.set(tablero, celdas);
+            Field pendientes = Tablero.class.getDeclaredField("minasPendientes");
+            pendientes.setAccessible(true);
+            pendientes.set(tablero, false);
             Method calcular = Tablero.class.getDeclaredMethod("calcularMinasCercanas");
             calcular.setAccessible(true);
             calcular.invoke(tablero);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
+        return tablero;
+    }
+
+    /** Tablero al azar con las minas ya colocadas, como queda tras una primera jugada en (0,0). */
+    static Tablero conMinasAlAzar() {
+        Tablero tablero = new Tablero();
+        tablero.descubrirCelda(0, 0);
         return tablero;
     }
 

@@ -4,7 +4,7 @@ Juego de Buscaminas por consola, escrito en Java.
 
 ## Características
 
-- Tablero de 8x8 con 10 minas colocadas al azar.
+- Tablero de 8x8 con 10 minas colocadas al azar en la primera jugada, que por eso nunca es una mina.
 - Modo un jugador y modo multijugador por turnos (Jugador vs Jugador).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
 - Guardar y recuperar partida (tablero, jugadores y turno) en el archivo `partida.dat`.
