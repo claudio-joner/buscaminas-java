@@ -162,6 +162,26 @@ class JuegoTest {
         assertEquals(2, texto().lines().filter("===== MENU PARTIDA ====="::equals).count());
     }
 
+    // ---- T-032: puntajes ----
+
+    @Test
+    void losPuntajesSeMuestranEnCadaTurnoYSeActualizan() {
+        teclear("1", "0", "1", "3", "2");
+        juego.iniciar();
+
+        assertEquals(List.of("Puntajes: Ana 0 | Luis 0 | Eva 0", "Puntajes: Ana 1 | Luis 0 | Eva 0"),
+                texto().lines().filter(l -> l.startsWith("Puntajes:")).toList());
+    }
+
+    @Test
+    void alTerminarLaPartidaSeMuestranLosPuntajesFinales() {
+        teclear("1", "0", "1", "1", "0", "0");
+        juego.iniciar();
+
+        assertEquals("Puntajes: Ana 1 | Luis 0 | Eva 0",
+                texto().lines().filter(l -> l.startsWith("Puntajes:")).reduce((a, b) -> b).orElseThrow());
+    }
+
     private String texto() {
         return salida.toString(StandardCharsets.UTF_8);
     }

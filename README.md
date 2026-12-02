@@ -42,6 +42,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
    - `*` mina
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
    - Contra la CPU: quien pisa una mina hace ganar al rival; con el tablero despejado gana quien abrió más celdas (puede haber empate).
+   - Debajo del tablero se muestran los puntajes: las celdas que lleva abiertas cada jugador.
 5. Desde el menú de partida puedes **Guardar partida** o **Salir**. Al salir pregunta si quieres guardar.
 6. La partida se autoguarda después de cada jugada válida, sin pisar la que guardaste. Si existen las dos, **Recuperar Partida** pregunta cuál cargar. El autoguardado se borra cuando la partida termina.
 

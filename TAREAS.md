@@ -37,4 +37,4 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-029 | Pendiente | Asignar un color a cada jugador |
 | T-030 | Pendiente | Poder cambiar el ancho del tablero |
 | T-031 | Pendiente | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
-| T-032 | Pendiente | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
+| T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
