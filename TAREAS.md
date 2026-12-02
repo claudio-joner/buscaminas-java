@@ -10,8 +10,8 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-002 | Hecha | Agregar un README con descripción, cómo compilar/ejecutar y reglas del juego |
 | T-003 | Hecha | Distinguir jugada inválida de jugada válida en `descubrirCelda` (devolver `INVALIDA`, `SEGURA` o `MINA`) para no consumir turno ni cambiar de jugador por una celda ya abierta |
 | T-004 | Hecha | Usar `sumarCeldaDescubiertas()` desde `Juego` para llevar el conteo por jugador, o eliminar el contador |
-| T-005 | Pendiente | Validar la entrada por consola (`nextInt()` falla con texto) en menús y en `JugadorHumano` |
-| T-006 | Pendiente | Compartir un único `Scanner` en lugar de varios sobre `System.in` |
+| T-005 | Hecha | Validar la entrada por consola (`nextInt()` falla con texto) en menús y en `JugadorHumano` |
+| T-006 | Hecha | Compartir un único `Scanner` en lugar de varios sobre `System.in` |
 | T-007 | Pendiente | Preguntar si guardar al salir de una partida |
 | T-008 | Pendiente | Que `GestorPartidas.guardar` informe al llamador si falló |
 | T-009 | Hecha | Reemplazar el tamaño 8 y el 64 fijos en `Tablero` por constantes (`FILAS`, `COLUMNAS`) |

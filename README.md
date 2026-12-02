@@ -52,6 +52,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
 src/
 ├── Main.java
 └── com/buscaminas/
+    ├── consola/       Consola (entrada por teclado)
     ├── menu/          MenuPrincipal
     ├── juego/         Juego, Tablero, Celda
     ├── jugadores/     Jugador, JugadorHumano
