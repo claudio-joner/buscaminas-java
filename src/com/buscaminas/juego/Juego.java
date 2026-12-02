@@ -3,6 +3,7 @@ package com.buscaminas.juego;
 
 import com.buscaminas.consola.Consola;
 import com.buscaminas.jugadores.Jugador;
+import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.persistencia.GestorPartidas;
 
 import java.io.Serializable;
@@ -103,6 +104,13 @@ public class Juego implements Serializable {
 
             getTablero().mostrar();
 
+            // La CPU juega sin pasar por el menú de partida.
+            if (jugadorActual() instanceof JugadorCPU) {
+                System.out.println("\nTurno de la CPU");
+                realizarJugada();
+                continue;
+            }
+
             System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1));
 
             System.out.print(menu);
@@ -136,9 +144,13 @@ public class Juego implements Serializable {
         Jugador jugador = jugadorActual();
 
 
-        int [] posicion = jugador.elegirCelda();
+        int [] posicion = jugador.elegirCelda(tablero.vista());
         int fila = posicion[0];
         int columna = posicion[1];
+
+        if (jugador instanceof JugadorCPU){
+            System.out.println("La CPU elige fila " + fila + ", columna " + columna + ".");
+        }
 
 
         if (!tablero.posicionValida(fila,columna)){
@@ -157,7 +169,7 @@ public class Juego implements Serializable {
         if (resultado == ResultadoJugada.MINA){
             tablero.revelarMinas();
             tablero.mostrar();
-            System.out.println("\nMensaje: BOOM... PERDISTE.");
+            anunciarMina(jugador);
             setJugando(false);
             descartarAutoguardado();
             return;
@@ -167,7 +179,7 @@ public class Juego implements Serializable {
 
         if(tablero.ganoJugador()){
             tablero.mostrar();
-            System.out.println("\nMensaje: GANASTE");
+            anunciarTableroDespejado();
             setJugando(false);
             descartarAutoguardado();
         }
@@ -223,6 +235,46 @@ public class Juego implements Serializable {
             System.out.println("La partida NO se guardó.");
         }
         return guardada;
+    }
+
+    private boolean contraCPU(){
+        return getJugadores().stream().anyMatch(j -> j instanceof JugadorCPU);
+    }
+
+    /** Contra la CPU, quien pisa la mina hace ganar al rival. */
+    private void anunciarMina(Jugador jugador){
+        if (!contraCPU()) {
+            System.out.println("\nMensaje: BOOM... PERDISTE.");
+        } else if (jugador instanceof JugadorCPU) {
+            System.out.println("\nMensaje: BOOM... la CPU pisó una mina. GANASTE");
+        } else {
+            System.out.println("\nMensaje: BOOM... PERDISTE. Gana la CPU.");
+        }
+    }
+
+    /** Contra la CPU, con el tablero despejado gana quien abrió más celdas. */
+    private void anunciarTableroDespejado(){
+        if (!contraCPU()) {
+            System.out.println("\nMensaje: GANASTE");
+            return;
+        }
+        int propias = 0;
+        int rivales = 0;
+        for (Jugador jugador : getJugadores()) {
+            if (jugador instanceof JugadorCPU) {
+                rivales += jugador.getCeldasDescubiertas();
+            } else {
+                propias += jugador.getCeldasDescubiertas();
+            }
+        }
+        System.out.println("\nCeldas abiertas: tú " + propias + ", CPU " + rivales + ".");
+        if (propias > rivales) {
+            System.out.println("Mensaje: GANASTE");
+        } else if (propias < rivales) {
+            System.out.println("Mensaje: PERDISTE. Gana la CPU.");
+        } else {
+            System.out.println("Mensaje: EMPATE");
+        }
     }
 
     private void autoguardar(){

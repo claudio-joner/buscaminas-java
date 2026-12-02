@@ -3,6 +3,7 @@ package com.buscaminas.menu;
 import com.buscaminas.consola.Consola;
 import com.buscaminas.juego.Juego;
 import com.buscaminas.jugadores.Jugador;
+import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.persistencia.GestorPartidas;
 
@@ -144,7 +145,7 @@ public class MenuPrincipal {
                     iniciarPersonaVsPersona();
                     break;
                 case 2:
-                    System.out.println("Opcion Jugador vs PC");
+                    iniciarContraCPU();
                     break;
 
                 case 3:
@@ -161,6 +162,13 @@ public class MenuPrincipal {
     private void iniciarSinglePlayer() {
         List<Jugador> jugadores = new ArrayList<>();
         jugadores.add(new JugadorHumano("Jugador 1"));
+        new Juego(jugadores).iniciar();
+    }
+
+    private void iniciarContraCPU() {
+        List<Jugador> jugadores = new ArrayList<>();
+        jugadores.add(new JugadorHumano("Jugador 1"));
+        jugadores.add(new JugadorCPU("CPU"));
         new Juego(jugadores).iniciar();
     }
 

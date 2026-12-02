@@ -1,8 +1,13 @@
 package com.buscaminas.jugadores;
 
+import com.buscaminas.juego.VistaTablero;
+
 import java.io.Serializable;
 
 public abstract class Jugador implements Serializable {
+    // Valor fijado para que se sigan pudiendo recuperar las partidas guardadas.
+    private static final long serialVersionUID = -7234579447014124766L;
+
     private String nombre;
     private int celdasDescubiertas;
 
@@ -31,5 +36,6 @@ public abstract class Jugador implements Serializable {
         setCeldasDescubiertas(getCeldasDescubiertas() + 1);
     }
 
-    public abstract int[] elegirCelda();
+    /** @return la posición elegida, como {fila, columna}. */
+    public abstract int[] elegirCelda(VistaTablero tablero);
 }
