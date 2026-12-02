@@ -13,9 +13,22 @@ public final class Consola {
     private Consola() {
     }
 
-    /** Lee el siguiente número entero. */
+    /**
+     * Lee el siguiente número entero. Si se escribe otra cosa, avisa, descarta el resto de la línea
+     * y sigue esperando.
+     *
+     * @throws java.util.NoSuchElementException si la entrada se terminó.
+     */
     public static int leerEntero() {
-        return teclado().nextInt();
+        Scanner entrada = teclado();
+        while (!entrada.hasNextInt()) {
+            entrada.next();
+            if (entrada.hasNextLine()) {
+                entrada.nextLine();
+            }
+            System.out.println("Entrada inválida, escribe un número.");
+        }
+        return entrada.nextInt();
     }
 
     private static Scanner teclado() {
