@@ -195,17 +195,30 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - La PR #17 (`release/v0.3`) se mergeó en `main` (`c256d9b`).
 - Se creó la etiqueta anotada `v0.3` sobre `c256d9b` y se subió a `origin`.
 
+## Sesión 2026-12-02
+
+### 29. Pull request #18
+- `release/v0.3` se mergeó en `dev` (`f387239`). Las ramas ya integradas no aparecen en local ni en el remoto.
+
+### 30. T-006 y T-005: entrada por consola
+- Rama `feature/T-006-scanner-compartido`, creada desde `dev`; incluye las dos tareas, en commits separados.
+- Nueva clase `com.buscaminas.consola.Consola`, con el único `Scanner` sobre `System.in`. La usan `MenuPrincipal`, `Juego` y `JugadorHumano`. Solo crea otro `Scanner` si `System.in` se reemplaza (tests).
+- `Consola.leerEntero()` avisa "Entrada inválida, escribe un número.", descarta el resto de la línea y vuelve a leer, sin repetir el menú.
+- Los `serialVersionUID` de las clases que se guardan no cambiaron (comprobado con `serialver`).
+- `ConsolaSimulada` ahora entrega toda la entrada en un solo flujo. Nuevo `ConsolaTest`.
+- `mvn clean test`: 95 tests, 0 fallos, `BUILD SUCCESS`.
+- Prueba con el programa real, con entrada redirigida: el texto se rechaza en los menús y en la cantidad de jugadores.
+- Sin cambios: si la entrada se termina (fin de archivo), el programa sigue cerrando con `NoSuchElementException`.
+
 ## Estado actual
-- Rama actual: `release/v0.3`.
+- Rama actual: `feature/T-006-scanner-compartido`.
 - `origin/main` en `c256d9b`, etiquetado `v0.3`.
-- Falta integrar `release/v0.3` en `dev`.
-- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
-- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- `origin/dev` en `f387239`.
+- Tareas hechas: T-001 a T-006, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
+- Pendientes: T-007, T-008, T-011, T-012, T-017, T-021 y T-023.
 
 ## Próximos pasos sugeridos
-- Mergear la PR de `release/v0.3` contra `dev`.
-- Después del merge, borrar en local y en el remoto las ramas ya integradas: `feature/junit-setup`, `feature/turnos`, `feature/T-003-jugada-invalida`, `feature/T-004-celdas-por-jugador`, `feature/T-026-autoguardado` y `release/v0.3`. Se conservan `main`, `dev` y `master`.
-- Probar a mano el autoguardado, cerrando la consola en medio de una partida.
-- Implementar T-012, que ya tiene T-004 resuelta.
-- Hacer T-017, que ya no depende de otras decisiones.
-- Decidir T-005 y T-006, de las que dependen T-021 y T-023.
+- Mergear la PR de `feature/T-006-scanner-compartido` contra `dev`.
+- Probar a mano en la consola: escribir texto en un menú y cerrar la ventana en medio de una partida (autoguardado).
+- Hacer T-017, T-021 y T-023.
+- Implementar T-012.

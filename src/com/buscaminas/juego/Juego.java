@@ -1,12 +1,12 @@
 package com.buscaminas.juego;
 
 
+import com.buscaminas.consola.Consola;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.persistencia.GestorPartidas;
 
 import java.io.Serializable;
 import java.util.List;
-import java.util.Scanner;
 
 public class Juego implements Serializable {
     // Valor fijado para que se sigan pudiendo recuperar las partidas guardadas.
@@ -14,7 +14,6 @@ public class Juego implements Serializable {
 
     private Tablero tablero;
     private boolean jugando ;
-    private transient Scanner teclado;
     private List<Jugador> jugadores;
     private int indiceTurnoActual;
     /** Indica que el autoguardado que hay en disco es de esta partida. */
@@ -85,13 +84,6 @@ public class Juego implements Serializable {
         setIndiceTurnoActual(0);
     }
 
-    private Scanner teclado() {
-        if (teclado == null) {
-            teclado = new Scanner(System.in);
-        }
-        return teclado;
-    }
-
     /** Ejecuta el bucle de la partida (nueva o recuperada). */
     public void iniciar() {
         setJugando(true);
@@ -115,7 +107,7 @@ public class Juego implements Serializable {
 
             System.out.print(menu);
 
-            int opcion = teclado().nextInt();
+            int opcion = Consola.leerEntero();
 
             switch(opcion){
 
@@ -150,13 +142,6 @@ public class Juego implements Serializable {
         int fila = posicion[0];
         int columna = posicion[1];
 
-
-        //Se rememplaza por la linea anterior.
-        /*System.out.print("Fila: ");
-        int fila = teclado().nextInt();
-
-        System.out.print("Columna: ");
-        int columna = teclado().nextInt();*/
 
         if (!tablero.posicionValida(fila,columna)){
             System.out.println("Fila o columna invalida, use valores de 0 a 7.");
