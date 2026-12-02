@@ -141,6 +141,34 @@ public class Tablero implements Serializable {
         return celda.tieneMina() ? ResultadoJugada.MINA : ResultadoJugada.SEGURA;
     }
 
+    /** Vista de solo lectura que no permite saber dónde están las minas tapadas. */
+    public VistaTablero vista(){
+        return new VistaTablero() {
+            @Override
+            public int filas() {
+                return FILAS;
+            }
+
+            @Override
+            public int columnas() {
+                return COLUMNAS;
+            }
+
+            @Override
+            public boolean estaDescubierta(int fila, int columna) {
+                return tablero[fila][columna].estaDescubierta();
+            }
+
+            @Override
+            public int minasCercanas(int fila, int columna) {
+                if (!estaDescubierta(fila, columna)) {
+                    throw new IllegalStateException("Celda tapada");
+                }
+                return tablero[fila][columna].getMinasCercanas();
+            }
+        };
+    }
+
     public boolean posicionValida(int fila, int columna){
         return fila >= 0 && fila < FILAS && columna >= 0 && columna < COLUMNAS;
     }

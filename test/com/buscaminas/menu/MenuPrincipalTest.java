@@ -87,6 +87,16 @@ class MenuPrincipalTest {
     }
 
     @Test
+    void jugadorContraCpuAbreElTablero() {
+        // Nueva partida, multijugador, contra la CPU, salir sin guardar y volver.
+        ejecutar("1", "2", "2", "3", "2", "3", "3", "3");
+
+        assertTrue(texto().contains("Turno del jugador 1"));
+        assertTrue(texto().contains("Saliendo de partida"));
+        assertTrue(texto().contains("Adios"));
+    }
+
+    @Test
     void losSubmenusRechazanOpcionesInexistentes() {
         ejecutar("1", "9", "2", "9", "3", "3", "3");
 

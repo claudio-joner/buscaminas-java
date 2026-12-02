@@ -1,5 +1,6 @@
 package com.buscaminas.jugadores;
 
+import com.buscaminas.juego.Tablero;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +52,7 @@ class JugadorHumanoTest {
         System.setIn(new ByteArrayInputStream("3\n5\n".getBytes()));
         JugadorHumano jugador = new JugadorHumano("Ana");
 
-        assertArrayEquals(new int[]{3, 5}, jugador.elegirCelda());
+        assertArrayEquals(new int[]{3, 5}, jugador.elegirCelda(new Tablero().vista()));
     }
 
     @Test
@@ -59,7 +60,7 @@ class JugadorHumanoTest {
         System.setIn(new ByteArrayInputStream("1\n2\n6\n7\n".getBytes()));
         JugadorHumano jugador = new JugadorHumano("Ana");
 
-        assertArrayEquals(new int[]{1, 2}, jugador.elegirCelda());
-        assertArrayEquals(new int[]{6, 7}, jugador.elegirCelda());
+        assertArrayEquals(new int[]{1, 2}, jugador.elegirCelda(new Tablero().vista()));
+        assertArrayEquals(new int[]{6, 7}, jugador.elegirCelda(new Tablero().vista()));
     }
 }
