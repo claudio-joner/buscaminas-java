@@ -1,6 +1,7 @@
 package com.buscaminas.juego;
 
 import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.jugadores.ColorJugador;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.persistencia.GestorPartidas;
@@ -180,6 +181,48 @@ class JuegoTest {
 
         assertEquals("Puntajes: Ana 1 | Luis 0 | Eva 0",
                 texto().lines().filter(l -> l.startsWith("Puntajes:")).reduce((a, b) -> b).orElseThrow());
+    }
+
+    // ---- T-031: celdas pintadas ----
+
+    @Test
+    void cadaCeldaQuedaConElColorDeQuienLaDescubrio() {
+        jugadores.get(0).setColor(ColorJugador.ROJO);
+        jugadores.get(1).setColor(ColorJugador.AZUL);
+
+        // Ana abre (0,1) y Luis (1,0), las dos con un 1.
+        teclear("1", "0", "1", "1", "1", "0", "3", "2");
+        juego.iniciar();
+
+        Celda[][] celdas = TableroTestUtil.celdas(tablero);
+        assertEquals(ColorJugador.ROJO, celdas[0][1].getColor());
+        assertEquals(ColorJugador.AZUL, celdas[1][0].getColor());
+        assertNull(celdas[1][1].getColor());
+        assertTrue(texto().contains(ColorJugador.ROJO.pintar(" 1 ")));
+        assertTrue(texto().contains(ColorJugador.AZUL.pintar(" 1 ")));
+    }
+
+    @Test
+    void lasCeldasAbiertasEnCadenaTambienSePintan() {
+        jugadores.get(0).setColor(ColorJugador.VERDE);
+
+        teclear("1", "7", "7", "3", "2");
+        juego.iniciar();
+
+        Celda[][] celdas = TableroTestUtil.celdas(tablero);
+        assertEquals(ColorJugador.VERDE, celdas[7][7].getColor());
+        assertEquals(ColorJugador.VERDE, celdas[3][3].getColor());
+        assertNull(celdas[0][0].getColor());
+    }
+
+    @Test
+    void losColoresSeConservanAlGuardarYRecuperar() {
+        tablero.descubrirCelda(0, 1, ColorJugador.CIAN);
+        new GestorPartidas().guardar(juego);
+
+        Juego recuperado = new GestorPartidas().recuperar();
+
+        assertEquals(ColorJugador.CIAN, TableroTestUtil.celdas(recuperado.getTablero())[0][1].getColor());
     }
 
     private String texto() {

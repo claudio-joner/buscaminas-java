@@ -170,7 +170,7 @@ public class Juego implements Serializable {
 
         int descubiertasAntes = tablero.contarCeldasDescubiertas();
 
-        ResultadoJugada resultado = tablero.descubrirCelda(fila,columna);
+        ResultadoJugada resultado = tablero.descubrirCelda(fila,columna,jugador.getColor());
 
         if (resultado == ResultadoJugada.INVALIDA){
             return;

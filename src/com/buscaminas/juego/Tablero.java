@@ -1,6 +1,8 @@
 package com.buscaminas.juego;
 
 
+import com.buscaminas.jugadores.ColorJugador;
+
 import java.io.Serializable;
 import java.util.Random;
 
@@ -90,12 +92,9 @@ public class Tablero implements Serializable {
                 Celda celda = tablero[fila][columna];
 
                 if(celda.estaDescubierta()){
-                    if(celda.tieneMina()){
-                        System.out.print(" * ");
-                    }
-                    else {
-                        System.out.print(" " + celda.getMinasCercanas() + " ");
-                    }
+                    String contenido = celda.tieneMina() ? " * " : " " + celda.getMinasCercanas() + " ";
+                    ColorJugador color = celda.getColor();
+                    System.out.print(color == null ? contenido : color.pintar(contenido));
                 }else{
                     System.out.print(" - ");
                 }
@@ -109,6 +108,11 @@ public class Tablero implements Serializable {
     }
 
     public ResultadoJugada descubrirCelda(int fila,int columna){
+        return descubrirCelda(fila, columna, null);
+    }
+
+    /** Igual que {@link #descubrirCelda(int, int)}, pintando lo que se abre con el color indicado. */
+    public ResultadoJugada descubrirCelda(int fila,int columna,ColorJugador color){
         if(!posicionValida(fila,columna)){
             System.out.println("Posicion invalida");
             return ResultadoJugada.INVALIDA;
@@ -129,11 +133,11 @@ public class Tablero implements Serializable {
 
         if(!celda.tieneMina() && celda.getMinasCercanas()==0){
 
-            abrirCeros(fila,columna);
+            abrirCeros(fila,columna,color);
 
         }else{
 
-            celda.descubrir();
+            celda.descubrir(color);
 
 
         }
@@ -203,6 +207,10 @@ public class Tablero implements Serializable {
     }
 
     public void abrirCeros(int fila,int columna){
+        abrirCeros(fila, columna, null);
+    }
+
+    private void abrirCeros(int fila,int columna,ColorJugador color){
         if(!posicionValida(fila,columna)){
             return;
         }
@@ -213,7 +221,7 @@ public class Tablero implements Serializable {
             return;
         }
 
-        celda.descubrir();
+        celda.descubrir(color);
 
         if (celda.getMinasCercanas()!= 0){
             return;
@@ -222,7 +230,7 @@ public class Tablero implements Serializable {
         for (int i = fila - 1; i <= fila + 1 ; i++) {
             for (int j = columna - 1 ; j <= columna + 1; j++) {
                 if(!(i == fila && j == columna)){
-                    abrirCeros(i,j);
+                    abrirCeros(i,j,color);
                 }
             }
 

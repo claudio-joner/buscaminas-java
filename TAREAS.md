@@ -36,5 +36,5 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-028 | Hecha | Pedir el nombre a cada jugador al crear la partida |
 | T-029 | Hecha | Asignar un color a cada jugador |
 | T-030 | Pendiente | Poder cambiar el ancho del tablero |
-| T-031 | Pendiente | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
+| T-031 | Hecha | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
 | T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
