@@ -4,13 +4,11 @@ Juego de Buscaminas por consola, escrito en Java.
 
 ## Características
 
-- Tablero de 8x8 con 10 minas colocadas al azar.
-- Modo un jugador y modo multijugador por turnos (Jugador vs Jugador).
+- Tablero de 8x8 con 10 minas colocadas al azar en la primera jugada, que por eso nunca es una mina.
+- Modo un jugador y modo multijugador por turnos (Jugador vs Jugador o Jugador vs CPU).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
 - Guardar y recuperar partida (tablero, jugadores y turno) en el archivo `partida.dat`.
 - Autoguardado después de cada jugada válida en `autoguardado.dat`, para no perder jugadas si se cierra el programa.
-
-> Jugador vs CPU aparece en el menú pero todavía no está implementado.
 
 ## Requisitos
 
@@ -43,7 +41,8 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
    - un número: cantidad de minas en las 8 celdas vecinas
    - `*` mina
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
-5. Desde el menú de partida puedes **Guardar partida** o **Salir**.
+   - Contra la CPU: quien pisa una mina hace ganar al rival; con el tablero despejado gana quien abrió más celdas (puede haber empate).
+5. Desde el menú de partida puedes **Guardar partida** o **Salir**. Al salir pregunta si quieres guardar.
 6. La partida se autoguarda después de cada jugada válida, sin pisar la que guardaste. Si existen las dos, **Recuperar Partida** pregunta cuál cargar. El autoguardado se borra cuando la partida termina.
 
 ## Estructura del proyecto
@@ -52,9 +51,10 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
 src/
 ├── Main.java
 └── com/buscaminas/
+    ├── consola/       Consola (entrada por teclado)
     ├── menu/          MenuPrincipal
-    ├── juego/         Juego, Tablero, Celda
-    ├── jugadores/     Jugador, JugadorHumano
+    ├── juego/         Juego, Tablero, VistaTablero, Celda
+    ├── jugadores/     Jugador, JugadorHumano, JugadorCPU
     └── persistencia/  GestorPartidas
 ```
 

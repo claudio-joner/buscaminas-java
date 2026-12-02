@@ -1,17 +1,16 @@
 package com.buscaminas.menu;
 
+import com.buscaminas.consola.Consola;
 import com.buscaminas.juego.Juego;
 import com.buscaminas.jugadores.Jugador;
+import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.persistencia.GestorPartidas;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class MenuPrincipal {
-    private Scanner teclado = new Scanner(System.in);
-
     public void iniciar(){
         int opcion;
 
@@ -26,7 +25,7 @@ public class MenuPrincipal {
 
             System.out.println(mensajeMenuPrincipal);
 
-            opcion = teclado.nextInt();
+            opcion = Consola.leerEntero();
             switch (opcion){
                 case 1:
                     menuNuevaPartida();
@@ -68,7 +67,7 @@ public class MenuPrincipal {
         do {
             System.out.println(mensajeRecuperarPartida);
 
-            opcion = teclado.nextInt();
+            opcion = Consola.leerEntero();
 
             switch (opcion){
                 case 1:
@@ -107,7 +106,7 @@ public class MenuPrincipal {
         do {
             System.out.println(mensajeNuevaPartida);
 
-            opcion = teclado.nextInt();
+            opcion = Consola.leerEntero();
 
             switch (opcion){
                 case 1:
@@ -139,14 +138,14 @@ public class MenuPrincipal {
         do {
             System.out.println(mensajeNuevaPartida);
 
-            opcion = teclado.nextInt();
+            opcion = Consola.leerEntero();
 
             switch (opcion){
                 case 1:
                     iniciarPersonaVsPersona();
                     break;
                 case 2:
-                    System.out.println("Opcion Jugador vs PC");
+                    iniciarContraCPU();
                     break;
 
                 case 3:
@@ -166,9 +165,16 @@ public class MenuPrincipal {
         new Juego(jugadores).iniciar();
     }
 
+    private void iniciarContraCPU() {
+        List<Jugador> jugadores = new ArrayList<>();
+        jugadores.add(new JugadorHumano("Jugador 1"));
+        jugadores.add(new JugadorCPU("CPU"));
+        new Juego(jugadores).iniciar();
+    }
+
     private void iniciarPersonaVsPersona() {
         System.out.println("Cantidad de jugadores: ");
-        int cantidad = teclado.nextInt();
+        int cantidad = Consola.leerEntero();
 
         if(cantidad < 2 ){
             System.out.println("Debe haber al menos 2 jugadores.");

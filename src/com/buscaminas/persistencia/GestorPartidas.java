@@ -20,13 +20,17 @@ public class GestorPartidas {
      *
      * Convierte el objeto Tablero en bytes y lo almacena
      * en el archivo "partida.dat" para poder recuperarlo luego.
+     *
+     * @return true si se pudo guardar.
      */
-    public void guardar(Juego juego){
+    public boolean guardar(Juego juego){
         try {
             escribir(juego, ARCHIVO);
             System.out.println("Partida GUARDADA....");
+            return true;
         } catch (Exception e) {
             System.out.println("Error al guardar: " + e);
+            return false;
         }
     }
 

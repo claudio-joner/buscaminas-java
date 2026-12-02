@@ -12,12 +12,13 @@ public class Tablero implements Serializable {
     public static final int FILAS = 8;
     public static final int COLUMNAS = 8;
     private final int CANT_MINAS = 10;
+    /** Las minas se colocan en la primera jugada. En las partidas guardadas antes queda en false: ya las tienen. */
+    private boolean minasPendientes;
 
     public Tablero(){
         tablero = new Celda[FILAS][COLUMNAS];
         inicializar();
-        colocarMina();
-        calcularMinasCercanas();
+        minasPendientes = true;
     }
 
     private void calcularMinasCercanas() {
@@ -47,7 +48,8 @@ public class Tablero implements Serializable {
         return  cantidad;
     }
 
-    private void colocarMina() {
+    /** Coloca las minas al azar, dejando libre la celda de la primera jugada. */
+    private void colocarMinas(int filaLibre, int columnaLibre) {
         Random random = new Random();
         int minasColocadas = 0;
 
@@ -55,7 +57,9 @@ public class Tablero implements Serializable {
             int fila = random.nextInt(FILAS);
             int columna = random.nextInt(COLUMNAS);
 
-            if(!tablero[fila][columna].tieneMina()){
+            boolean esLaLibre = fila == filaLibre && columna == columnaLibre;
+
+            if(!esLaLibre && !tablero[fila][columna].tieneMina()){
                 tablero[fila][columna].colocarMina();
                 minasColocadas++;
             }
@@ -110,6 +114,12 @@ public class Tablero implements Serializable {
             return ResultadoJugada.INVALIDA;
         }
 
+        if(minasPendientes){
+            colocarMinas(fila,columna);
+            calcularMinasCercanas();
+            minasPendientes = false;
+        }
+
         Celda celda = tablero[fila][columna];
 
         if(celda.estaDescubierta()){
@@ -129,6 +139,34 @@ public class Tablero implements Serializable {
         }
 
         return celda.tieneMina() ? ResultadoJugada.MINA : ResultadoJugada.SEGURA;
+    }
+
+    /** Vista de solo lectura que no permite saber dónde están las minas tapadas. */
+    public VistaTablero vista(){
+        return new VistaTablero() {
+            @Override
+            public int filas() {
+                return FILAS;
+            }
+
+            @Override
+            public int columnas() {
+                return COLUMNAS;
+            }
+
+            @Override
+            public boolean estaDescubierta(int fila, int columna) {
+                return tablero[fila][columna].estaDescubierta();
+            }
+
+            @Override
+            public int minasCercanas(int fila, int columna) {
+                if (!estaDescubierta(fila, columna)) {
+                    throw new IllegalStateException("Celda tapada");
+                }
+                return tablero[fila][columna].getMinasCercanas();
+            }
+        };
     }
 
     public boolean posicionValida(int fila, int columna){

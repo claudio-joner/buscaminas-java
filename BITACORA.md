@@ -191,17 +191,71 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Una partida guardada con `v0.2` no se puede recuperar: el programa muestra el error y vuelve al menú.
 - No se probó a mano cerrando la ventana de la consola.
 
+### 28. Publicación de v0.3
+- La PR #17 (`release/v0.3`) se mergeó en `main` (`c256d9b`).
+- Se creó la etiqueta anotada `v0.3` sobre `c256d9b` y se subió a `origin`.
+
+## Sesión 2026-12-02
+
+### 29. Pull request #18
+- `release/v0.3` se mergeó en `dev` (`f387239`). Las ramas ya integradas no aparecen en local ni en el remoto.
+
+### 30. T-006 y T-005: entrada por consola
+- Rama `feature/T-006-scanner-compartido`, creada desde `dev`; incluye las dos tareas, en commits separados.
+- Nueva clase `com.buscaminas.consola.Consola`, con el único `Scanner` sobre `System.in`. La usan `MenuPrincipal`, `Juego` y `JugadorHumano`. Solo crea otro `Scanner` si `System.in` se reemplaza (tests).
+- `Consola.leerEntero()` avisa "Entrada inválida, escribe un número.", descarta el resto de la línea y vuelve a leer, sin repetir el menú.
+- Los `serialVersionUID` de las clases que se guardan no cambiaron (comprobado con `serialver`).
+- `ConsolaSimulada` ahora entrega toda la entrada en un solo flujo. Nuevo `ConsolaTest`.
+- `mvn clean test`: 95 tests, 0 fallos, `BUILD SUCCESS`.
+- Prueba con el programa real, con entrada redirigida: el texto se rechaza en los menús y en la cantidad de jugadores.
+- Sin cambios: si la entrada se termina (fin de archivo), el programa sigue cerrando con `NoSuchElementException`.
+
+### 31. Pull request #19
+- La PR de T-006 y T-005 se mergeó en `dev` (`ff5420a`).
+
+### 32. Pedido del usuario
+- Hacer la mayor cantidad de tareas sin commit ni push; al terminar, entregar un resumen con los comandos de commit y push y los links de las PR.
+
+### 33. Tests pendientes (T-017, T-021 y T-023)
+- Rama `test/T-017-tests-pendientes`.
+- Nuevos `TableroDescubrirCeldaTest`, `JuegoTest` y `MenuPrincipalTest`.
+
+### 34. Guardado y primera jugada (T-008, T-007 y T-011)
+- Rama `feature/T-008-guardado-y-primera-jugada`, encadenada a la de tests.
+- T-008: `GestorPartidas.guardar` devuelve `boolean`; la partida avisa "La partida NO se guardó."
+- T-007: al salir se pregunta si guardar (Sí, No, Cancelar). Se pregunta siempre. Si el guardado falla, no se sale.
+- T-011: las minas se colocan en la primera jugada, excluyendo la celda elegida (solo esa celda es segura, no sus vecinas). Las partidas guardadas antes conservan sus minas.
+
+### 35. T-012: Jugador vs CPU
+- Rama `feature/T-012-cpu`, encadenada a la anterior.
+- `JugadorCPU` (nivel Normal) y `VistaTablero`, una vista de solo lectura sin acceso a las minas. `elegirCelda` recibe la vista.
+- El turno de la CPU se juega sin menú. Mensajes de fin de partida según las reglas decididas en T-025.
+- Se fijaron los `serialVersionUID` de `Jugador` y `JugadorHumano` a los valores que tenían. Una partida guardada con `dev` (`ff5420a`) se recupera.
+- `mvn clean test`: 433 tests, 0 fallos (incluye tests repetidos).
+- Prueba con el programa real, con entrada redirigida: la CPU juega su turno.
+
+### 36. Pull requests #20, #21 y #22
+- Tests, guardado y primera jugada, y CPU se mergearon en `dev`, en ese orden. `dev` quedó en `f4f8a9b`.
+
+### 37. Release v0.4
+- Rama `release/v0.4`, creada desde `dev`.
+- `pom.xml`: la versión pasa de `0.3` a `0.4`.
+- `mvn clean test`: 433 tests, 0 fallos, `BUILD SUCCESS`.
+- Los comandos de compilación del README funcionan en bash y PowerShell, y el código compila con `--release 15`.
+- Pruebas con el programa real, con entrada automatizada:
+  - Se recupera el autoguardado después de matar el proceso.
+  - Se guarda al salir, se rechaza el texto y, con los dos archivos, el menú pregunta cuál recuperar.
+  - Se recupera una partida guardada con `v0.3`.
+  - 15 partidas contra la CPU con jugadas al azar terminaron con un ganador (todas por una mina).
+- No se probó tecleando en una terminal ni cerrando la ventana de la consola.
+
 ## Estado actual
-- Rama actual: `release/v0.3`.
-- `origin/dev` en `669f78f`; `origin/main` en `8dba9ae`.
-- Falta mergear `release/v0.3` en `main`.
-- Tareas hechas: T-001 a T-004, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
-- Pendientes: T-005 a T-008, T-011, T-012, T-017, T-021 y T-023.
+- Rama actual: `release/v0.4`.
+- `origin/main` en `c256d9b`, etiquetado `v0.3`.
+- `origin/dev` en `f4f8a9b`.
+- Todas las tareas de `TAREAS.md` (T-001 a T-027) están hechas.
 
 ## Próximos pasos sugeridos
-- Probar a mano el autoguardado, cerrando la consola en medio de una partida.
-- Abrir y mergear la PR de `release/v0.3` contra `main`.
-- Después del merge: etiquetar `v0.3`, integrar `release/v0.3` en `dev` y borrar las ramas ya integradas.
-- Implementar T-012, que ya tiene T-004 resuelta.
-- Hacer T-017, que ya no depende de otras decisiones.
-- Decidir T-005 y T-006, de las que dependen T-021 y T-023.
+- Probar a mano antes de publicar.
+- Mergear `release/v0.4` en `main` y en `dev`, y etiquetar `v0.4` sobre `main`.
+- Borrar las ramas ya integradas.
