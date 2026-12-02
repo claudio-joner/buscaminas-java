@@ -54,7 +54,7 @@ class JuegoJugadaTest {
     @Test
     void unaCeldaYaDescubiertaNoConsumeElTurno() {
         // El jugador 1 abre (1,3); el 2 repite esa celda y después abre (1,4).
-        teclear("1", "1", "3", "1", "1", "3", "1", "1", "4", "3");
+        teclear("1", "1", "3", "1", "1", "3", "1", "1", "4", "3", "2");
         juego.iniciar();
 
         assertTrue(texto().contains("Esta celda ya fue descubierta."));
@@ -64,7 +64,7 @@ class JuegoJugadaTest {
 
     @Test
     void unaPosicionFueraDelTableroNoConsumeElTurno() {
-        teclear("1", "8", "0", "3");
+        teclear("1", "8", "0", "3", "2");
         juego.iniciar();
 
         assertTrue(texto().contains("Fila o columna invalida"));
@@ -87,7 +87,7 @@ class JuegoJugadaTest {
     @Test
     void cadaJugadorSumaLasCeldasQueAbre() {
         // (1,3) y (1,4) tienen número: cada una abre solo esa celda.
-        teclear("1", "1", "3", "1", "1", "4", "1", "1", "5", "3");
+        teclear("1", "1", "3", "1", "1", "4", "1", "1", "5", "3", "2");
         juego.iniciar();
 
         assertEquals(2, celdasDe(0));
@@ -118,7 +118,7 @@ class JuegoJugadaTest {
     @Test
     void unaJugadaInvalidaNoSumaCeldas() {
         // El jugador 2 repite la celda del 1 y después elige una fuera del tablero.
-        teclear("1", "1", "3", "1", "1", "3", "1", "8", "0", "3");
+        teclear("1", "1", "3", "1", "1", "3", "1", "8", "0", "3", "2");
         juego.iniciar();
 
         assertEquals(1, celdasDe(0));

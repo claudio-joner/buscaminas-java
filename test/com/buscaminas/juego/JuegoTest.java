@@ -3,15 +3,19 @@ package com.buscaminas.juego;
 import com.buscaminas.RespaldoDePartidas;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
+import com.buscaminas.persistencia.GestorPartidas;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static com.buscaminas.juego.ConsolaSimulada.teclear;
@@ -81,7 +85,7 @@ class JuegoTest {
     @Test
     void elTurnoRotaEntreLosJugadoresYVuelveAlPrimero() {
         // Tres celdas con número, una por jugador, y salir.
-        teclear("1", "0", "1", "1", "1", "0", "1", "1", "1", "3");
+        teclear("1", "0", "1", "1", "1", "0", "1", "1", "1", "3", "2");
         juego.iniciar();
 
         assertEquals(0, juego.getIndiceTurnoActual());
@@ -114,6 +118,48 @@ class JuegoTest {
         assertTrue(texto().contains("GANASTE"));
         assertFalse(juego.getJugando());
         assertTrue(completo.ganoJugador());
+    }
+
+    // ---- T-007: preguntar si guardar al salir ----
+
+    @Test
+    void alSalirSePuedeGuardar() {
+        teclear("3", "1");
+        juego.iniciar();
+
+        assertTrue(new GestorPartidas().existePartidaGuardada());
+        assertFalse(juego.getJugando());
+    }
+
+    @Test
+    void alSalirSePuedeNoGuardar() {
+        teclear("3", "2");
+        juego.iniciar();
+
+        assertFalse(new GestorPartidas().existePartidaGuardada());
+        assertFalse(juego.getJugando());
+    }
+
+    @Test
+    void cancelarLaSalidaVuelveALaPartida() {
+        // Salir, opción inexistente, cancelar, y volver a salir sin guardar.
+        teclear("3", "9", "3", "3", "2");
+        juego.iniciar();
+
+        assertTrue(texto().contains("Opción inválida"));
+        assertEquals(2, texto().lines().filter("===== MENU PARTIDA ====="::equals).count());
+    }
+
+    @Test
+    void siFallaElGuardadoNoSeSaleDeLaPartida() throws IOException {
+        // Un directorio con el nombre del archivo impide escribirlo.
+        Files.createDirectory(Path.of("partida.dat"));
+
+        teclear("3", "1", "3", "2");
+        juego.iniciar();
+
+        assertTrue(texto().contains("La partida NO se guardó."));
+        assertEquals(2, texto().lines().filter("===== MENU PARTIDA ====="::equals).count());
     }
 
     private String texto() {

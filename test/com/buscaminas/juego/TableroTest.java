@@ -21,12 +21,12 @@ class TableroTest {
 
     @RepeatedTest(20)
     void tableroTieneExactamente10Minas() {
-        assertEquals(10, TableroTestUtil.contarMinas(new Tablero()));
+        assertEquals(10, TableroTestUtil.contarMinas(TableroTestUtil.conMinasAlAzar()));
     }
 
     @RepeatedTest(20)
     void minasCercanasCoincideConLasMinasVecinas() {
-        Celda[][] celdas = TableroTestUtil.celdas(new Tablero());
+        Celda[][] celdas = TableroTestUtil.celdas(TableroTestUtil.conMinasAlAzar());
 
         for (int f = 0; f < Tablero.FILAS; f++) {
             for (int c = 0; c < Tablero.COLUMNAS; c++) {
@@ -60,6 +60,45 @@ class TableroTest {
             }
         }
         return cantidad;
+    }
+
+    // ---- T-011: las minas se colocan en la primera jugada ----
+
+    @Test
+    void unTableroNuevoTodaviaNoTieneMinas() {
+        assertEquals(0, TableroTestUtil.contarMinas(new Tablero()));
+    }
+
+    @RepeatedTest(200)
+    void laPrimeraJugadaNuncaEsUnaMina() {
+        Tablero tablero = new Tablero();
+
+        assertEquals(ResultadoJugada.SEGURA, tablero.descubrirCelda(3, 4));
+        assertEquals(10, TableroTestUtil.contarMinas(tablero));
+    }
+
+    @Test
+    void unaPosicionInvalidaNoColocaLasMinas() {
+        Tablero tablero = new Tablero();
+
+        tablero.descubrirCelda(8, 8);
+
+        assertEquals(0, TableroTestUtil.contarMinas(tablero));
+    }
+
+    @Test
+    void lasJugadasSiguientesNoVuelvenAColocarMinas() {
+        Tablero tablero = TableroTestUtil.conMinasAlAzar();
+        Celda[][] celdas = TableroTestUtil.celdas(tablero);
+
+        for (int f = 0; f < Tablero.FILAS; f++) {
+            for (int c = 0; c < Tablero.COLUMNAS; c++) {
+                tablero.descubrirCelda(f, c);
+            }
+        }
+
+        assertSame(celdas, TableroTestUtil.celdas(tablero));
+        assertEquals(10, TableroTestUtil.contarMinas(tablero));
     }
 
     // ---- T-016: posicionValida ----
@@ -164,7 +203,7 @@ class TableroTest {
 
     @Test
     void ganoJugadorEsVerdaderoAlDescubrirTodasLasCeldasSinMina() {
-        Tablero tablero = new Tablero();
+        Tablero tablero = TableroTestUtil.conMinasAlAzar();
 
         descubrirSinMina(TableroTestUtil.celdas(tablero));
 
@@ -173,7 +212,7 @@ class TableroTest {
 
     @Test
     void descubrirSoloMinasNoCuentaParaLaVictoria() {
-        Tablero tablero = new Tablero();
+        Tablero tablero = TableroTestUtil.conMinasAlAzar();
 
         tablero.revelarMinas();
 
@@ -182,14 +221,22 @@ class TableroTest {
 
     @Test
     void revelarMinasDescubreTodasLasMinasYSoloEsas() {
-        Tablero tablero = new Tablero();
+        Tablero tablero = TableroTestUtil.conMinasAlAzar();
         Celda[][] celdas = TableroTestUtil.celdas(tablero);
+
+        // La primera jugada ya descubrió celdas sin mina: se compara solo lo que cambia al revelar.
+        boolean[][] antes = new boolean[Tablero.FILAS][Tablero.COLUMNAS];
+        for (int f = 0; f < Tablero.FILAS; f++) {
+            for (int c = 0; c < Tablero.COLUMNAS; c++) {
+                antes[f][c] = celdas[f][c].estaDescubierta();
+            }
+        }
 
         tablero.revelarMinas();
 
-        for (Celda[] fila : celdas) {
-            for (Celda celda : fila) {
-                assertEquals(celda.tieneMina(), celda.estaDescubierta());
+        for (int f = 0; f < Tablero.FILAS; f++) {
+            for (int c = 0; c < Tablero.COLUMNAS; c++) {
+                assertEquals(antes[f][c] || celdas[f][c].tieneMina(), celdas[f][c].estaDescubierta());
             }
         }
     }

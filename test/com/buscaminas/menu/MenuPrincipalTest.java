@@ -61,7 +61,7 @@ class MenuPrincipalTest {
     @Test
     void nuevaPartidaDeUnJugadorAbreElTablero() {
         // Nueva partida, un jugador, salir de la partida, volver y salir.
-        ejecutar("1", "1", "3", "3", "3");
+        ejecutar("1", "1", "3", "2", "3", "3");
 
         assertTrue(texto().contains("MENU PARTIDA"));
         assertTrue(texto().contains("Saliendo de partida"));
@@ -71,7 +71,7 @@ class MenuPrincipalTest {
     @Test
     void multijugadorPideLaCantidadYAbreElTablero() {
         // Nueva partida, multijugador, jugador vs jugador, 2 jugadores, salir de la partida y volver.
-        ejecutar("1", "2", "1", "2", "3", "3", "3", "3");
+        ejecutar("1", "2", "1", "2", "3", "2", "3", "3", "3");
 
         assertTrue(texto().contains("Cantidad de jugadores"));
         assertTrue(texto().contains("Turno del jugador 1"));
