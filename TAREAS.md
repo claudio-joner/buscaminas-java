@@ -26,7 +26,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-018 | Hecha | Tests de `Tablero.abrirCeros`: expansión por celdas con 0, parada en celdas con número y sin desbordar los bordes |
 | T-019 | Hecha | Tests de `Tablero.ganoJugador` y `revelarMinas`: victoria al descubrir todas las celdas sin mina, no victoria con celdas pendientes y minas reveladas |
 | T-020 | Hecha | Tests de `Jugador`/`JugadorHumano`: constructor, getters y setters, `sumarCeldaDescubiertas` y `elegirCelda` simulando `System.in` |
-| T-021 | Pendiente | Tests de `Juego`: getters y setters, `getTablero` lanza excepción sin tablero, `cambiarTurno` rota entre jugadores y vuelve al primero, y flujo de derrota y victoria |
+| T-021 | Hecha | Tests de `Juego`: getters y setters, `getTablero` lanza excepción sin tablero, `cambiarTurno` rota entre jugadores y vuelve al primero, y flujo de derrota y victoria |
 | T-022 | Hecha | Tests de `GestorPartidas`: guardar y recuperar devuelve un `Juego` equivalente (tablero, jugadores y turno) y `recuperar` devuelve `null` si no existe el archivo |
 | T-023 | Pendiente | Tests de `MenuPrincipal`: opciones de los menús con entrada simulada, opción inválida y salida |
 | T-024 | Hecha | Mostrar el mensaje "Turno del jugador N" (N = número del jugador) al comenzar cada turno, antes del menú de partida |
