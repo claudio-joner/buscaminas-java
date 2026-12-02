@@ -6,6 +6,7 @@ Juego de Buscaminas por consola, escrito en Java.
 
 - Tablero de 8x8 con 10 minas colocadas al azar en la primera jugada, que por eso nunca es una mina.
 - Modo un jugador y modo multijugador por turnos (Jugador vs Jugador o Jugador vs CPU).
+- Cada jugador elige su nombre y su color (hasta 6 jugadores).
 - Apertura automática de celdas vacías (cuando una celda no tiene minas cerca, se abren las vecinas).
 - Guardar y recuperar partida (tablero, jugadores y turno) en el archivo `partida.dat`.
 - Autoguardado después de cada jugada válida en `autoguardado.dat`, para no perder jugadas si se cierra el programa.
@@ -55,7 +56,7 @@ src/
     ├── consola/       Consola (entrada por teclado)
     ├── menu/          MenuPrincipal
     ├── juego/         Juego, Tablero, VistaTablero, Celda
-    ├── jugadores/     Jugador, JugadorHumano, JugadorCPU
+    ├── jugadores/     Jugador, JugadorHumano, JugadorCPU, ColorJugador
     └── persistencia/  GestorPartidas
 ```
 

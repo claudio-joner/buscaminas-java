@@ -2,6 +2,7 @@ package com.buscaminas.menu;
 
 import com.buscaminas.consola.Consola;
 import com.buscaminas.juego.Juego;
+import com.buscaminas.jugadores.ColorJugador;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
@@ -163,7 +164,34 @@ public class MenuPrincipal {
     }
 
     private Jugador crearJugador(int numero, List<Jugador> anteriores) {
-        return new JugadorHumano(pedirNombre(numero, anteriores));
+        Jugador jugador = new JugadorHumano(pedirNombre(numero, anteriores));
+        jugador.setColor(pedirColor(jugador.getNombre(), anteriores));
+        return jugador;
+    }
+
+    private List<ColorJugador> coloresLibres(List<Jugador> anteriores) {
+        List<ColorJugador> libres = new ArrayList<>(List.of(ColorJugador.values()));
+        anteriores.forEach(j -> libres.remove(j.getColor()));
+        return libres;
+    }
+
+    /** Pide uno de los colores que no eligió otro jugador. */
+    private ColorJugador pedirColor(String nombre, List<Jugador> anteriores) {
+        List<ColorJugador> libres = coloresLibres(anteriores);
+
+        while (true) {
+            System.out.println("Color de " + nombre + ":");
+            for (int i = 0; i < libres.size(); i++) {
+                ColorJugador color = libres.get(i);
+                System.out.println((i + 1) + ". " + color.pintar(color.getNombre()));
+            }
+
+            int opcion = Consola.leerEntero();
+            if (opcion >= 1 && opcion <= libres.size()) {
+                return libres.get(opcion - 1);
+            }
+            System.out.println("Opción inválida");
+        }
     }
 
     /** Pide un nombre que no esté repetido. Si se deja vacío queda "Jugador N". */
@@ -196,7 +224,9 @@ public class MenuPrincipal {
     private void iniciarContraCPU() {
         List<Jugador> jugadores = new ArrayList<>();
         jugadores.add(crearJugador(1, jugadores));
-        jugadores.add(new JugadorCPU(NOMBRE_CPU));
+        Jugador cpu = new JugadorCPU(NOMBRE_CPU);
+        cpu.setColor(coloresLibres(jugadores).get(0));
+        jugadores.add(cpu);
         new Juego(jugadores).iniciar();
     }
 
@@ -206,6 +236,12 @@ public class MenuPrincipal {
 
         if(cantidad < 2 ){
             System.out.println("Debe haber al menos 2 jugadores.");
+            return;
+        }
+
+        int maximo = ColorJugador.values().length;
+        if (cantidad > maximo) {
+            System.out.println("Puede haber como máximo " + maximo + " jugadores, uno por color.");
             return;
         }
 

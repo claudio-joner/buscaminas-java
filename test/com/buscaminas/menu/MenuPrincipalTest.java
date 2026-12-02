@@ -1,6 +1,7 @@
 package com.buscaminas.menu;
 
 import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.jugadores.ColorJugador;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,7 +62,7 @@ class MenuPrincipalTest {
     @Test
     void nuevaPartidaDeUnJugadorAbreElTablero() {
         // Nueva partida, un jugador, salir de la partida, volver y salir.
-        ejecutar("1", "1", "Ana", "3", "2", "3", "3");
+        ejecutar("1", "1", "Ana", "1", "3", "2", "3", "3");
 
         assertTrue(texto().contains("MENU PARTIDA"));
         assertTrue(texto().contains("Saliendo de partida"));
@@ -71,7 +72,7 @@ class MenuPrincipalTest {
     @Test
     void multijugadorPideLaCantidadYAbreElTablero() {
         // Nueva partida, multijugador, jugador vs jugador, 2 jugadores, salir de la partida y volver.
-        ejecutar("1", "2", "1", "2", "Ana", "Luis", "3", "2", "3", "3", "3");
+        ejecutar("1", "2", "1", "2", "Ana", "1", "Luis", "1", "3", "2", "3", "3", "3");
 
         assertTrue(texto().contains("Cantidad de jugadores"));
         assertTrue(texto().contains("Turno del jugador 1"));
@@ -89,7 +90,7 @@ class MenuPrincipalTest {
     @Test
     void jugadorContraCpuAbreElTablero() {
         // Nueva partida, multijugador, contra la CPU, salir sin guardar y volver.
-        ejecutar("1", "2", "2", "Ana", "3", "2", "3", "3", "3");
+        ejecutar("1", "2", "2", "Ana", "1", "3", "2", "3", "3", "3");
 
         assertTrue(texto().contains("Turno del jugador 1 (Ana)"));
         assertTrue(texto().contains("Saliendo de partida"));
@@ -100,14 +101,14 @@ class MenuPrincipalTest {
 
     @Test
     void elTurnoMuestraElNombreElegido() {
-        ejecutar("1", "1", "María José", "3", "2", "3", "3");
+        ejecutar("1", "1", "María José", "1", "3", "2", "3", "3");
 
         assertTrue(texto().contains("Turno del jugador 1 (María José)"));
     }
 
     @Test
     void unNombreVacioQuedaComoJugadorN() {
-        ejecutar("1", "1", "", "3", "2", "3", "3");
+        ejecutar("1", "1", "", "1", "3", "2", "3", "3");
 
         assertTrue(texto().contains("Turno del jugador 1 (Jugador 1)"));
     }
@@ -115,7 +116,7 @@ class MenuPrincipalTest {
     @Test
     void losNombresRepetidosOReservadosSeRechazan() {
         // El segundo jugador intenta repetir el nombre del primero y usar el de la CPU.
-        ejecutar("1", "2", "1", "2", "Ana", "ana", "cpu", "Luis", "3", "2", "3", "3", "3");
+        ejecutar("1", "2", "1", "2", "Ana", "1", "ana", "cpu", "Luis", "1", "3", "2", "3", "3", "3");
 
         assertEquals(2, texto().lines().filter("Ese nombre ya está en uso."::equals).count());
         assertTrue(texto().contains("Turno del jugador 1 (Ana)"));
@@ -123,9 +124,50 @@ class MenuPrincipalTest {
 
     @Test
     void unNombreLargoSeRecorta() {
-        ejecutar("1", "1", "abcdefghijklmnopqrst", "3", "2", "3", "3");
+        ejecutar("1", "1", "abcdefghijklmnopqrst", "1", "3", "2", "3", "3");
 
         assertTrue(texto().contains("(abcdefghijklmno)"));
+    }
+
+    // ---- T-029: colores ----
+
+    @Test
+    void cadaJugadorQuedaConElColorQueElige() {
+        // Ana elige el segundo color (verde).
+        ejecutar("1", "1", "Ana", "2", "3", "2", "3", "3");
+
+        assertTrue(salidaConColores().contains("(" + ColorJugador.VERDE.pintar("Ana") + ")"));
+    }
+
+    @Test
+    void unColorElegidoYaNoSeOfreceAlSiguiente() {
+        // Los dos eligen la primera opción: para Luis ya es el segundo color.
+        ejecutar("1", "2", "1", "2", "Ana", "1", "Luis", "1", "3", "2", "3", "3", "3");
+
+        assertTrue(salidaConColores().contains(ColorJugador.ROJO.pintar("Ana")));
+        assertTrue(salidaConColores().contains(ColorJugador.VERDE.pintar("Luis")));
+    }
+
+    @Test
+    void unColorInexistenteSeVuelveAPedir() {
+        ejecutar("1", "1", "Ana", "9", "1", "3", "2", "3", "3");
+
+        assertEquals(2, texto().lines().filter("Color de Ana:"::equals).count());
+    }
+
+    @Test
+    void laCpuRecibeUnColorQueNoElegisteVos() {
+        ejecutar("1", "2", "2", "Ana", "1", "3", "2", "3", "3", "3");
+
+        assertTrue(salidaConColores().contains(ColorJugador.VERDE.pintar("CPU")));
+    }
+
+    @Test
+    void noPuedeHaberMasJugadoresQueColores() {
+        ejecutar("1", "2", "1", "7", "3", "3", "3");
+
+        assertTrue(texto().contains("como máximo 6 jugadores"));
+        assertFalse(texto().contains("MENU PARTIDA"));
     }
 
     @Test
@@ -142,7 +184,12 @@ class MenuPrincipalTest {
         new MenuPrincipal().iniciar();
     }
 
+    /** La salida sin las secuencias de color. */
     private String texto() {
+        return salidaConColores().replaceAll("\u001B\\[[0-9;]*m", "");
+    }
+
+    private String salidaConColores() {
         return salida.toString(StandardCharsets.UTF_8);
     }
 }

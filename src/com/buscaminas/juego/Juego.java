@@ -113,7 +113,7 @@ public class Juego implements Serializable {
             }
 
             System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1)
-                    + " (" + jugadorActual().getNombre() + ")");
+                    + " (" + jugadorActual().nombrePintado() + ")");
 
             System.out.print(menu);
 
@@ -143,7 +143,7 @@ public class Juego implements Serializable {
     private void mostrarEstado(){
         getTablero().mostrar();
         System.out.println("\nPuntajes: " + getJugadores().stream()
-                .map(j -> j.getNombre() + " " + j.getCeldasDescubiertas())
+                .map(j -> j.nombrePintado() + " " + j.getCeldasDescubiertas())
                 .collect(Collectors.joining(" | ")));
     }
 
