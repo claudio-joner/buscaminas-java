@@ -210,15 +210,36 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Prueba con el programa real, con entrada redirigida: el texto se rechaza en los menús y en la cantidad de jugadores.
 - Sin cambios: si la entrada se termina (fin de archivo), el programa sigue cerrando con `NoSuchElementException`.
 
+### 31. Pull request #19
+- La PR de T-006 y T-005 se mergeó en `dev` (`ff5420a`).
+
+### 32. Pedido del usuario
+- Hacer la mayor cantidad de tareas sin commit ni push; al terminar, entregar un resumen con los comandos de commit y push y los links de las PR.
+
+### 33. Tests pendientes (T-017, T-021 y T-023)
+- Rama `test/T-017-tests-pendientes`.
+- Nuevos `TableroDescubrirCeldaTest`, `JuegoTest` y `MenuPrincipalTest`.
+
+### 34. Guardado y primera jugada (T-008, T-007 y T-011)
+- Rama `feature/T-008-guardado-y-primera-jugada`, encadenada a la de tests.
+- T-008: `GestorPartidas.guardar` devuelve `boolean`; la partida avisa "La partida NO se guardó."
+- T-007: al salir se pregunta si guardar (Sí, No, Cancelar). Se pregunta siempre. Si el guardado falla, no se sale.
+- T-011: las minas se colocan en la primera jugada, excluyendo la celda elegida (solo esa celda es segura, no sus vecinas). Las partidas guardadas antes conservan sus minas.
+
+### 35. T-012: Jugador vs CPU
+- Rama `feature/T-012-cpu`, encadenada a la anterior.
+- `JugadorCPU` (nivel Normal) y `VistaTablero`, una vista de solo lectura sin acceso a las minas. `elegirCelda` recibe la vista.
+- El turno de la CPU se juega sin menú. Mensajes de fin de partida según las reglas decididas en T-025.
+- Se fijaron los `serialVersionUID` de `Jugador` y `JugadorHumano` a los valores que tenían. Una partida guardada con `dev` (`ff5420a`) se recupera.
+- `mvn clean test`: 433 tests, 0 fallos (incluye tests repetidos).
+- Prueba con el programa real, con entrada redirigida: la CPU juega su turno.
+
 ## Estado actual
-- Rama actual: `feature/T-006-scanner-compartido`.
 - `origin/main` en `c256d9b`, etiquetado `v0.3`.
-- `origin/dev` en `f387239`.
-- Tareas hechas: T-001 a T-006, T-009, T-010, T-013 a T-016, T-018 a T-020, T-022 y T-024 a T-027.
-- Pendientes: T-007, T-008, T-011, T-012, T-017, T-021 y T-023.
+- `origin/dev` en `ff5420a`.
+- Todas las tareas de `TAREAS.md` (T-001 a T-027) están hechas.
 
 ## Próximos pasos sugeridos
-- Mergear la PR de `feature/T-006-scanner-compartido` contra `dev`.
-- Probar a mano en la consola: escribir texto en un menú y cerrar la ventana en medio de una partida (autoguardado).
-- Hacer T-017, T-021 y T-023.
-- Implementar T-012.
+- Mergear en orden las PR contra `dev`: tests, guardado y primera jugada, CPU.
+- Probar a mano: salir con y sin guardar, jugar contra la CPU y cerrar la ventana a mitad de una partida.
+- Preparar la release `v0.4`.
