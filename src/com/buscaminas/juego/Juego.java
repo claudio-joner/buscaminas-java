@@ -120,8 +120,7 @@ public class Juego implements Serializable {
                     break;
 
                 case 3:
-                    setJugando(false);
-                    System.out.println("Saliendo de partida...");
+                    salir();
                     break;
 
                 default:
@@ -177,6 +176,43 @@ public class Juego implements Serializable {
             cambiarTurno();
             // Después de cambiar el turno, para que al recuperar siga el jugador que corresponde.
             autoguardar();
+        }
+    }
+
+    /** Pregunta si guardar antes de salir. Si se cancela o falla el guardado, la partida sigue. */
+    private void salir(){
+        String pregunta = """
+
+        ¿Guardar la partida antes de salir?
+        1. Sí
+        2. No
+        3. Cancelar
+        """;
+
+        while(true){
+            System.out.print(pregunta);
+
+            switch(Consola.leerEntero()){
+                case 1:
+                    if (!guardar()) {
+                        return;
+                    }
+                    break;
+
+                case 2:
+                    break;
+
+                case 3:
+                    return;
+
+                default:
+                    System.out.println("Opción inválida");
+                    continue;
+            }
+
+            setJugando(false);
+            System.out.println("Saliendo de partida...");
+            return;
         }
     }
 

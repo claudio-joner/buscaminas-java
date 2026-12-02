@@ -66,7 +66,7 @@ class AutoguardadoTest {
 
     @Test
     void elAutoguardadoDejaElTurnoDelSiguienteJugador() {
-        teclear("1", "1", "3", "3");
+        teclear("1", "1", "3", "3", "2");
         nuevaPartida().iniciar();
 
         assertEquals(1, gestor.recuperarAutoguardado().getIndiceTurnoActual());
@@ -75,7 +75,7 @@ class AutoguardadoTest {
     @Test
     void sinUnaJugadaValidaNoSeAutoguarda() {
         // Posición fuera del tablero y salir.
-        teclear("1", "8", "0", "3");
+        teclear("1", "8", "0", "3", "2");
         nuevaPartida().iniciar();
 
         assertFalse(gestor.existeAutoguardado());
@@ -84,7 +84,7 @@ class AutoguardadoTest {
     @Test
     void elAutoguardadoNoPisaLaPartidaGuardada() {
         // Una jugada, guardar, otra jugada y salir.
-        teclear("1", "1", "3", "2", "1", "1", "4", "3");
+        teclear("1", "1", "3", "2", "1", "1", "4", "3", "2");
         nuevaPartida().iniciar();
 
         assertFalse(celda(gestor.recuperar(), 1, 4).estaDescubierta());
@@ -132,12 +132,12 @@ class AutoguardadoTest {
 
     @Test
     void elMenuRecuperaElAutoguardadoSiNoHayPartidaGuardada() {
-        teclear("1", "1", "3", "3");
+        teclear("1", "1", "3", "3", "2");
         nuevaPartida().iniciar();
         salida.reset();
 
         // Recuperar, salir de la partida y del programa.
-        teclear("2", "3", "3");
+        teclear("2", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("Turno del jugador 2"));
@@ -149,7 +149,7 @@ class AutoguardadoTest {
         guardarYSeguirJugando();
 
         // Recuperar el autoguardado: ya van dos jugadas, así que sigue el jugador 1.
-        teclear("2", "2", "3", "3");
+        teclear("2", "2", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("RECUPERAR PARTIDA"));
@@ -162,7 +162,7 @@ class AutoguardadoTest {
         guardarYSeguirJugando();
 
         // Recuperar la partida guardada: solo tiene la primera jugada, así que sigue el jugador 2.
-        teclear("2", "1", "3", "3");
+        teclear("2", "1", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("Turno del jugador 2"));
@@ -184,7 +184,7 @@ class AutoguardadoTest {
 
     /** Deja una partida guardada tras la primera jugada y un autoguardado con dos. */
     private void guardarYSeguirJugando() {
-        teclear("1", "1", "3", "2", "1", "1", "4", "3");
+        teclear("1", "1", "3", "2", "1", "1", "4", "3", "2");
         nuevaPartida().iniciar();
         salida.reset();
     }

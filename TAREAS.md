@@ -12,7 +12,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-004 | Hecha | Usar `sumarCeldaDescubiertas()` desde `Juego` para llevar el conteo por jugador, o eliminar el contador |
 | T-005 | Hecha | Validar la entrada por consola (`nextInt()` falla con texto) en menús y en `JugadorHumano` |
 | T-006 | Hecha | Compartir un único `Scanner` en lugar de varios sobre `System.in` |
-| T-007 | Pendiente | Preguntar si guardar al salir de una partida |
+| T-007 | Hecha | Preguntar si guardar al salir de una partida |
 | T-008 | Hecha | Que `GestorPartidas.guardar` informe al llamador si falló |
 | T-009 | Hecha | Reemplazar el tamaño 8 y el 64 fijos en `Tablero` por constantes (`FILAS`, `COLUMNAS`) |
 | T-010 | Hecha | Eliminar imports sin usar en `Tablero` y el campo `encontrada` en `Celda` |

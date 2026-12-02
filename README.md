@@ -43,7 +43,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
    - un número: cantidad de minas en las 8 celdas vecinas
    - `*` mina
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
-5. Desde el menú de partida puedes **Guardar partida** o **Salir**.
+5. Desde el menú de partida puedes **Guardar partida** o **Salir**. Al salir pregunta si quieres guardar.
 6. La partida se autoguarda después de cada jugada válida, sin pisar la que guardaste. Si existen las dos, **Recuperar Partida** pregunta cuál cargar. El autoguardado se borra cuando la partida termina.
 
 ## Estructura del proyecto

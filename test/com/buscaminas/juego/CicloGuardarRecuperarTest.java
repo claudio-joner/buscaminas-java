@@ -48,12 +48,12 @@ class CicloGuardarRecuperarTest {
         Juego original = nuevaPartida();
 
         // Ana descubre (1,3), guarda y sale.
-        teclear("1", "1", "3", "2", "3");
+        teclear("1", "1", "3", "2", "3", "2");
         original.iniciar();
         salida.reset();
 
         // Menu: recuperar la partida guardada. Luis descubre (1,4), guarda, sale de la partida y del programa.
-        teclear("2", "1", "1", "1", "4", "2", "3", "3");
+        teclear("2", "1", "1", "1", "4", "2", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         String texto = texto();
@@ -78,7 +78,7 @@ class CicloGuardarRecuperarTest {
         Juego original = nuevaPartida();
 
         // Ana juega y guarda; Luis juega y sale sin guardar.
-        teclear("1", "1", "3", "2", "1", "1", "4", "3");
+        teclear("1", "1", "3", "2", "1", "1", "4", "3", "2");
         original.iniciar();
 
         Juego recuperado = new GestorPartidas().recuperar();
