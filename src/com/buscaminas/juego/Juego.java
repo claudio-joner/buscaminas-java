@@ -116,8 +116,7 @@ public class Juego implements Serializable {
                     break;
 
                 case 2:
-                    GestorPartidas gestor = new GestorPartidas();
-                    gestor.guardar(this);
+                    guardar();
                     break;
 
                 case 3:
@@ -179,6 +178,15 @@ public class Juego implements Serializable {
             // Después de cambiar el turno, para que al recuperar siga el jugador que corresponde.
             autoguardar();
         }
+    }
+
+    /** Guarda la partida en "partida.dat" y avisa si no se pudo. */
+    private boolean guardar(){
+        boolean guardada = new GestorPartidas().guardar(this);
+        if (!guardada) {
+            System.out.println("La partida NO se guardó.");
+        }
+        return guardada;
     }
 
     private void autoguardar(){

@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +25,18 @@ class GestorPartidasTest {
     @Test
     void recuperarDevuelveNullSiNoExisteElArchivo() {
         assertNull(gestor.recuperar());
+    }
+
+    @Test
+    void guardarInformaSiPudoONo() throws Exception {
+        Juego juego = new Juego(new ArrayList<>());
+        assertTrue(gestor.guardar(juego));
+
+        // Un directorio con el nombre del archivo impide escribirlo.
+        Files.delete(Path.of("partida.dat"));
+        Files.createDirectory(Path.of("partida.dat"));
+
+        assertFalse(gestor.guardar(juego));
     }
 
     @Test
