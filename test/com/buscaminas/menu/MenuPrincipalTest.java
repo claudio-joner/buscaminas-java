@@ -61,7 +61,7 @@ class MenuPrincipalTest {
     @Test
     void nuevaPartidaDeUnJugadorAbreElTablero() {
         // Nueva partida, un jugador, salir de la partida, volver y salir.
-        ejecutar("1", "1", "3", "2", "3", "3");
+        ejecutar("1", "1", "Ana", "3", "2", "3", "3");
 
         assertTrue(texto().contains("MENU PARTIDA"));
         assertTrue(texto().contains("Saliendo de partida"));
@@ -71,7 +71,7 @@ class MenuPrincipalTest {
     @Test
     void multijugadorPideLaCantidadYAbreElTablero() {
         // Nueva partida, multijugador, jugador vs jugador, 2 jugadores, salir de la partida y volver.
-        ejecutar("1", "2", "1", "2", "3", "2", "3", "3", "3");
+        ejecutar("1", "2", "1", "2", "Ana", "Luis", "3", "2", "3", "3", "3");
 
         assertTrue(texto().contains("Cantidad de jugadores"));
         assertTrue(texto().contains("Turno del jugador 1"));
@@ -89,11 +89,43 @@ class MenuPrincipalTest {
     @Test
     void jugadorContraCpuAbreElTablero() {
         // Nueva partida, multijugador, contra la CPU, salir sin guardar y volver.
-        ejecutar("1", "2", "2", "3", "2", "3", "3", "3");
+        ejecutar("1", "2", "2", "Ana", "3", "2", "3", "3", "3");
 
-        assertTrue(texto().contains("Turno del jugador 1"));
+        assertTrue(texto().contains("Turno del jugador 1 (Ana)"));
         assertTrue(texto().contains("Saliendo de partida"));
         assertTrue(texto().contains("Adios"));
+    }
+
+    // ---- T-028: nombres ----
+
+    @Test
+    void elTurnoMuestraElNombreElegido() {
+        ejecutar("1", "1", "María José", "3", "2", "3", "3");
+
+        assertTrue(texto().contains("Turno del jugador 1 (María José)"));
+    }
+
+    @Test
+    void unNombreVacioQuedaComoJugadorN() {
+        ejecutar("1", "1", "", "3", "2", "3", "3");
+
+        assertTrue(texto().contains("Turno del jugador 1 (Jugador 1)"));
+    }
+
+    @Test
+    void losNombresRepetidosOReservadosSeRechazan() {
+        // El segundo jugador intenta repetir el nombre del primero y usar el de la CPU.
+        ejecutar("1", "2", "1", "2", "Ana", "ana", "cpu", "Luis", "3", "2", "3", "3", "3");
+
+        assertEquals(2, texto().lines().filter("Ese nombre ya está en uso."::equals).count());
+        assertTrue(texto().contains("Turno del jugador 1 (Ana)"));
+    }
+
+    @Test
+    void unNombreLargoSeRecorta() {
+        ejecutar("1", "1", "abcdefghijklmnopqrst", "3", "2", "3", "3");
+
+        assertTrue(texto().contains("(abcdefghijklmno)"));
     }
 
     @Test

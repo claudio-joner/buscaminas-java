@@ -11,6 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MenuPrincipal {
+    private static final int LARGO_MAXIMO_NOMBRE = 15;
+    private static final String NOMBRE_CPU = "CPU";
+
     public void iniciar(){
         int opcion;
 
@@ -159,16 +162,41 @@ public class MenuPrincipal {
 
     }
 
+    private Jugador crearJugador(int numero, List<Jugador> anteriores) {
+        return new JugadorHumano(pedirNombre(numero, anteriores));
+    }
+
+    /** Pide un nombre que no esté repetido. Si se deja vacío queda "Jugador N". */
+    private String pedirNombre(int numero, List<Jugador> anteriores) {
+        while (true) {
+            System.out.println("Nombre del jugador " + numero + " (Enter para \"Jugador " + numero + "\"): ");
+            String nombre = Consola.leerLinea();
+            if (nombre.isEmpty()) {
+                nombre = "Jugador " + numero;
+            }
+            if (nombre.length() > LARGO_MAXIMO_NOMBRE) {
+                nombre = nombre.substring(0, LARGO_MAXIMO_NOMBRE).trim();
+            }
+
+            String elegido = nombre;
+            boolean repetido = anteriores.stream().anyMatch(j -> j.getNombre().equalsIgnoreCase(elegido));
+            if (!repetido && !elegido.equalsIgnoreCase(NOMBRE_CPU)) {
+                return elegido;
+            }
+            System.out.println("Ese nombre ya está en uso.");
+        }
+    }
+
     private void iniciarSinglePlayer() {
         List<Jugador> jugadores = new ArrayList<>();
-        jugadores.add(new JugadorHumano("Jugador 1"));
+        jugadores.add(crearJugador(1, jugadores));
         new Juego(jugadores).iniciar();
     }
 
     private void iniciarContraCPU() {
         List<Jugador> jugadores = new ArrayList<>();
-        jugadores.add(new JugadorHumano("Jugador 1"));
-        jugadores.add(new JugadorCPU("CPU"));
+        jugadores.add(crearJugador(1, jugadores));
+        jugadores.add(new JugadorCPU(NOMBRE_CPU));
         new Juego(jugadores).iniciar();
     }
 
@@ -184,9 +212,7 @@ public class MenuPrincipal {
         List<Jugador> jugadores = new ArrayList<>();
 
         for (int i = 1 ; i <= cantidad ; i++) {
-            jugadores.add(
-                    new JugadorHumano("Jugador" + i)
-            );
+            jugadores.add(crearJugador(i, jugadores));
         }
         new Juego(jugadores).iniciar();
     }

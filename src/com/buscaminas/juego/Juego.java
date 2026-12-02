@@ -111,7 +111,8 @@ public class Juego implements Serializable {
                 continue;
             }
 
-            System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1));
+            System.out.println("\nTurno del jugador " + (getIndiceTurnoActual() + 1)
+                    + " (" + jugadorActual().getNombre() + ")");
 
             System.out.print(menu);
 
