@@ -38,3 +38,4 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-030 | Hecha | Poder cambiar el ancho del tablero |
 | T-031 | Hecha | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
 | T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
+| T-033 | Hecha | Corregir en PowerShell que no se ven los colores (los códigos ANSI desarman el tablero) ni los acentos |
