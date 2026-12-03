@@ -9,6 +9,9 @@ public enum ColorJugador {
     MAGENTA("Magenta", "97;45"),
     CIAN("Cian", "30;46");
 
+    /** En false cuando la terminal no puede mostrar colores. */
+    private static boolean activos = true;
+
     private final String nombre;
     private final String codigo;
 
@@ -21,8 +24,15 @@ public enum ColorJugador {
         return nombre;
     }
 
-    /** Devuelve el texto con este color de fondo. */
+    public static void activar(boolean colores) {
+        activos = colores;
+    }
+
+    /** Devuelve el texto con este color de fondo, o sin cambios si los colores no están activos. */
     public String pintar(String texto) {
+        if (!activos) {
+            return texto;
+        }
         return "\u001B[" + codigo + "m" + texto + "\u001B[0m";
     }
 }
