@@ -304,12 +304,28 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - El usuario lo probó y confirmó que se ve bien.
 - Sin probar: Ubuntu.
 
+### 45. Merges de T-033
+- La PR #27 se mergeó en `dev` (`82bd011`).
+- La PR #28 mergeó la rama de la feature directo en `main` (`00eb88d`), fuera del flujo Git Flow. `main` y `dev` quedaron con el mismo contenido.
+
+### 46. Release v1.0
+- Rama `release/v1.0`, creada desde `dev`.
+- `pom.xml`: la versión pasa de `0.4` a `1.0`. README: los comandos de compilación llevan `-encoding UTF-8`.
+- `mvn clean test`: 470 tests, 0 fallos, `BUILD SUCCESS`.
+- El código compila con `--release 15` y con `javac` desde bash y PowerShell.
+- Pruebas con el programa real:
+  - Se recupera el autoguardado después de matar el proceso, con el mismo tablero.
+  - Se recupera una partida guardada con `v0.4`.
+  - 20 corridas contra la CPU llegaron a un resultado.
+  - En una ventana de PowerShell se ven los colores y "José Ñandú".
+- Sin probar: Ubuntu. No se genera un `.jar` ejecutable.
+
 ## Estado actual
-- Rama actual: `feature/T-033-consola-windows`.
-- `origin/main` en `7ab930d`, etiquetado `v0.4`.
+- Rama actual: `release/v1.0`.
+- `origin/main` en `00eb88d`; la última etiqueta es `v0.4`.
 - T-001 a T-033 están hechas.
 
 ## Próximos pasos sugeridos
-- Mergear la PR de T-033 contra `dev` y probarla en Ubuntu.
-- Preparar la release.
+- Mergear las PR de la release contra `main` y `dev`, y etiquetar `v1.0`.
+- Probar en Ubuntu.
 - Borrar las ramas ya integradas.
