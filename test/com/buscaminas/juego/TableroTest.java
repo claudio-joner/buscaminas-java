@@ -2,6 +2,8 @@ package com.buscaminas.juego;
 
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -99,6 +101,40 @@ class TableroTest {
 
         assertSame(celdas, TableroTestUtil.celdas(tablero));
         assertEquals(10, TableroTestUtil.contarMinas(tablero));
+    }
+
+    // ---- T-030: tamaño configurable ----
+
+    @ParameterizedTest
+    @CsvSource({"5, 4", "8, 10", "10, 15", "15, 34", "20, 60"})
+    void cadaTamanoTieneAlMenosEl15PorCientoDeMinas(int tamano, int minas) {
+        Tablero tablero = new Tablero(tamano);
+
+        tablero.descubrirCelda(tamano - 1, tamano - 1);
+
+        assertEquals(tamano, tablero.getTamano());
+        assertEquals(tamano, TableroTestUtil.celdas(tablero)[0].length);
+        assertEquals(minas, TableroTestUtil.contarMinas(tablero));
+        assertTrue(minas * 100 >= tamano * tamano * 15);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"5", "20"})
+    void seGanaAlDescubrirTodoLoQueNoEsMina(int tamano) {
+        Tablero tablero = new Tablero(tamano);
+        tablero.descubrirCelda(0, 0);
+
+        descubrirSinMina(TableroTestUtil.celdas(tablero));
+
+        assertTrue(tablero.ganoJugador());
+        assertTrue(tablero.posicionValida(tamano - 1, tamano - 1));
+        assertFalse(tablero.posicionValida(tamano, 0));
+    }
+
+    @Test
+    void noSePuedeCrearUnTableroFueraDeRango() {
+        assertThrows(IllegalArgumentException.class, () -> new Tablero(4));
+        assertThrows(IllegalArgumentException.class, () -> new Tablero(21));
     }
 
     // ---- T-016: posicionValida ----

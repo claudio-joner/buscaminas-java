@@ -33,3 +33,9 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-025 | Hecha | Analizar el modo Jugador vs CPU y elegir el modo de juego (cómo juega la CPU y quién gana), antes de implementar T-012 |
 | T-026 | Hecha | Autoguardar la partida después de cada jugada válida, en un archivo aparte de `partida.dat`, para no perder jugadas si se cierra el programa sin guardar |
 | T-027 | Hecha | Adoptar Git Flow: `main`, `dev` como integración y ramas `feature/`, `test/`, `release/` y `hotfix/` (esquema en el README) |
+| T-028 | Hecha | Pedir el nombre a cada jugador al crear la partida |
+| T-029 | Hecha | Asignar un color a cada jugador |
+| T-030 | Hecha | Poder cambiar el ancho del tablero |
+| T-031 | Hecha | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
+| T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
+| T-033 | Hecha | Corregir en PowerShell que no se ven los colores (los códigos ANSI desarman el tablero) ni los acentos |
