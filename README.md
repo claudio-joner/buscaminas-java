@@ -21,14 +21,14 @@ Juego de Buscaminas por consola, escrito en Java.
 Desde la raíz del proyecto:
 
 ```bash
-javac -d out/production/Buscaminas $(find src -name '*.java')
+javac -encoding UTF-8 -d out/production/Buscaminas $(find src -name '*.java')
 java -cp out/production/Buscaminas Main
 ```
 
 En PowerShell:
 
 ```powershell
-javac -d out/production/Buscaminas (Get-ChildItem src -Recurse -Filter *.java).FullName
+javac -encoding UTF-8 -d out/production/Buscaminas (Get-ChildItem src -Recurse -Filter *.java).FullName
 java -cp out/production/Buscaminas Main
 ```
 
