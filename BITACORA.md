@@ -284,13 +284,32 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Prueba con el programa real, con entrada redirigida: se recupera una partida guardada con `v0.4` y se juega contra la CPU en un tablero de 12x12.
 - No se probó cómo se ven los colores en una consola, ni nombres con acentos tecleados en una terminal.
 
+## Sesión 2026-12-03
+
+### 42. Revisión antes de la V1
+- La PR #26 (T-028 a T-032) está mergeada en `dev` (`38b65f3`).
+- `mvn clean test`: 468 tests, 0 fallos, `BUILD SUCCESS`.
+
+### 43. Prueba a mano en PowerShell
+- El usuario probó el programa: no se ven los colores ni los acentos, y los colores que no se ven afectan también al tablero.
+- Se agregó como T-033.
+
+### 44. T-033: colores y acentos en PowerShell
+- Rama `feature/T-033-consola-windows`, creada desde `origin/dev`.
+- Causas: la consola clásica de Windows no interpreta ANSI hasta activarlo, y lo tecleado llega en la página 850 mientras Java lo leía como UTF-8.
+- `Terminal.prepararColores()` activa ANSI ejecutando `cmd /c` sobre la consola. Si falla, o con `TERM=dumb`, el juego sale sin colores y quedan los puntajes (pedido del usuario: no marcar las celdas de otra forma).
+- `Consola` usa la codificación de la consola cuando hay una terminal.
+- `mvn clean test`: 470 tests, 0 fallos, `BUILD SUCCESS`.
+- Probado en una ventana real de PowerShell con teclas inyectadas: se ven los colores y "José Ñandú".
+- El usuario lo probó y confirmó que se ve bien.
+- Sin probar: Ubuntu.
+
 ## Estado actual
-- Rama actual: `feature/T-028-jugadores-colores-y-tablero`.
+- Rama actual: `feature/T-033-consola-windows`.
 - `origin/main` en `7ab930d`, etiquetado `v0.4`.
-- Todas las tareas de `TAREAS.md` (T-001 a T-032) están hechas.
+- T-001 a T-033 están hechas.
 
 ## Próximos pasos sugeridos
-- Probar a mano en la consola los colores y los nombres con acentos.
-- Mergear la PR contra `dev`.
-- Preparar la release `v0.5`.
+- Mergear la PR de T-033 contra `dev` y probarla en Ubuntu.
+- Preparar la release.
 - Borrar las ramas ya integradas.

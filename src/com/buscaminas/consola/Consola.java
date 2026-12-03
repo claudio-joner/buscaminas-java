@@ -1,6 +1,7 @@
 package com.buscaminas.consola;
 
 import java.io.InputStream;
+import java.nio.charset.Charset;
 import java.util.Scanner;
 
 /**
@@ -51,11 +52,23 @@ public final class Consola {
         return entrada.nextLine().trim();
     }
 
+    /**
+     * En una terminal, lo tecleado llega en la codificación de la consola (en Windows suele ser 850),
+     * que no es la que Java usa por defecto. Con la entrada redirigida o en un IDE se usa la de Java.
+     */
+    private static Charset codificacion() {
+        String deConsola = System.getProperty("stdout.encoding");
+        if (System.console() == null || deConsola == null) {
+            return Charset.defaultCharset();
+        }
+        return Charset.forName(deConsola);
+    }
+
     private static Scanner teclado() {
         // Solo se crea otro Scanner si System.in se reemplazó (por ejemplo, en los tests).
         if (origen != System.in) {
             origen = System.in;
-            teclado = new Scanner(origen);
+            teclado = new Scanner(origen, codificacion());
             restoPendiente = false;
         }
         return teclado;

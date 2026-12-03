@@ -42,7 +42,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
    - `-` celda sin descubrir
    - un número: cantidad de minas en las 8 celdas vecinas
    - `*` mina
-   - las celdas descubiertas se pintan con el color del jugador que las abrió (usa colores ANSI)
+   - las celdas descubiertas se pintan con el color del jugador que las abrió (usa colores ANSI; si la terminal no puede mostrarlos, el tablero sale sin colores y quedan los puntajes)
 4. Ganas al descubrir todas las celdas sin mina. Pierdes si descubres una mina.
    - Contra la CPU: quien pisa una mina hace ganar al rival; con el tablero despejado gana quien abrió más celdas (puede haber empate).
    - Debajo del tablero se muestran los puntajes: las celdas que lleva abiertas cada jugador.
@@ -55,7 +55,7 @@ También se puede abrir como proyecto de IntelliJ IDEA y ejecutar `Main`.
 src/
 ├── Main.java
 └── com/buscaminas/
-    ├── consola/       Consola (entrada por teclado)
+    ├── consola/       Consola (entrada por teclado), Terminal (soporte de colores)
     ├── menu/          MenuPrincipal
     ├── juego/         Juego, Tablero, VistaTablero, Celda
     ├── jugadores/     Jugador, JugadorHumano, JugadorCPU, ColorJugador
