@@ -40,3 +40,67 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
 | T-033 | Hecha | Corregir en PowerShell que no se ven los colores (los códigos ANSI desarman el tablero) ni los acentos |
 | T-034 | Hecha | Cerrar la V1: actualizar las ramas locales, crear y subir la etiqueta `v1.0` y generar el `.jar` ejecutable |
+
+## Versión 2: base de datos
+
+| Tarea | Estado | Descripción |
+|-------|--------|-------------|
+| T-035 | Hecha | Planificar las versiones 2 a 5 y registrar sus tareas |
+| T-036 | Pendiente | Ordenar las ramas para mostrar la evolución del proyecto: crear `testing` y borrar las demás, previa confirmación (quedan `main`, `dev`, `testing` y `release/v1.0`) |
+| T-037 | Pendiente | Verificar el entorno: JDK 21, Maven en el PATH, PostgreSQL 18 y una herramienta para consultar la base (pgAdmin o `psql`) |
+| T-038 | Pendiente | Agregar al `pom.xml` el driver JDBC de PostgreSQL |
+| T-039 | Pendiente | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
+| T-040 | Pendiente | Crear la base de datos y un usuario propio para la aplicación |
+| T-041 | Pendiente | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
+| T-042 | Pendiente | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
+| T-043 | Pendiente | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
+| T-044 | Pendiente | CRUD de jugadores (crear, leer, actualizar y borrar) |
+| T-045 | Pendiente | CRUD de partidas |
+| T-046 | Pendiente | CRUD de celdas |
+| T-047 | Pendiente | Guardar y recuperar una partida completa usando transacciones |
+| T-048 | Pendiente | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
+| T-049 | Pendiente | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
+| T-050 | Pendiente | Manejar los errores de base de datos sin que se cierre el juego |
+| T-051 | Pendiente | Tests de la conexión y de los CRUD contra una base de pruebas |
+| T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
+| T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
+| T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
+
+## Versión 3: capas, Hibernate y JPA
+
+| Tarea | Estado | Descripción |
+|-------|--------|-------------|
+| T-055 | Pendiente | Definir las capas (presentación, lógica y datos) y los patrones que se van a usar, como DAO |
+| T-056 | Pendiente | Separar el juego en capas sin cambiar su comportamiento |
+| T-057 | Pendiente | Agregar Hibernate y sus dependencias, y configurarlo |
+| T-058 | Pendiente | Mapear las entidades y reemplazar los CRUD de JDBC por Hibernate |
+| T-059 | Pendiente | Pasar de la API propia de Hibernate a JPA |
+| T-060 | Pendiente | Tests de las capas y de la persistencia |
+| T-061 | Pendiente | Documentar y publicar `v3.0` |
+| T-062 | Pendiente | Preguntas teóricas y prácticas sobre la versión 3 |
+
+## Versión 4: front y back
+
+| Tarea | Estado | Descripción |
+|-------|--------|-------------|
+| T-063 | Pendiente | Elegir las tecnologías de back y front e instalar sus dependencias |
+| T-064 | Pendiente | Crear el back con una API REST para crear, jugar y recuperar partidas, sin exponer las minas ocultas |
+| T-065 | Pendiente | Validaciones, manejo de errores y documentación de la API |
+| T-066 | Pendiente | Crear el front: tablero, jugadores, puntajes y partidas guardadas |
+| T-067 | Pendiente | Conectar front y back |
+| T-068 | Pendiente | Tests de back y front |
+| T-069 | Pendiente | Documentar y publicar `v4.0` |
+| T-070 | Pendiente | Preguntas teóricas y prácticas sobre la versión 4 |
+
+## Versión 5: microservicios
+
+| Tarea | Estado | Descripción |
+|-------|--------|-------------|
+| T-071 | Pendiente | Estudiar microservicios y definir cómo dividir el sistema y qué patrones aplican |
+| T-072 | Pendiente | Instalar y configurar las herramientas (por ejemplo Docker) |
+| T-073 | Pendiente | Separar los servicios, cada uno con sus datos |
+| T-074 | Pendiente | Comunicación entre servicios, puerta de entrada (API Gateway) y configuración |
+| T-075 | Pendiente | Manejo de fallas, registros y seguridad |
+| T-076 | Pendiente | Tests de integración entre servicios |
+| T-077 | Pendiente | Documentar y publicar `v5.0` |
+| T-078 | Pendiente | Preguntas teóricas y prácticas sobre la versión 5 |
