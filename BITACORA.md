@@ -320,12 +320,27 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
   - En una ventana de PowerShell se ven los colores y "José Ñandú".
 - Sin probar: Ubuntu. No se genera un `.jar` ejecutable.
 
+### 47. Merges de la release v1.0
+- `release/v1.0` se mergeó en `main` (PR #29, `4eb7c38`) y en `dev` (PR #30, `4c0ba77`). Las dos ramas tienen el mismo contenido.
+- La etiqueta `v1.0` todavía no existe.
+
+### 48. T-034: cierre de la V1
+- Pedido del usuario: comandos para actualizar las ramas locales y crear la etiqueta `v1.0`, y cómo generar el `.jar`; todo como tarea nueva.
+- Rama `feature/T-034-publicar-v1`, creada desde `origin/dev`.
+- Prueba del `.jar` con `javac` y la herramienta `jar` del JDK 21, en una carpeta temporal: `java -jar` abre el menú y sale. No se probó una partida ni los colores desde el `.jar`.
+- El `pom.xml` no define la clase principal, así que el `.jar` de `mvn package` no se abriría con `java -jar`.
+
+### 49. T-034 hecha
+- El usuario actualizó `main` y `dev` (coinciden con `origin`) y creó y subió la etiqueta `v1.0`, sobre `4eb7c38`.
+- El usuario generó el `.jar` en `out/jar/Buscaminas.jar` y confirmó que funciona bien. El primer intento falló por ejecutar los comandos en la carpeta de arriba del repositorio.
+- El doble clic no sirve por ser un juego de consola. Se propuso un `Buscaminas.bat`; no se probó ni se agregó al proyecto.
+
 ## Estado actual
-- Rama actual: `release/v1.0`.
-- `origin/main` en `00eb88d`; la última etiqueta es `v0.4`.
-- T-001 a T-033 están hechas.
+- Rama actual: `feature/T-034-publicar-v1`.
+- `origin/main` en `4eb7c38`, con la etiqueta `v1.0`.
+- T-001 a T-034 están hechas.
 
 ## Próximos pasos sugeridos
-- Mergear las PR de la release contra `main` y `dev`, y etiquetar `v1.0`.
+- Subir la rama de T-034 y mergear su PR contra `dev`.
 - Probar en Ubuntu.
 - Borrar las ramas ya integradas.
