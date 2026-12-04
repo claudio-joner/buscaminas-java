@@ -39,3 +39,4 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-031 | Hecha | Pintar con el color del jugador las celdas que descubrió (requiere T-029) |
 | T-032 | Hecha | Mostrar un apartado con el resumen de puntos: cómo van los puntajes de los jugadores |
 | T-033 | Hecha | Corregir en PowerShell que no se ven los colores (los códigos ANSI desarman el tablero) ni los acentos |
+| T-034 | Hecha | Cerrar la V1: actualizar las ramas locales, crear y subir la etiqueta `v1.0` y generar el `.jar` ejecutable |
