@@ -335,12 +335,22 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - El usuario generó el `.jar` en `out/jar/Buscaminas.jar` y confirmó que funciona bien. El primer intento falló por ejecutar los comandos en la carpeta de arriba del repositorio.
 - El doble clic no sirve por ser un juego de consola. Se propuso un `Buscaminas.bat`; no se probó ni se agregó al proyecto.
 
+### 50. Merge de T-034 en `dev`
+- La PR #31 se mergeó en `main` (`8b0431c`) y la #32 llevó los mismos cambios a `dev` (`365a201`). Las dos ramas tienen el mismo contenido.
+
+### 51. Plan de versiones (T-035)
+- Pedido del usuario: V2 con base de datos (clase de conexión y CRUD, sin patrones), V3 en capas con Hibernate y después JPA, V4 con front y back, V5 con microservicios.
+- Desde ahora el usuario escribe el código; Claude explica qué hace.
+- Al terminar cada versión, preguntas teóricas y prácticas.
+- Se registraron las tareas T-035 en adelante. En el equipo hay PostgreSQL 18 corriendo.
+- Ramas: el usuario pidió dejar solo `main`, `testing`, `dev` y `release/v1.0`, y también dijo que todavía no se borra ninguna. No se borró nada.
+
 ## Estado actual
-- Rama actual: `feature/T-034-publicar-v1`.
-- `origin/main` en `4eb7c38`, con la etiqueta `v1.0`.
-- T-001 a T-034 están hechas.
+- Rama actual: `feature/T-035-planificar-versiones`, con cambios sin commit.
+- Última etiqueta: `v1.0`.
+- T-001 a T-035 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
-- Subir la rama de T-034 y mergear su PR contra `dev`.
-- Probar en Ubuntu.
-- Borrar las ramas ya integradas.
+- Revisar el plan y subirlo con una PR contra `dev`.
+- Confirmar el borrado de ramas (T-036).
+- Empezar la V2 por el entorno (T-037).
