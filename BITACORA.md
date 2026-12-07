@@ -357,19 +357,18 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Se creó `testing` desde `dev` (`88c16ba`) y se subió a `origin`.
 - Quedan `main`, `dev`, `testing` y `release/v1.0`.
 
-### 54. T-037 en curso: entorno
+### 54. T-037 hecha: entorno
 - JDK 21.0.10: bien (`java` y `javac`).
 - PostgreSQL 18.6: el servicio `postgresql-x64-18` está en ejecución (inicio automático) y el puerto 5432 responde.
 - `psql` y pgAdmin 4 están instalados, pero `psql` no está en el `PATH`: queda en `C:\Program Files\PostgreSQL\18\bin`.
 - Maven no está en el `PATH`. Hay uno incluido en IntelliJ (`plugins\maven\lib\maven3`).
-- Falta decidir cómo resolver el `PATH` de Maven y de `psql`.
+- Decisión del usuario: no tocar el `PATH`. Se usa Maven desde IntelliJ y `psql` con la ruta completa.
 
 ## Estado actual
-- Rama actual: `feature/T-036-ordenar-ramas`, con cambios sin commit.
+- Rama actual: `feature/T-036-ordenar-ramas`, con la PR contra `dev` por abrir.
 - Última etiqueta: `v1.0`.
-- T-001 a T-036 están hechas; T-037 está en curso y el resto pendiente.
+- T-001 a T-037 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
-- Subir esta rama con una PR contra `dev`.
-- Cerrar T-037: poner Maven y `psql` en el `PATH`.
+- Abrir la PR de esta rama contra `dev`.
 - Seguir con T-038 (driver JDBC), leyendo antes `Conceptos\bd.md`.
