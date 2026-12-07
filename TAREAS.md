@@ -46,8 +46,8 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | Tarea | Estado | Descripción |
 |-------|--------|-------------|
 | T-035 | Hecha | Planificar las versiones 2 a 5 y registrar sus tareas |
-| T-036 | Pendiente | Ordenar las ramas para mostrar la evolución del proyecto: crear `testing` y borrar las demás, previa confirmación (quedan `main`, `dev`, `testing` y `release/v1.0`) |
-| T-037 | Pendiente | Verificar el entorno: JDK 21, Maven en el PATH, PostgreSQL 18 y una herramienta para consultar la base (pgAdmin o `psql`) |
+| T-036 | Hecha | Ordenar las ramas para mostrar la evolución del proyecto: crear `testing` y borrar las demás, previa confirmación (quedan `main`, `dev`, `testing` y `release/v1.0`) |
+| T-037 | Hecha | Verificar el entorno: JDK 21, Maven en el PATH, PostgreSQL 18 y una herramienta para consultar la base (pgAdmin o `psql`) |
 | T-038 | Pendiente | Agregar al `pom.xml` el driver JDBC de PostgreSQL |
 | T-039 | Pendiente | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
 | T-040 | Pendiente | Crear la base de datos y un usuario propio para la aplicación |
