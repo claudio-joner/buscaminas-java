@@ -360,7 +360,7 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 ### 54. T-037 en curso: entorno
 - JDK 21.0.10: bien (`java` y `javac`).
 - PostgreSQL 18.6: el servicio `postgresql-x64-18` está en ejecución (inicio automático) y el puerto 5432 responde.
-- `psql` y pgAdmin 4 están instalados, pero `psql` no está en el `PATH`: queda en `C:\Program Files\PostgreSQL8in`.
+- `psql` y pgAdmin 4 están instalados, pero `psql` no está en el `PATH`: queda en `C:\Program Files\PostgreSQL\18\bin`.
 - Maven no está en el `PATH`. Hay uno incluido en IntelliJ (`plugins\maven\lib\maven3`).
 - Falta decidir cómo resolver el `PATH` de Maven y de `psql`.
 
