@@ -372,4 +372,4 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 ## Próximos pasos sugeridos
 - Subir esta rama con una PR contra `dev`.
 - Cerrar T-037: poner Maven y `psql` en el `PATH`.
-- Seguir con T-038 (driver JDBC), leyendo antes `Conceptosd.md`.
+- Seguir con T-038 (driver JDBC), leyendo antes `Conceptos\bd.md`.
