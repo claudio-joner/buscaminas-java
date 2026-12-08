@@ -345,12 +345,30 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Se registraron las tareas T-035 en adelante. En el equipo hay PostgreSQL 18 corriendo.
 - Ramas: el usuario pidió dejar solo `main`, `testing`, `dev` y `release/v1.0`, y también dijo que todavía no se borra ninguna. No se borró nada.
 
+## Sesión 2026-12-06
+
+### 52. Cierre de T-035 y carpeta de conceptos
+- La PR #33 (T-035) está mergeada en `dev` (`88c16ba`).
+- El usuario pidió teoría antes de escribir cada parte del código. Se creó `E:\Proyectos\JAVA\Conceptos`, fuera del repositorio, con un archivo por área: `bd.md` (completo para la V2), `herramientas.md`, y `back.md`, `front.md`, `deploy.md` y `microservicios.md` pendientes.
+
+### 53. T-036 hecha: ramas
+- Con la confirmación del usuario se comprobó que ninguna rama a borrar tenía commits sin mergear en `dev` ni en `main`.
+- Se borraron, locales y en `origin`: 8 ramas `feature/`, `test/T-017-tests-pendientes` y `release/v0.4`. También la `master` local.
+- Se creó `testing` desde `dev` (`88c16ba`) y se subió a `origin`.
+- Quedan `main`, `dev`, `testing` y `release/v1.0`.
+
+### 54. T-037 hecha: entorno
+- JDK 21.0.10: bien (`java` y `javac`).
+- PostgreSQL 18.6: el servicio `postgresql-x64-18` está en ejecución (inicio automático) y el puerto 5432 responde.
+- `psql` y pgAdmin 4 están instalados, pero `psql` no está en el `PATH`: queda en `C:\Program Files\PostgreSQL\18\bin`.
+- Maven no está en el `PATH`. Hay uno incluido en IntelliJ (`plugins\maven\lib\maven3`).
+- Decisión del usuario: no tocar el `PATH`. Se usa Maven desde IntelliJ y `psql` con la ruta completa.
+
 ## Estado actual
-- Rama actual: `feature/T-035-planificar-versiones`, con cambios sin commit.
+- Rama actual: `feature/T-036-ordenar-ramas`, con la PR contra `dev` por abrir.
 - Última etiqueta: `v1.0`.
-- T-001 a T-035 están hechas; el resto está pendiente.
+- T-001 a T-037 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
-- Revisar el plan y subirlo con una PR contra `dev`.
-- Confirmar el borrado de ramas (T-036).
-- Empezar la V2 por el entorno (T-037).
+- Abrir la PR de esta rama contra `dev`.
+- Seguir con T-038 (driver JDBC), leyendo antes `Conceptos\bd.md`.
