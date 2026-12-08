@@ -364,11 +364,25 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Maven no está en el `PATH`. Hay uno incluido en IntelliJ (`plugins\maven\lib\maven3`).
 - Decisión del usuario: no tocar el `PATH`. Se usa Maven desde IntelliJ y `psql` con la ruta completa.
 
+## Sesión 2026-12-08
+
+### 55. PR de T-036 y T-037
+- La PR #35 se había mergeado en `main` y no en `dev`. Se corrigió con la PR #36, mergeada en `dev` (`683a6c3`).
+
+### 56. T-038 hecha: driver JDBC
+- Rama `feature/T-038-driver-jdbc`. El usuario escribió los cambios del `pom.xml`: driver de PostgreSQL 42.7.15 con `scope` `runtime` y la versión en la propiedad `postgresql.version`.
+- Desde IntelliJ fallaban 2 tests con nombres acentuados porque corrían con `file.encoding=IBM850`; desde la terminal pasaban. Se fijó `-Dfile.encoding=UTF-8` en `surefire`.
+- El usuario ejecutó los 470 tests y pasan.
+- IntelliJ está abierto en la carpeta de arriba del repositorio; el proyecto se agregó con "Add as Maven Project".
+- Se agregó la tarea T-079 (limpiar archivos sobrantes).
+- En `Conceptos` se creó `generales.md` (dependencias de Maven, codificación y classpath).
+
 ## Estado actual
-- Rama actual: `feature/T-036-ordenar-ramas`, con la PR contra `dev` por abrir.
+- Rama actual: `feature/T-038-driver-jdbc`, con la PR contra `dev` por abrir.
 - Última etiqueta: `v1.0`.
-- T-001 a T-037 están hechas; el resto está pendiente.
+- T-001 a T-038 están hechas; el resto está pendiente, incluida T-079.
 
 ## Próximos pasos sugeridos
 - Abrir la PR de esta rama contra `dev`.
-- Seguir con T-038 (driver JDBC), leyendo antes `Conceptos\bd.md`.
+- Seguir con T-039 (modelo de datos), leyendo antes la sección 3 de `Conceptos\bd.md`.
+- Hacer T-079 antes de T-042.
