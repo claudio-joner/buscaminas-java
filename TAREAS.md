@@ -65,6 +65,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
 | T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
+| T-079 | Pendiente | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
 
 ## Versión 3: capas, Hibernate y JPA
 
