@@ -62,6 +62,104 @@ src/
     └── persistencia/  GestorPartidas
 ```
 
+## Documentación: diagramas
+
+Los diagramas están en [Mermaid](https://mermaid.js.org/): GitHub y IntelliJ los dibujan solos.
+
+### Diagrama de clases (versión 1.0)
+
+```mermaid
+classDiagram
+    direction LR
+
+    class MenuPrincipal
+    class GestorPartidas {
+        +guardar(Juego) boolean
+        +autoguardar(Juego) boolean
+        +recuperar() Juego
+        +recuperarAutoguardado() Juego
+        +borrarAutoguardado()
+    }
+    class Juego {
+        -boolean jugando
+        -int indiceTurnoActual
+        +iniciar()
+    }
+    class Tablero {
+        -int tamano
+        -int CANT_MINAS
+        -boolean minasPendientes
+        +descubrirCelda(fila, columna, color) ResultadoJugada
+        +posicionValida(fila, columna) boolean
+        +ganoJugador() boolean
+        +contarCeldasDescubiertas() int
+        +revelarMinas()
+        +vista() VistaTablero
+    }
+    class Celda {
+        -boolean mina
+        -int minasCercanas
+        -boolean descubierta
+        +tieneMina() boolean
+        +descubrir(color)
+    }
+    class VistaTablero {
+        <<interface>>
+        +filas() int
+        +columnas() int
+        +estaDescubierta(fila, columna) boolean
+        +minasCercanas(fila, columna) int
+    }
+    class Jugador {
+        <<abstract>>
+        -String nombre
+        -int celdasDescubiertas
+        +elegirCelda(VistaTablero)* int[]
+        +sumarCeldaDescubiertas()
+    }
+    class JugadorHumano
+    class JugadorCPU
+    class ColorJugador {
+        <<enumeration>>
+        ROJO
+        VERDE
+        AMARILLO
+        AZUL
+        MAGENTA
+        CIAN
+    }
+    class ResultadoJugada {
+        <<enumeration>>
+        INVALIDA
+        SEGURA
+        MINA
+    }
+    class Consola {
+        +leerEntero() int
+    }
+
+    MenuPrincipal --> Juego : crea y ejecuta
+    MenuPrincipal --> GestorPartidas : recupera
+    Juego --> GestorPartidas : guarda
+    Juego "1" *-- "1" Tablero
+    Juego "1" *-- "2..6" Jugador
+    Tablero "1" *-- "n x n" Celda
+    Tablero ..> VistaTablero : ofrece
+    Tablero ..> ResultadoJugada : devuelve
+    Jugador <|-- JugadorHumano
+    Jugador <|-- JugadorCPU
+    Jugador "1" --> "1" ColorJugador
+    Celda "0..*" --> "0..1" ColorJugador : descubierta con
+    Jugador ..> VistaTablero : elige con
+    MenuPrincipal ..> Consola
+    JugadorHumano ..> Consola
+```
+
+Notas:
+- `Juego`, `Tablero`, `Celda` y `Jugador` son `Serializable`: así se guardan hoy en `partida.dat` y `autoguardado.dat`.
+- `JugadorCPU` solo recibe `VistaTablero`, que no expone las minas ocultas.
+- En la versión 2 `Celda` y `Jugador` pasan a ser tablas (T-039).
+
 ## Flujo de ramas
 
 El proyecto sigue Git Flow:
