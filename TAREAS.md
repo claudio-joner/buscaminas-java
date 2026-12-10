@@ -51,7 +51,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-038 | Hecha | Agregar al `pom.xml` el driver JDBC de PostgreSQL |
 | T-039 | Hecha | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
 | T-040 | Hecha | Crear la base de datos y un usuario propio para la aplicación |
-| T-041 | Pendiente | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
+| T-041 | Hecha | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
 | T-042 | Pendiente | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
 | T-043 | Pendiente | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
 | T-044 | Pendiente | CRUD de jugadores (crear, leer, actualizar y borrar) |

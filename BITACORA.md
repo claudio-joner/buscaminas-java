@@ -394,11 +394,18 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Probó que la conexión funciona. Queda por revisar el `REVOKE CONNECT` de `buscaminas`, que hay que repetir porque la base se volvió a crear.
 - En `Conceptos/bd.md` se agregó la sección 4.1 (usuarios, permisos y conexión remota).
 
+### 60. T-041: script de tablas
+- La PR #38 (T-039 y T-040) está mergeada en `dev` (`6e499f4`).
+- Rama `feature/T-041-script-sql`, creada desde `origin/dev`.
+- A pedido del usuario, Claude escribió `sql/crear_tablas.sql` con las tablas `partida`, `jugador` y `celda`.
+- El usuario informó que creó las tablas. Claude no las revisó en la base.
+- Se evaluó dar a `celda` un `id` propio como clave primaria. Se deja para más adelante; queda la clave compuesta del DER.
+
 ## Estado actual
-- Rama actual: `feature/T-039-modelo-de-datos`.
+- Rama actual: `feature/T-041-script-sql`.
 - Última etiqueta: `v1.0`.
-- T-001 a T-040 están hechas; el resto está pendiente, incluida T-079.
+- T-001 a T-041 están hechas; el resto está pendiente, incluida T-079.
 
 ## Próximos pasos sugeridos
-- Seguir con T-041 (script SQL).
-- Hacer T-079 antes de T-042.
+- Hacer T-079 y después T-042 (configuración de la conexión).
+- Repetir el `REVOKE CONNECT` de la base `buscaminas`, si no se hizo.
