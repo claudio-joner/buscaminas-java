@@ -377,12 +377,28 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Se agregó la tarea T-079 (limpiar archivos sobrantes).
 - En `Conceptos` se creó `generales.md` (dependencias de Maven, codificación y classpath).
 
+### 57. PR #37 de T-038
+- La PR #37 (`feature/T-038-driver-jdbc`) está mergeada en `dev` (`485d34e`).
+
+## Sesión 2026-12-09
+
+### 58. Inicio de T-039
+- Rama `feature/T-039-modelo-de-datos`, creada desde `origin/dev` (`485d34e`).
+- Entidades que hoy guarda `Juego`: partida (turno y si se está jugando), jugadores (nombre, color, celdas descubiertas, humano o CPU) y celdas (mina, minas cercanas, descubierta, color de quien la abrió). Tamaño del tablero: `Tablero.FILAS`/`COLUMNAS` y 15 % de minas.
+
+## Sesión 2026-12-10
+
+### 59. DER y T-040: bases y usuarios
+- El DER se generó como imagen en `docs/der.png` (aprobado por el usuario). A pedido del usuario no va dentro del README.
+- El usuario creó desde pgAdmin las bases `buscaminas` (usuario `buscaminas_app`) y `buscaminas_dev` (usuario `buscaminas_dev`), y registró una conexión por usuario.
+- Probó que la conexión funciona. Queda por revisar el `REVOKE CONNECT` de `buscaminas`, que hay que repetir porque la base se volvió a crear.
+- En `Conceptos/bd.md` se agregó la sección 4.1 (usuarios, permisos y conexión remota).
+
 ## Estado actual
-- Rama actual: `feature/T-038-driver-jdbc`, con la PR contra `dev` por abrir.
+- Rama actual: `feature/T-039-modelo-de-datos`.
 - Última etiqueta: `v1.0`.
-- T-001 a T-038 están hechas; el resto está pendiente, incluida T-079.
+- T-001 a T-040 están hechas; el resto está pendiente, incluida T-079.
 
 ## Próximos pasos sugeridos
-- Abrir la PR de esta rama contra `dev`.
-- Seguir con T-039 (modelo de datos), leyendo antes la sección 3 de `Conceptos\bd.md`.
+- Seguir con T-041 (script SQL).
 - Hacer T-079 antes de T-042.
