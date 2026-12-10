@@ -41,3 +41,6 @@ target/
 *.dat
 *.dat.tmp
 *.test-bak
+
+### DB Properties ###
+db.properties

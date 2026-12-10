@@ -401,11 +401,21 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - El usuario informó que creó las tablas. Claude no las revisó en la base.
 - Se evaluó dar a `celda` un `id` propio como clave primaria. Se deja para más adelante; queda la clave compuesta del DER.
 
+### 61. T-079 hecha: limpieza
+- La PR #39 (T-041) está mergeada en `dev` (`a95b23f`).
+- El usuario borró los archivos sobrantes. La carpeta de arriba del repositorio solo contiene el repositorio.
+- Dentro del repositorio quedan `.idea` y un `partida.dat`, ambos ignorados por Git.
+
+### 62. T-042 hecha: configuración de la conexión
+- Rama `feature/T-042-configuracion-conexion`, creada desde `origin/dev`.
+- El usuario agregó `db.properties` al `.gitignore` y creó `db.properties` (local, base `buscaminas_dev`) y `db.properties.example` (versionado, con valores falsos). La lectura desde Java queda para T-043.
+- Se comprobó con `git check-ignore` que Git ignora `db.properties`.
+
 ## Estado actual
-- Rama actual: `feature/T-041-script-sql`.
+- Rama actual: `feature/T-042-configuracion-conexion`.
 - Última etiqueta: `v1.0`.
-- T-001 a T-041 están hechas; el resto está pendiente, incluida T-079.
+- T-001 a T-042 y T-079 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
-- Hacer T-079 y después T-042 (configuración de la conexión).
+- Hacer T-043 (clase `Conexion` con JDBC).
 - Repetir el `REVOKE CONNECT` de la base `buscaminas`, si no se hizo.

@@ -1,0 +1,3 @@
+db.url=jdbc:postgresql://localhost:5432/nombre_de_la_base
+db.user=tu_usuario
+db.password=tu_contraseña
