@@ -52,7 +52,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-039 | Hecha | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
 | T-040 | Hecha | Crear la base de datos y un usuario propio para la aplicación |
 | T-041 | Hecha | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
-| T-042 | Pendiente | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
+| T-042 | Hecha | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
 | T-043 | Pendiente | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
 | T-044 | Pendiente | CRUD de jugadores (crear, leer, actualizar y borrar) |
 | T-045 | Pendiente | CRUD de partidas |
@@ -65,7 +65,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
 | T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
-| T-079 | Pendiente | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
+| T-079 | Hecha | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
 
 ## Versión 3: capas, Hibernate y JPA
 
