@@ -411,11 +411,36 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - El usuario agregó `db.properties` al `.gitignore` y creó `db.properties` (local, base `buscaminas_dev`) y `db.properties.example` (versionado, con valores falsos). La lectura desde Java queda para T-043.
 - Se comprobó con `git check-ignore` que Git ignora `db.properties`.
 
+## Sesión 2026-12-15
+
+### 63. T-043 hecha: clase `Conexion`
+- La PR #40 (T-042) está mergeada en `dev` (`fb26675`).
+- Rama `feature/T-043-conexion`. A pedido del usuario, Claude escribió `src/com/buscaminas/persistencia/Conexion.java`: `Conexion.abrir()` lee `db.properties` y devuelve una `Connection` nueva, sin patrones.
+- Probado contra `buscaminas_dev` con una clase temporal: conecta y responde. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- Las tablas de `buscaminas_dev` tienen como dueño a `postgres` y el usuario `buscaminas_dev` no puede leer ni insertar. Falta cambiar el dueño antes de T-044. La base `buscaminas` no se revisó.
+- La teoría se agregó en `Conceptos/bd.md`, sección 5.
+
+### 64. Permisos de las tablas
+- El usuario no pudo ejecutar los `ALTER` (no entró con `postgres`) y pidió arreglarlo en todas las bases.
+- En `buscaminas_dev`, Claude borró `partida`, `jugador` y `celda` y las volvió a crear con `sql/crear_tablas.sql` como `buscaminas_dev`. Las tres quedaron a su nombre, con `SELECT`, `INSERT`, `UPDATE` y `DELETE`.
+- `buscaminas` es de `buscaminas_app`. Claude no tiene esa contraseña: falta que el usuario ejecute el mismo arreglo.
+
+### 65. T-044 hecha: CRUD de jugadores
+- A pedido del usuario, Claude escribió `persistencia/FilaJugador.java` y `persistencia/CrudJugador.java`.
+- Probado contra `buscaminas_dev` con una clase temporal (crear, leer, listar, actualizar, borrar, duplicado e id inexistente); la partida de prueba se borró. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 7.
+
+### 66. T-045 hecha: CRUD de partidas
+- A pedido del usuario, Claude escribió `persistencia/CrudPartida.java`, `FilaPartida.java` y `TipoPartida.java`.
+- Probado contra `buscaminas_dev` con una clase temporal (crear, leer, listar, actualizar, borrar en cascada, `CHECK` e id inexistente); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 7.
+
 ## Estado actual
-- Rama actual: `feature/T-042-configuracion-conexion`.
+- Rama actual: `feature/T-043-conexion`, con T-043, T-044 y T-045 sin commit.
 - Última etiqueta: `v1.0`.
-- T-001 a T-042 y T-079 están hechas; el resto está pendiente.
+- T-001 a T-045 y T-079 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
-- Hacer T-043 (clase `Conexion` con JDBC).
-- Repetir el `REVOKE CONNECT` de la base `buscaminas`, si no se hizo.
+- Las tablas de `buscaminas` ya son de `buscaminas_app` (lo comprobó el usuario): no hizo falta recrearlas.
+- Hacer T-046 (CRUD de celdas).
+- El `REVOKE CONNECT` de `buscaminas` está aplicado: el usuario comprobó que `buscaminas_dev` no puede conectarse.
