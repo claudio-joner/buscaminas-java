@@ -61,7 +61,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-048 | Hecha | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
 | T-049 | Hecha | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
 | T-050 | Hecha | Manejar los errores de base de datos sin que se cierre el juego |
-| T-051 | Pendiente | Tests de la conexión y de los CRUD contra una base de pruebas |
+| T-051 | Hecha | Tests de la conexión y de los CRUD contra una base de pruebas |
 | T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
 | T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |

@@ -1,0 +1,5 @@
+# Base para los tests de persistencia (T-051). Copiar a db-test.properties.
+# Los tests crean un esquema temporal y lo borran: el usuario necesita permiso CREATE en la base.
+db.url=jdbc:postgresql://localhost:5432/nombre_de_la_base_de_pruebas
+db.user=tu_usuario
+db.password=tu_contraseña
