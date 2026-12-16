@@ -469,12 +469,36 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - El usuario probó el juego e informó dos errores, registrados como T-080 (mensaje al recuperar) y T-081 (varias partidas guardadas). No se corrigieron todavía.
 - Sin decidir (T-081): una fila por partida, o guardado manual y autoguardado separados (requiere una columna nueva).
 
+## Sesión 2026-12-16
+
+### 73. Cierre de la V2
+- Pedido del usuario: hacer todas las tareas, cargar las PR y agregar comentarios hasta finalizar la v2.0. Claude escribió el código, creó las PR, las comentó y las mergeó desde el navegador. Commits y PR sin atribución.
+
+### 74. T-080 y T-050 (PR #45)
+- Los errores de base ya no muestran el detalle ni la URL; se ve con `-Dbuscaminas.detalle=true`.
+- La conexión espera como máximo 5 segundos y se rechaza una partida con el turno inválido.
+
+### 75. T-081 y T-049 (PR #46)
+- Decisión de Claude (estaba sin definir): guardado manual y autoguardado separados, unidos por la columna `codigo` con `UNIQUE (codigo, tipo)`.
+- Recuperar Partida lista las partidas y permite recuperar o borrar con confirmación.
+- `sql/migrar_v2_codigo.sql` se ejecutó en `buscaminas_dev`; las 2 partidas que había se conservaron. **En `buscaminas` no se ejecutó.**
+
+### 76. T-051 (PR #47)
+- Tests contra PostgreSQL en un esquema temporal, configurados en `db-test.properties` (fuera de Git). Sin ese archivo se saltan.
+- Se creó `db-test.properties` local con los datos de desarrollo.
+
+### 77. T-052 (PR #48)
+- README con instalación y ejecución. `maven-shade-plugin` genera un `.jar` con el driver.
+
+### 78. T-053 y T-054
+- Rama `release/v2.0`; `pom.xml` en la versión `2.0`. Se publica con PR a `main`, etiqueta `v2.0` y merge a `dev`.
+- Las preguntas de la V2 están en `Conceptos/preguntas-v2.md`. Falta que el usuario las responda.
+
 ## Estado actual
-- Rama actual: `feature/T-080-registrar-errores`, sin commit.
-- Última etiqueta: `v1.0`.
-- T-001 a T-048 y T-079 están hechas; el resto está pendiente.
+- Última etiqueta: `v2.0`.
+- T-001 a T-054 y T-079 a T-081 están hechas; la V3 (T-055 en adelante) está pendiente.
 
 ## Próximos pasos sugeridos
-- Las tablas de `buscaminas` ya son de `buscaminas_app` (lo comprobó el usuario): no hizo falta recrearlas.
-- Hacer T-080 y después T-081 junto con T-049 (listar, elegir y borrar partidas guardadas).
-- El `REVOKE CONNECT` de `buscaminas` está aplicado: el usuario comprobó que `buscaminas_dev` no puede conectarse.
+- Ejecutar `sql/migrar_v2_codigo.sql` en la base `buscaminas` como `buscaminas_app`: sin eso, la versión 2.0 no puede guardar en esa base.
+- Responder las preguntas de `Conceptos/preguntas-v2.md`.
+- Empezar la V3 por T-055.
