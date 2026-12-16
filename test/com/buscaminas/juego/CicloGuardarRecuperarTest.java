@@ -1,6 +1,7 @@
 package com.buscaminas.juego;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.Guardadas;
+import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.menu.MenuPrincipal;
@@ -22,7 +23,7 @@ import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Ciclo completo jugar - guardar - salir - recuperar - seguir jugando, con la entrada de consola simulada. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class CicloGuardarRecuperarTest {
 
     private InputStream entradaOriginal;
@@ -53,7 +54,7 @@ class CicloGuardarRecuperarTest {
         salida.reset();
 
         // Menu: recuperar la partida guardada. Luis descubre (1,4), guarda, sale de la partida y del programa.
-        teclear("2", "1", "1", "1", "4", "2", "3", "2", "3");
+        teclear("2", "1", "1", "1", "1", "4", "2", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         String texto = texto();
@@ -63,7 +64,7 @@ class CicloGuardarRecuperarTest {
         assertTrue(texto.indexOf("Turno del jugador 2") < texto.indexOf("MENU PARTIDA"),
                 "el turno se muestra antes del menú de partida");
 
-        Juego recuperado = new GestorPartidas().recuperar();
+        Juego recuperado = Guardadas.manual();
         assertNotNull(recuperado);
         assertTrue(celda(recuperado, 1, 3).estaDescubierta(), "jugada anterior al primer guardado");
         assertTrue(celda(recuperado, 1, 4).estaDescubierta(), "jugada posterior a recuperar");
@@ -81,7 +82,7 @@ class CicloGuardarRecuperarTest {
         teclear("1", "1", "3", "2", "1", "1", "4", "3", "2");
         original.iniciar();
 
-        Juego recuperado = new GestorPartidas().recuperar();
+        Juego recuperado = Guardadas.manual();
         assertNotNull(recuperado);
         assertTrue(celda(recuperado, 1, 3).estaDescubierta());
         assertFalse(celda(recuperado, 1, 4).estaDescubierta());
@@ -93,7 +94,7 @@ class CicloGuardarRecuperarTest {
         new GestorPartidas().guardar(nuevaPartida());
 
         // Recuperar, descubrir la mina (0,0) y salir del programa.
-        teclear("2", "1", "0", "0", "3");
+        teclear("2", "1", "1", "1", "0", "0", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("PERDISTE"));
@@ -114,7 +115,7 @@ class CicloGuardarRecuperarTest {
         }
         new GestorPartidas().guardar(casiGanado);
 
-        teclear("2", "1", "1", "3", "3");
+        teclear("2", "1", "1", "1", "1", "3", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("GANASTE"));

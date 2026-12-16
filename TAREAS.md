@@ -48,23 +48,26 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-035 | Hecha | Planificar las versiones 2 a 5 y registrar sus tareas |
 | T-036 | Hecha | Ordenar las ramas para mostrar la evolución del proyecto: crear `testing` y borrar las demás, previa confirmación (quedan `main`, `dev`, `testing` y `release/v1.0`) |
 | T-037 | Hecha | Verificar el entorno: JDK 21, Maven en el PATH, PostgreSQL 18 y una herramienta para consultar la base (pgAdmin o `psql`) |
-| T-038 | Pendiente | Agregar al `pom.xml` el driver JDBC de PostgreSQL |
-| T-039 | Pendiente | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
-| T-040 | Pendiente | Crear la base de datos y un usuario propio para la aplicación |
-| T-041 | Pendiente | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
-| T-042 | Pendiente | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
-| T-043 | Pendiente | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
-| T-044 | Pendiente | CRUD de jugadores (crear, leer, actualizar y borrar) |
-| T-045 | Pendiente | CRUD de partidas |
-| T-046 | Pendiente | CRUD de celdas |
-| T-047 | Pendiente | Guardar y recuperar una partida completa usando transacciones |
-| T-048 | Pendiente | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
-| T-049 | Pendiente | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
-| T-050 | Pendiente | Manejar los errores de base de datos sin que se cierre el juego |
-| T-051 | Pendiente | Tests de la conexión y de los CRUD contra una base de pruebas |
-| T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
-| T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
-| T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
+| T-038 | Hecha | Agregar al `pom.xml` el driver JDBC de PostgreSQL |
+| T-039 | Hecha | Diseñar el modelo de datos de una partida (partida, jugadores, celdas y turno) con su diagrama entidad-relación |
+| T-040 | Hecha | Crear la base de datos y un usuario propio para la aplicación |
+| T-041 | Hecha | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
+| T-042 | Hecha | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
+| T-043 | Hecha | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
+| T-044 | Hecha | CRUD de jugadores (crear, leer, actualizar y borrar) |
+| T-045 | Hecha | CRUD de partidas |
+| T-046 | Hecha | CRUD de celdas |
+| T-047 | Hecha | Guardar y recuperar una partida completa usando transacciones |
+| T-048 | Hecha | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
+| T-049 | Hecha | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
+| T-050 | Hecha | Manejar los errores de base de datos sin que se cierre el juego |
+| T-051 | Hecha | Tests de la conexión y de los CRUD contra una base de pruebas |
+| T-052 | Hecha | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
+| T-053 | Hecha | Publicar `v2.0`: release, etiqueta y merges |
+| T-054 | Hecha | Preguntas teóricas y prácticas sobre la versión 2 |
+| T-079 | Hecha | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
+| T-080 | Hecha | Error al recuperar: no mostrar el detalle técnico ni la URL de la base; mostrar solo "No se pudo recuperar la partida." (también cuando no hay ninguna guardada) |
+| T-081 | Hecha | Poder guardar y recuperar varias partidas, tanto con el guardado manual como con el autoguardado; hoy solo se conserva una de cada tipo (se relaciona con T-049) |
 
 ## Versión 3: capas, Hibernate y JPA
 

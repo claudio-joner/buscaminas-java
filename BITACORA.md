@@ -364,11 +364,141 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Maven no está en el `PATH`. Hay uno incluido en IntelliJ (`plugins\maven\lib\maven3`).
 - Decisión del usuario: no tocar el `PATH`. Se usa Maven desde IntelliJ y `psql` con la ruta completa.
 
+## Sesión 2026-12-08
+
+### 55. PR de T-036 y T-037
+- La PR #35 se había mergeado en `main` y no en `dev`. Se corrigió con la PR #36, mergeada en `dev` (`683a6c3`).
+
+### 56. T-038 hecha: driver JDBC
+- Rama `feature/T-038-driver-jdbc`. El usuario escribió los cambios del `pom.xml`: driver de PostgreSQL 42.7.15 con `scope` `runtime` y la versión en la propiedad `postgresql.version`.
+- Desde IntelliJ fallaban 2 tests con nombres acentuados porque corrían con `file.encoding=IBM850`; desde la terminal pasaban. Se fijó `-Dfile.encoding=UTF-8` en `surefire`.
+- El usuario ejecutó los 470 tests y pasan.
+- IntelliJ está abierto en la carpeta de arriba del repositorio; el proyecto se agregó con "Add as Maven Project".
+- Se agregó la tarea T-079 (limpiar archivos sobrantes).
+- En `Conceptos` se creó `generales.md` (dependencias de Maven, codificación y classpath).
+
+### 57. PR #37 de T-038
+- La PR #37 (`feature/T-038-driver-jdbc`) está mergeada en `dev` (`485d34e`).
+
+## Sesión 2026-12-09
+
+### 58. Inicio de T-039
+- Rama `feature/T-039-modelo-de-datos`, creada desde `origin/dev` (`485d34e`).
+- Entidades que hoy guarda `Juego`: partida (turno y si se está jugando), jugadores (nombre, color, celdas descubiertas, humano o CPU) y celdas (mina, minas cercanas, descubierta, color de quien la abrió). Tamaño del tablero: `Tablero.FILAS`/`COLUMNAS` y 15 % de minas.
+
+## Sesión 2026-12-10
+
+### 59. DER y T-040: bases y usuarios
+- El DER se generó como imagen en `docs/der.png` (aprobado por el usuario). A pedido del usuario no va dentro del README.
+- El usuario creó desde pgAdmin las bases `buscaminas` (usuario `buscaminas_app`) y `buscaminas_dev` (usuario `buscaminas_dev`), y registró una conexión por usuario.
+- Probó que la conexión funciona. Queda por revisar el `REVOKE CONNECT` de `buscaminas`, que hay que repetir porque la base se volvió a crear.
+- En `Conceptos/bd.md` se agregó la sección 4.1 (usuarios, permisos y conexión remota).
+
+### 60. T-041: script de tablas
+- La PR #38 (T-039 y T-040) está mergeada en `dev` (`6e499f4`).
+- Rama `feature/T-041-script-sql`, creada desde `origin/dev`.
+- A pedido del usuario, Claude escribió `sql/crear_tablas.sql` con las tablas `partida`, `jugador` y `celda`.
+- El usuario informó que creó las tablas. Claude no las revisó en la base.
+- Se evaluó dar a `celda` un `id` propio como clave primaria. Se deja para más adelante; queda la clave compuesta del DER.
+
+### 61. T-079 hecha: limpieza
+- La PR #39 (T-041) está mergeada en `dev` (`a95b23f`).
+- El usuario borró los archivos sobrantes. La carpeta de arriba del repositorio solo contiene el repositorio.
+- Dentro del repositorio quedan `.idea` y un `partida.dat`, ambos ignorados por Git.
+
+### 62. T-042 hecha: configuración de la conexión
+- Rama `feature/T-042-configuracion-conexion`, creada desde `origin/dev`.
+- El usuario agregó `db.properties` al `.gitignore` y creó `db.properties` (local, base `buscaminas_dev`) y `db.properties.example` (versionado, con valores falsos). La lectura desde Java queda para T-043.
+- Se comprobó con `git check-ignore` que Git ignora `db.properties`.
+
+## Sesión 2026-12-15
+
+### 63. T-043 hecha: clase `Conexion`
+- La PR #40 (T-042) está mergeada en `dev` (`fb26675`).
+- Rama `feature/T-043-conexion`. A pedido del usuario, Claude escribió `src/com/buscaminas/persistencia/Conexion.java`: `Conexion.abrir()` lee `db.properties` y devuelve una `Connection` nueva, sin patrones.
+- Probado contra `buscaminas_dev` con una clase temporal: conecta y responde. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- Las tablas de `buscaminas_dev` tienen como dueño a `postgres` y el usuario `buscaminas_dev` no puede leer ni insertar. Falta cambiar el dueño antes de T-044. La base `buscaminas` no se revisó.
+- La teoría se agregó en `Conceptos/bd.md`, sección 5.
+
+### 64. Permisos de las tablas
+- El usuario no pudo ejecutar los `ALTER` (no entró con `postgres`) y pidió arreglarlo en todas las bases.
+- En `buscaminas_dev`, Claude borró `partida`, `jugador` y `celda` y las volvió a crear con `sql/crear_tablas.sql` como `buscaminas_dev`. Las tres quedaron a su nombre, con `SELECT`, `INSERT`, `UPDATE` y `DELETE`.
+- `buscaminas` es de `buscaminas_app`. Claude no tiene esa contraseña: falta que el usuario ejecute el mismo arreglo.
+
+### 65. T-044 hecha: CRUD de jugadores
+- A pedido del usuario, Claude escribió `persistencia/FilaJugador.java` y `persistencia/CrudJugador.java`.
+- Probado contra `buscaminas_dev` con una clase temporal (crear, leer, listar, actualizar, borrar, duplicado e id inexistente); la partida de prueba se borró. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 7.
+
+### 66. T-045 hecha: CRUD de partidas
+- A pedido del usuario, Claude escribió `persistencia/CrudPartida.java`, `FilaPartida.java` y `TipoPartida.java`.
+- Probado contra `buscaminas_dev` con una clase temporal (crear, leer, listar, actualizar, borrar en cascada, `CHECK` e id inexistente); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 7.
+
+### 67. Pull request #41
+- La PR #41 (T-043 a T-045) está mergeada en `dev` (`407a20f`).
+
+### 68. T-046 hecha: CRUD de celdas
+- Rama `feature/T-046-crud-celdas`, creada desde `origin/dev`.
+- A pedido del usuario, Claude escribió `persistencia/CrudCelda.java` y `FilaCelda.java`; `crearTodas` inserta el tablero en un lote.
+- Probado contra `buscaminas_dev` con una clase temporal (CRUD, `jugador_id` nulo, lote de 400 celdas y lote con una repetida); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 7.
+
+### 69. Pull request #42
+- La PR #42 (T-046) está mergeada en `dev` (`5146760`).
+
+### 70. T-047 hecha: guardar y recuperar en la base
+- Rama `feature/T-047-guardar-partida`, creada desde `origin/dev`.
+- A pedido del usuario, Claude escribió `persistencia/GestorPartidasBD.java`: guarda y recupera el `Juego` completo, cada operación en una transacción.
+- Los CRUD suman métodos que reciben la `Connection`; `Tablero` suma `restaurar`, `getCelda` y `tieneMinasPendientes`.
+- El menú sigue usando los archivos `.dat` (T-048).
+- Probado contra `buscaminas_dev` con una clase temporal (ida y vuelta, reemplazo y `rollback`); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 8.
+
+### 71. T-048 hecha: el juego usa la base
+- La PR #43 (T-047) seguía abierta: la rama `feature/T-048-usar-base` se creó encima de `feature/T-047-guardar-partida`.
+- A pedido del usuario, Claude cambió `GestorPartidas` para guardar en la base a través de `Almacen` (`AlmacenBD`). Se mantiene una partida guardada y un autoguardado.
+- Los errores de base se informan y el juego sigue. Las partidas en `.dat` no se importan.
+- Tests: `AlmacenEnMemoria` y `AlmacenDePrueba` reemplazan el respaldo de archivos; no necesitan la base. `mvn clean test`: 470 tests, 0 fallos.
+- Probado con el programa real, con entrada redirigida: jugar, guardar, recuperar desde otro proceso y base inaccesible. Los datos de prueba se borraron.
+- La teoría se agregó en `Conceptos/bd.md`, sección 8.
+
+### 72. Errores informados por el usuario
+- La PR #44 (T-048) está mergeada en `dev`.
+- IntelliJ ejecutaba sin el driver (`No suitable driver`); el usuario cargó el proyecto como Maven y ahora guarda.
+- El usuario probó el juego e informó dos errores, registrados como T-080 (mensaje al recuperar) y T-081 (varias partidas guardadas). No se corrigieron todavía.
+- Sin decidir (T-081): una fila por partida, o guardado manual y autoguardado separados (requiere una columna nueva).
+
+## Sesión 2026-12-16
+
+### 73. Cierre de la V2
+- Pedido del usuario: hacer todas las tareas, cargar las PR y agregar comentarios hasta finalizar la v2.0. Claude escribió el código, creó las PR, las comentó y las mergeó desde el navegador. Commits y PR sin atribución.
+
+### 74. T-080 y T-050 (PR #45)
+- Los errores de base ya no muestran el detalle ni la URL; se ve con `-Dbuscaminas.detalle=true`.
+- La conexión espera como máximo 5 segundos y se rechaza una partida con el turno inválido.
+
+### 75. T-081 y T-049 (PR #46)
+- Decisión de Claude (estaba sin definir): guardado manual y autoguardado separados, unidos por la columna `codigo` con `UNIQUE (codigo, tipo)`.
+- Recuperar Partida lista las partidas y permite recuperar o borrar con confirmación.
+- `sql/migrar_v2_codigo.sql` se ejecutó en `buscaminas_dev`; las 2 partidas que había se conservaron. **En `buscaminas` no se ejecutó.**
+
+### 76. T-051 (PR #47)
+- Tests contra PostgreSQL en un esquema temporal, configurados en `db-test.properties` (fuera de Git). Sin ese archivo se saltan.
+- Se creó `db-test.properties` local con los datos de desarrollo.
+
+### 77. T-052 (PR #48)
+- README con instalación y ejecución. `maven-shade-plugin` genera un `.jar` con el driver.
+
+### 78. T-053 y T-054
+- Rama `release/v2.0`; `pom.xml` en la versión `2.0`. Se publica con PR a `main`, etiqueta `v2.0` y merge a `dev`.
+- Las preguntas de la V2 están en `Conceptos/preguntas-v2.md`. Falta que el usuario las responda.
+
 ## Estado actual
-- Rama actual: `feature/T-036-ordenar-ramas`, con la PR contra `dev` por abrir.
-- Última etiqueta: `v1.0`.
-- T-001 a T-037 están hechas; el resto está pendiente.
+- Última etiqueta: `v2.0`.
+- T-001 a T-054 y T-079 a T-081 están hechas; la V3 (T-055 en adelante) está pendiente.
 
 ## Próximos pasos sugeridos
-- Abrir la PR de esta rama contra `dev`.
-- Seguir con T-038 (driver JDBC), leyendo antes `Conceptos\bd.md`.
+- Ejecutar `sql/migrar_v2_codigo.sql` en la base `buscaminas` como `buscaminas_app`: sin eso, la versión 2.0 no puede guardar en esa base.
+- Responder las preguntas de `Conceptos/preguntas-v2.md`.
+- Empezar la V3 por T-055.

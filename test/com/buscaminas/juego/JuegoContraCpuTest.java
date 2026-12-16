@@ -1,6 +1,7 @@
 package com.buscaminas.juego;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.Guardadas;
+import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
@@ -21,7 +22,7 @@ import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** T-012: partidas Jugador vs CPU. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class JuegoContraCpuTest {
 
     private InputStream entradaOriginal;
@@ -108,7 +109,7 @@ class JuegoContraCpuTest {
     void seGuardaYRecuperaUnaPartidaContraLaCpu() {
         new GestorPartidas().guardar(partida(new JugadorCPU("CPU")));
 
-        Juego recuperado = new GestorPartidas().recuperar();
+        Juego recuperado = Guardadas.manual();
 
         assertInstanceOf(JugadorCPU.class, recuperado.getJugadores().get(1));
     }
