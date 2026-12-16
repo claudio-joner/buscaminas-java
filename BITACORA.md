@@ -444,12 +444,23 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Probado contra `buscaminas_dev` con una clase temporal (CRUD, `jugador_id` nulo, lote de 400 celdas y lote con una repetida); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
 - La teoría se agregó en `Conceptos/bd.md`, sección 7.
 
+### 69. Pull request #42
+- La PR #42 (T-046) está mergeada en `dev` (`5146760`).
+
+### 70. T-047 hecha: guardar y recuperar en la base
+- Rama `feature/T-047-guardar-partida`, creada desde `origin/dev`.
+- A pedido del usuario, Claude escribió `persistencia/GestorPartidasBD.java`: guarda y recupera el `Juego` completo, cada operación en una transacción.
+- Los CRUD suman métodos que reciben la `Connection`; `Tablero` suma `restaurar`, `getCelda` y `tieneMinasPendientes`.
+- El menú sigue usando los archivos `.dat` (T-048).
+- Probado contra `buscaminas_dev` con una clase temporal (ida y vuelta, reemplazo y `rollback`); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
+- La teoría se agregó en `Conceptos/bd.md`, sección 8.
+
 ## Estado actual
-- Rama actual: `feature/T-046-crud-celdas`, sin commit.
+- Rama actual: `feature/T-047-guardar-partida`, sin commit.
 - Última etiqueta: `v1.0`.
-- T-001 a T-046 y T-079 están hechas; el resto está pendiente.
+- T-001 a T-047 y T-079 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
 - Las tablas de `buscaminas` ya son de `buscaminas_app` (lo comprobó el usuario): no hizo falta recrearlas.
-- Hacer T-047 (guardar y recuperar una partida completa con transacciones).
+- Hacer T-048 (usar la base en el menú y en el autoguardado).
 - El `REVOKE CONNECT` de `buscaminas` está aplicado: el usuario comprobó que `buscaminas_dev` no puede conectarse.

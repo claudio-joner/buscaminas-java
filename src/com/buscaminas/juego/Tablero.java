@@ -39,6 +39,25 @@ public class Tablero implements Serializable {
         minasPendientes = true;
     }
 
+    /** Arma un tablero con celdas ya guardadas; la matriz tiene que ser cuadrada. */
+    public static Tablero restaurar(Celda[][] celdas, boolean minasPendientes){
+        Tablero restaurado = new Tablero(celdas.length);
+        for (int fila = 0; fila < celdas.length; fila++) {
+            System.arraycopy(celdas[fila], 0, restaurado.tablero[fila], 0, celdas.length);
+        }
+        restaurado.minasPendientes = minasPendientes;
+        return restaurado;
+    }
+
+    public Celda getCelda(int fila, int columna){
+        return tablero[fila][columna];
+    }
+
+    /** true si todavía no se hizo la primera jugada y no hay minas colocadas. */
+    public boolean tieneMinasPendientes(){
+        return minasPendientes;
+    }
+
     /** Cantidad de filas, igual a la de columnas. */
     public int getTamano(){
         return tablero.length;

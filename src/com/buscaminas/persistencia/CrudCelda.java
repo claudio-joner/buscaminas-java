@@ -29,15 +29,21 @@ public class CrudCelda {
 
     /** Inserta todas las celdas de una vez: o quedan todas o ninguna. */
     public void crearTodas(List<FilaCelda> celdas) throws IOException, SQLException {
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(INSERTAR)) {
+        try (Connection conexion = Conexion.abrir()) {
             conexion.setAutoCommit(false);
+            crearTodas(conexion, celdas);
+            conexion.commit(); // si algo falla antes, al cerrar no se guarda nada
+        }
+    }
+
+    /** Envía el lote dentro de la transacción de quien llama, sin confirmarla. */
+    void crearTodas(Connection conexion, List<FilaCelda> celdas) throws SQLException {
+        try (PreparedStatement consulta = conexion.prepareStatement(INSERTAR)) {
             for (FilaCelda celda : celdas) {
                 cargarParaInsertar(consulta, celda);
                 consulta.addBatch();
             }
             consulta.executeBatch();
-            conexion.commit(); // si algo falla antes, al cerrar no se guarda nada
         }
     }
 
@@ -57,9 +63,14 @@ public class CrudCelda {
 
     /** @return las celdas de la partida ordenadas por fila y columna. */
     public List<FilaCelda> listarPorPartida(int partidaId) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return listarPorPartida(conexion, partidaId);
+        }
+    }
+
+    List<FilaCelda> listarPorPartida(Connection conexion, int partidaId) throws SQLException {
         String sql = "SELECT " + COLUMNAS + " FROM celda WHERE partida_id = ? ORDER BY fila, columna";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
             consulta.setInt(1, partidaId);
             try (ResultSet filas = consulta.executeQuery()) {
                 List<FilaCelda> celdas = new ArrayList<>();
@@ -97,6 +108,13 @@ public class CrudCelda {
             consulta.setInt(2, fila);
             consulta.setInt(3, columna);
             return consulta.executeUpdate() == 1;
+        }
+    }
+
+    void borrarPorPartida(Connection conexion, int partidaId) throws SQLException {
+        try (PreparedStatement consulta = conexion.prepareStatement("DELETE FROM celda WHERE partida_id = ?")) {
+            consulta.setInt(1, partidaId);
+            consulta.executeUpdate();
         }
     }
 
