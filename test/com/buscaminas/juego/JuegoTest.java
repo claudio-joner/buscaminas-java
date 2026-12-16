@@ -1,6 +1,7 @@
 package com.buscaminas.juego;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.AlmacenDePrueba;
+import com.buscaminas.AlmacenEnMemoria;
 import com.buscaminas.jugadores.ColorJugador;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
@@ -11,19 +12,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** T-021: estado de Juego, rotación de turnos y fin de partida. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class JuegoTest {
 
     private InputStream entradaOriginal;
@@ -152,9 +150,10 @@ class JuegoTest {
     }
 
     @Test
-    void siFallaElGuardadoNoSeSaleDeLaPartida() throws IOException {
-        // Un directorio con el nombre del archivo impide escribirlo.
-        Files.createDirectory(Path.of("partida.dat"));
+    void siFallaElGuardadoNoSeSaleDeLaPartida() {
+        AlmacenEnMemoria almacen = new AlmacenEnMemoria();
+        almacen.fallar();
+        GestorPartidas.usarAlmacen(almacen);
 
         teclear("3", "1", "3", "2");
         juego.iniciar();

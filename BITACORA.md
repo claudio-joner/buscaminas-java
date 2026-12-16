@@ -455,12 +455,20 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Probado contra `buscaminas_dev` con una clase temporal (ida y vuelta, reemplazo y `rollback`); los datos de prueba se borraron. `mvn clean test`: 470 tests, 0 fallos. No se agregaron tests (T-051).
 - La teoría se agregó en `Conceptos/bd.md`, sección 8.
 
+### 71. T-048 hecha: el juego usa la base
+- La PR #43 (T-047) seguía abierta: la rama `feature/T-048-usar-base` se creó encima de `feature/T-047-guardar-partida`.
+- A pedido del usuario, Claude cambió `GestorPartidas` para guardar en la base a través de `Almacen` (`AlmacenBD`). Se mantiene una partida guardada y un autoguardado.
+- Los errores de base se informan y el juego sigue. Las partidas en `.dat` no se importan.
+- Tests: `AlmacenEnMemoria` y `AlmacenDePrueba` reemplazan el respaldo de archivos; no necesitan la base. `mvn clean test`: 470 tests, 0 fallos.
+- Probado con el programa real, con entrada redirigida: jugar, guardar, recuperar desde otro proceso y base inaccesible. Los datos de prueba se borraron.
+- La teoría se agregó en `Conceptos/bd.md`, sección 8.
+
 ## Estado actual
-- Rama actual: `feature/T-047-guardar-partida`, sin commit.
+- Rama actual: `feature/T-048-usar-base`, sin commit.
 - Última etiqueta: `v1.0`.
-- T-001 a T-047 y T-079 están hechas; el resto está pendiente.
+- T-001 a T-048 y T-079 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
 - Las tablas de `buscaminas` ya son de `buscaminas_app` (lo comprobó el usuario): no hizo falta recrearlas.
-- Hacer T-048 (usar la base en el menú y en el autoguardado).
+- Hacer T-049 (listar, elegir y borrar partidas guardadas).
 - El `REVOKE CONNECT` de `buscaminas` está aplicado: el usuario comprobó que `buscaminas_dev` no puede conectarse.

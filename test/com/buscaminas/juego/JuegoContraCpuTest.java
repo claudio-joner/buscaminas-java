@@ -1,6 +1,6 @@
 package com.buscaminas.juego;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
@@ -21,7 +21,7 @@ import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** T-012: partidas Jugador vs CPU. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class JuegoContraCpuTest {
 
     private InputStream entradaOriginal;

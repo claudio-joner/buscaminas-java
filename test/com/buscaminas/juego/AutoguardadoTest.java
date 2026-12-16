@@ -1,6 +1,6 @@
 package com.buscaminas.juego;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.menu.MenuPrincipal;
@@ -14,8 +14,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -24,7 +22,7 @@ import static com.buscaminas.juego.ConsolaSimulada.teclear;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** T-026: autoguardado después de cada jugada válida, con la entrada de consola simulada. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class AutoguardadoTest {
 
     private final GestorPartidas gestor = new GestorPartidas();
@@ -61,7 +59,6 @@ class AutoguardadoTest {
         assertEquals(0, recuperado.getIndiceTurnoActual());
         assertEquals(1, recuperado.getJugadores().get(0).getCeldasDescubiertas());
         assertEquals(1, recuperado.getJugadores().get(1).getCeldasDescubiertas());
-        assertFalse(Files.exists(Path.of("autoguardado.dat.tmp")));
     }
 
     @Test
