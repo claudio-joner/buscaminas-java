@@ -4,7 +4,8 @@ import com.buscaminas.juego.Juego;
 
 /**
  * Lo que el juego usa para guardar y recuperar partidas. Ningún error sale de acá:
- * se informa al jugador y el juego sigue.
+ * se informa al jugador, sin detalles técnicos, y el juego sigue.
+ * El detalle se ve ejecutando con {@code -Dbuscaminas.detalle=true}.
  */
 public class GestorPartidas {
 
@@ -26,7 +27,7 @@ public class GestorPartidas {
             System.out.println("Partida GUARDADA....");
             return true;
         } catch (Exception e) {
-            System.out.println("Error al guardar: " + e.getMessage());
+            detallar(e);
             return false;
         }
     }
@@ -41,7 +42,8 @@ public class GestorPartidas {
             almacen.guardar(juego, TipoPartida.AUTO);
             return true;
         } catch (Exception e) {
-            System.out.println("Error al autoguardar: " + e.getMessage());
+            System.out.println("No se pudo autoguardar la partida.");
+            detallar(e);
             return false;
         }
     }
@@ -80,7 +82,8 @@ public class GestorPartidas {
         try {
             almacen.borrar(TipoPartida.AUTO);
         } catch (Exception e) {
-            System.out.println("Error al borrar el autoguardado: " + e.getMessage());
+            System.out.println("No se pudo borrar el autoguardado.");
+            detallar(e);
         }
     }
 
@@ -96,12 +99,19 @@ public class GestorPartidas {
     private Juego leer(TipoPartida tipo){
         try {
             Juego juego = almacen.recuperar(tipo);
-            System.out.println(juego == null ? "No hay una partida guardada." : "Partida RECUPERADA...");
+            if (juego != null) {
+                System.out.println("Partida RECUPERADA...");
+            }
             return juego;
         } catch (Exception e) {
-            System.out.println("Error al recuperar partida." +
-                    "\nError: " + e.getMessage());
+            detallar(e);
             return null;
+        }
+    }
+
+    private void detallar(Exception e){
+        if (Boolean.getBoolean("buscaminas.detalle")) {
+            System.out.println("Detalle: " + e);
         }
     }
 }
