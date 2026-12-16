@@ -44,3 +44,4 @@ target/
 
 ### DB Properties ###
 db.properties
+db-test.properties
