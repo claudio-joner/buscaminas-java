@@ -7,7 +7,10 @@ CREATE TABLE partida (
     turno_actual     INTEGER     NOT NULL DEFAULT 0 CHECK (turno_actual >= 0),
     minas_pendientes BOOLEAN     NOT NULL DEFAULT TRUE,
     tipo             VARCHAR(10) NOT NULL CHECK (tipo IN ('MANUAL', 'AUTO')),
-    fecha_guardado   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
+    fecha_guardado   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- Identifica a la partida: comparten código su guardada a mano y su autoguardado.
+    codigo           VARCHAR(36) NOT NULL,
+    UNIQUE (codigo, tipo)
 );
 
 CREATE TABLE jugador (

@@ -23,21 +23,16 @@ public class GestorPartidasBD {
     private final CrudJugador jugadores = new CrudJugador();
     private final CrudCelda celdas = new CrudCelda();
 
-    /** Guarda el juego como una partida nueva. @return su id. */
-    public int guardar(Juego juego, TipoPartida tipo) throws IOException, SQLException {
-        return guardar(juego, tipo, 0);
-    }
-
     /**
-     * Guarda el juego sobre la partida indicada; si ya no existe, crea una nueva.
+     * Guarda el juego. Si esa partida ya estaba guardada con ese tipo, la reemplaza.
      *
-     * @return el id de la partida donde quedó guardado.
+     * @return el id de la fila donde quedó guardado.
      */
-    public int guardar(Juego juego, TipoPartida tipo, int partidaId) throws IOException, SQLException {
+    public int guardar(Juego juego, TipoPartida tipo) throws IOException, SQLException {
         try (Connection conexion = Conexion.abrir()) {
             conexion.setAutoCommit(false);
             try {
-                int id = guardarPartida(conexion, juego, tipo, partidaId);
+                int id = guardarPartida(conexion, juego, tipo);
                 Map<ColorJugador, Integer> idPorColor = guardarJugadores(conexion, juego, id);
                 guardarCeldas(conexion, juego.getTablero(), id, idPorColor);
                 conexion.commit();
@@ -77,15 +72,16 @@ public class GestorPartidasBD {
 
             Juego juego = new Juego(tablero, lista);
             juego.setIndiceTurnoActual(partida.turnoActual());
+            juego.setCodigo(partida.codigo());
             return juego;
         }
     }
 
-    private int guardarPartida(Connection conexion, Juego juego, TipoPartida tipo, int partidaId)
-            throws SQLException {
+    private int guardarPartida(Connection conexion, Juego juego, TipoPartida tipo) throws SQLException {
         Tablero tablero = juego.getTablero();
+        int partidaId = partidas.buscarId(conexion, juego.getCodigo(), tipo);
         FilaPartida fila = new FilaPartida(partidaId, tablero.getTamano(), juego.getIndiceTurnoActual(),
-                tablero.tieneMinasPendientes(), tipo, null);
+                tablero.tieneMinasPendientes(), tipo, null, juego.getCodigo());
 
         if (partidaId > 0 && partidas.actualizar(conexion, fila)) {
             // Se reemplazan los jugadores y las celdas anteriores.

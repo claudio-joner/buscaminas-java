@@ -8,6 +8,7 @@ import com.buscaminas.persistencia.GestorPartidas;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class Juego implements Serializable {
@@ -18,8 +19,8 @@ public class Juego implements Serializable {
     private boolean jugando ;
     private List<Jugador> jugadores;
     private int indiceTurnoActual;
-    /** Indica que el autoguardado que hay en disco es de esta partida. */
-    private transient boolean autoguardada;
+    /** Identifica a la partida entre las guardadas. */
+    private String codigo;
 
 
     //SETTERS and GETTERS
@@ -40,8 +41,15 @@ public class Juego implements Serializable {
         this.indiceTurnoActual = indiceTurnoActual;
     }
 
-    public void setAutoguardada(boolean autoguardada) {
-        this.autoguardada = autoguardada;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getCodigo() {
+        if (codigo == null) {
+            codigo = UUID.randomUUID().toString();
+        }
+        return codigo;
     }
 
     public List<Jugador> getJugadores() {
@@ -288,17 +296,12 @@ public class Juego implements Serializable {
     }
 
     private void autoguardar(){
-        if (new GestorPartidas().autoguardar(this)) {
-            autoguardada = true;
-        }
+        new GestorPartidas().autoguardar(this);
     }
 
     /** Borra el autoguardado de una partida terminada, sin tocar el de otra partida. */
     private void descartarAutoguardado(){
-        if (autoguardada) {
-            new GestorPartidas().borrarAutoguardado();
-            autoguardada = false;
-        }
+        new GestorPartidas().borrarAutoguardado(this);
     }
 
     /** Anota al jugador las celdas que abrió, incluidas las abiertas en cadena. */

@@ -1,10 +1,12 @@
 package com.buscaminas.juego;
 
+import com.buscaminas.Guardadas;
 import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.menu.MenuPrincipal;
 import com.buscaminas.persistencia.GestorPartidas;
+import com.buscaminas.persistencia.TipoPartida;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -51,7 +53,7 @@ class AutoguardadoTest {
         Juego juego = nuevaPartida();
         assertThrows(NoSuchElementException.class, juego::iniciar);
 
-        Juego recuperado = gestor.recuperarAutoguardado();
+        Juego recuperado = Guardadas.autoguardado();
 
         assertNotNull(recuperado);
         assertTrue(celda(recuperado, 1, 3).estaDescubierta());
@@ -66,7 +68,7 @@ class AutoguardadoTest {
         teclear("1", "1", "3", "3", "2");
         nuevaPartida().iniciar();
 
-        assertEquals(1, gestor.recuperarAutoguardado().getIndiceTurnoActual());
+        assertEquals(1, Guardadas.autoguardado().getIndiceTurnoActual());
     }
 
     @Test
@@ -75,7 +77,7 @@ class AutoguardadoTest {
         teclear("1", "8", "0", "3", "2");
         nuevaPartida().iniciar();
 
-        assertFalse(gestor.existeAutoguardado());
+        assertFalse(Guardadas.hayAutoguardado());
     }
 
     @Test
@@ -84,8 +86,8 @@ class AutoguardadoTest {
         teclear("1", "1", "3", "2", "1", "1", "4", "3", "2");
         nuevaPartida().iniciar();
 
-        assertFalse(celda(gestor.recuperar(), 1, 4).estaDescubierta());
-        assertTrue(celda(gestor.recuperarAutoguardado(), 1, 4).estaDescubierta());
+        assertFalse(celda(Guardadas.manual(), 1, 4).estaDescubierta());
+        assertTrue(celda(Guardadas.autoguardado(), 1, 4).estaDescubierta());
     }
 
     @Test
@@ -94,7 +96,7 @@ class AutoguardadoTest {
         nuevaPartida().iniciar();
 
         assertTrue(texto().contains("PERDISTE"));
-        assertFalse(gestor.existeAutoguardado());
+        assertFalse(Guardadas.hayAutoguardado());
     }
 
     @Test
@@ -104,7 +106,7 @@ class AutoguardadoTest {
         nuevaPartida().iniciar();
 
         assertTrue(texto().contains("GANASTE"));
-        assertFalse(gestor.existeAutoguardado());
+        assertFalse(Guardadas.hayAutoguardado());
     }
 
     @Test
@@ -112,9 +114,9 @@ class AutoguardadoTest {
         gestor.autoguardar(nuevaPartida());
 
         teclear("1", "0", "0");
-        gestor.recuperarAutoguardado().iniciar();
+        Guardadas.autoguardado().iniciar();
 
-        assertFalse(gestor.existeAutoguardado());
+        assertFalse(Guardadas.hayAutoguardado());
     }
 
     @Test
@@ -124,21 +126,22 @@ class AutoguardadoTest {
         teclear("1", "0", "0");
         nuevaPartida().iniciar();
 
-        assertTrue(gestor.existeAutoguardado());
+        assertTrue(Guardadas.hayAutoguardado());
     }
 
     @Test
-    void elMenuRecuperaElAutoguardadoSiNoHayPartidaGuardada() {
+    void elMenuListaElAutoguardadoYLoRecupera() {
         teclear("1", "1", "3", "3", "2");
         nuevaPartida().iniciar();
         salida.reset();
 
-        // Recuperar, salir de la partida y del programa.
-        teclear("2", "3", "2", "3");
+        // Recuperar la primera de la lista, salir de la partida y del programa.
+        teclear("2", "1", "1", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
+        assertTrue(texto().contains("1. Autoguardado | "));
+        assertTrue(texto().contains(" | 8x8 | Ana, Luis"));
         assertTrue(texto().contains("Turno del jugador 2"));
-        assertFalse(texto().contains("RECUPERAR PARTIDA"));
     }
 
     @Test
@@ -146,10 +149,10 @@ class AutoguardadoTest {
         guardarYSeguirJugando();
 
         // Recuperar el autoguardado: ya van dos jugadas, así que sigue el jugador 1.
-        teclear("2", "2", "3", "2", "3");
+        teclear("2", "1", "1", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
-        assertTrue(texto().contains("RECUPERAR PARTIDA"));
+        assertTrue(texto().contains("2. Guardada | "));
         assertTrue(texto().contains("Turno del jugador 1"));
         assertFalse(texto().contains("Turno del jugador 2"));
     }
@@ -159,7 +162,7 @@ class AutoguardadoTest {
         guardarYSeguirJugando();
 
         // Recuperar la partida guardada: solo tiene la primera jugada, así que sigue el jugador 2.
-        teclear("2", "1", "3", "2", "3");
+        teclear("2", "2", "1", "3", "2", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("Turno del jugador 2"));
@@ -170,12 +173,81 @@ class AutoguardadoTest {
     void sePuedeVolverSinRecuperarNada() {
         guardarYSeguirJugando();
 
-        // Recuperar, opción inexistente, volver y salir del programa.
-        teclear("2", "9", "3", "3");
+        // Recuperar, número inexistente, volver y salir del programa.
+        teclear("2", "9", "0", "3");
         new MenuPrincipal().iniciar();
 
         assertTrue(texto().contains("Opción inválida"));
         assertFalse(texto().contains("MENU PARTIDA"));
+        assertTrue(texto().contains("Adios"));
+    }
+
+    // ---- T-081 y T-049: varias partidas ----
+
+    @Test
+    void cadaPartidaConservaSuGuardadaYSuAutoguardado() {
+        guardarYSeguirJugando();
+        guardarYSeguirJugando();
+
+        assertEquals(2, Guardadas.cantidad(TipoPartida.MANUAL));
+        assertEquals(2, Guardadas.cantidad(TipoPartida.AUTO));
+    }
+
+    @Test
+    void volverAGuardarLaMismaPartidaLaReemplaza() {
+        // Guardar, jugar, guardar otra vez y salir.
+        teclear("2", "1", "1", "3", "2", "3", "2");
+        nuevaPartida().iniciar();
+
+        assertEquals(1, Guardadas.cantidad(TipoPartida.MANUAL));
+        assertTrue(celda(Guardadas.manual(), 1, 3).estaDescubierta());
+    }
+
+    @Test
+    void terminarUnaPartidaGuardadaBorraSoloSuAutoguardado() {
+        guardarYSeguirJugando();
+        guardarYSeguirJugando();
+
+        // Perder en la partida guardada más reciente.
+        teclear("1", "0", "0");
+        Guardadas.manual().iniciar();
+
+        assertEquals(1, Guardadas.cantidad(TipoPartida.AUTO));
+        assertEquals(2, Guardadas.cantidad(TipoPartida.MANUAL));
+    }
+
+    @Test
+    void sePuedeBorrarUnaPartidaDesdeElMenu() {
+        guardarYSeguirJugando();
+
+        // Elegir la segunda (la guardada), borrarla y confirmar; volver y salir.
+        teclear("2", "2", "2", "1", "0", "3");
+        new MenuPrincipal().iniciar();
+
+        assertTrue(texto().contains("Partida borrada."));
+        assertFalse(Guardadas.hayManual());
+        assertTrue(Guardadas.hayAutoguardado());
+    }
+
+    @Test
+    void sinConfirmacionNoSeBorra() {
+        guardarYSeguirJugando();
+
+        teclear("2", "2", "2", "2", "0", "3");
+        new MenuPrincipal().iniciar();
+
+        assertTrue(Guardadas.hayManual());
+    }
+
+    @Test
+    void alBorrarLaUltimaPartidaVuelveAlMenuPrincipal() {
+        teclear("1", "1", "3", "3", "2");
+        nuevaPartida().iniciar();
+
+        teclear("2", "1", "2", "1", "3");
+        new MenuPrincipal().iniciar();
+
+        assertFalse(Guardadas.hayAutoguardado());
         assertTrue(texto().contains("Adios"));
     }
 
