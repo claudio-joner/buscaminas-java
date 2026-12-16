@@ -70,6 +70,11 @@ public class GestorPartidasBD {
             Tablero tablero = armarTablero(partida, celdas.listarPorPartida(conexion, partidaId), colorPorId);
             conexion.commit();
 
+            // Datos cargados o cambiados a mano: mejor rechazarlos que fallar en medio de la partida.
+            if (partida.turnoActual() >= lista.size()) {
+                throw new SQLException("La partida " + partidaId + " no tiene al jugador del turno.");
+            }
+
             Juego juego = new Juego(tablero, lista);
             juego.setIndiceTurnoActual(partida.turnoActual());
             return juego;

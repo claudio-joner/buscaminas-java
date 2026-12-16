@@ -15,14 +15,18 @@ import java.util.Properties;
 public class Conexion {
 
     private static final String ARCHIVO = "db.properties";
+    /** Para que un servidor que no responde no deje el juego esperando. */
+    private static final String SEGUNDOS_PARA_CONECTAR = "5";
 
     /** Devuelve una conexión nueva. Quien la pide tiene que cerrarla. */
     public static Connection abrir() throws IOException, SQLException {
         Properties datos = leerConfiguracion();
-        return DriverManager.getConnection(
-                obtener(datos, "db.url"),
-                obtener(datos, "db.user"),
-                obtener(datos, "db.password"));
+        Properties acceso = new Properties();
+        acceso.setProperty("user", obtener(datos, "db.user"));
+        acceso.setProperty("password", obtener(datos, "db.password"));
+        acceso.setProperty("connectTimeout", SEGUNDOS_PARA_CONECTAR);
+        acceso.setProperty("loginTimeout", SEGUNDOS_PARA_CONECTAR);
+        return DriverManager.getConnection(obtener(datos, "db.url"), acceso);
     }
 
     private static Properties leerConfiguracion() throws IOException {

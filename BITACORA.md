@@ -463,12 +463,18 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Probado con el programa real, con entrada redirigida: jugar, guardar, recuperar desde otro proceso y base inaccesible. Los datos de prueba se borraron.
 - La teoría se agregó en `Conceptos/bd.md`, sección 8.
 
+### 72. Errores informados por el usuario
+- La PR #44 (T-048) está mergeada en `dev`.
+- IntelliJ ejecutaba sin el driver (`No suitable driver`); el usuario cargó el proyecto como Maven y ahora guarda.
+- El usuario probó el juego e informó dos errores, registrados como T-080 (mensaje al recuperar) y T-081 (varias partidas guardadas). No se corrigieron todavía.
+- Sin decidir (T-081): una fila por partida, o guardado manual y autoguardado separados (requiere una columna nueva).
+
 ## Estado actual
-- Rama actual: `feature/T-048-usar-base`, sin commit.
+- Rama actual: `feature/T-080-registrar-errores`, sin commit.
 - Última etiqueta: `v1.0`.
 - T-001 a T-048 y T-079 están hechas; el resto está pendiente.
 
 ## Próximos pasos sugeridos
 - Las tablas de `buscaminas` ya son de `buscaminas_app` (lo comprobó el usuario): no hizo falta recrearlas.
-- Hacer T-049 (listar, elegir y borrar partidas guardadas).
+- Hacer T-080 y después T-081 junto con T-049 (listar, elegir y borrar partidas guardadas).
 - El `REVOKE CONNECT` de `buscaminas` está aplicado: el usuario comprobó que `buscaminas_dev` no puede conectarse.

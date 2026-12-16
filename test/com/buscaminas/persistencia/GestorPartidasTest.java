@@ -7,6 +7,9 @@ import com.buscaminas.jugadores.JugadorHumano;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,5 +54,25 @@ class GestorPartidasTest {
         assertFalse(gestor.existePartidaGuardada());
         assertNull(gestor.recuperar());
         assertDoesNotThrow(gestor::borrarAutoguardado);
+    }
+
+    @Test
+    void losErroresNoMuestranDetalleTecnico() {
+        AlmacenEnMemoria almacen = new AlmacenEnMemoria();
+        almacen.fallar();
+        GestorPartidas.usarAlmacen(almacen);
+        Juego juego = new Juego(new ArrayList<>());
+        PrintStream original = System.out;
+        ByteArrayOutputStream salida = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(salida, true, StandardCharsets.UTF_8));
+        try {
+            gestor.guardar(juego);
+            gestor.autoguardar(juego);
+            gestor.recuperar();
+        } finally {
+            System.setOut(original);
+        }
+
+        assertFalse(salida.toString(StandardCharsets.UTF_8).contains("almacén no disponible"));
     }
 }
