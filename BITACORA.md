@@ -494,11 +494,17 @@ Tras `git fetch --prune`, todas las ramas locales y remotas están completamente
 - Rama `release/v2.0`; `pom.xml` en la versión `2.0`. Se publica con PR a `main`, etiqueta `v2.0` y merge a `dev`.
 - Las preguntas de la V2 están en `Conceptos/preguntas-v2.md`. Falta que el usuario las responda.
 
+### 79. Revisión de pendientes
+- La versión 2.0 está publicada (PR #49 y #50, etiqueta `v2.0`); `main` y `dev` tienen el mismo contenido.
+- Se registraron las tareas T-082 (limpiar ramas), T-083 (base `buscaminas`) y T-084 (responder las preguntas de la V2).
+- El usuario está leyendo el material para responder las preguntas. Las ramas las borra el usuario.
+
 ## Estado actual
 - Última etiqueta: `v2.0`.
-- T-001 a T-054 y T-079 a T-081 están hechas; la V3 (T-055 en adelante) está pendiente.
+- T-001 a T-054 y T-079 a T-081 están hechas. T-082 y T-083 están pendientes, T-084 en curso y la V3 (T-055 en adelante) pendiente.
 
 ## Próximos pasos sugeridos
-- Ejecutar `sql/migrar_v2_codigo.sql` en la base `buscaminas` como `buscaminas_app`: sin eso, la versión 2.0 no puede guardar en esa base.
-- Responder las preguntas de `Conceptos/preguntas-v2.md`.
+- Terminar T-084: responder las preguntas de `Conceptos/preguntas-v2.md`.
+- T-083: sin la migración, la versión 2.0 no puede guardar en la base `buscaminas`.
+- T-082: borrar las ramas integradas.
 - Empezar la V3 por T-055.
