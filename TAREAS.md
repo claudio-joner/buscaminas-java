@@ -57,7 +57,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-044 | Hecha | CRUD de jugadores (crear, leer, actualizar y borrar) |
 | T-045 | Hecha | CRUD de partidas |
 | T-046 | Hecha | CRUD de celdas |
-| T-047 | Pendiente | Guardar y recuperar una partida completa usando transacciones |
+| T-047 | Hecha | Guardar y recuperar una partida completa usando transacciones |
 | T-048 | Pendiente | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
 | T-049 | Pendiente | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
 | T-050 | Pendiente | Manejar los errores de base de datos sin que se cierre el juego |

@@ -20,10 +20,16 @@ public class CrudJugador {
 
     /** Inserta el jugador y devuelve el id que le asignó la base. La partida tiene que existir. */
     public int crear(FilaJugador jugador) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return crear(conexion, jugador);
+        }
+    }
+
+    /** Igual que {@link #crear(FilaJugador)}, dentro de una conexión que maneja quien llama. */
+    int crear(Connection conexion, FilaJugador jugador) throws SQLException {
         String sql = "INSERT INTO jugador (partida_id, orden, nombre, color, es_cpu, celdas_descubiertas) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             cargarDatos(consulta, jugador);
             consulta.executeUpdate();
             try (ResultSet claves = consulta.getGeneratedKeys()) {
@@ -47,9 +53,14 @@ public class CrudJugador {
 
     /** @return los jugadores de la partida en orden de turno; vacía si no hay ninguno. */
     public List<FilaJugador> listarPorPartida(int partidaId) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return listarPorPartida(conexion, partidaId);
+        }
+    }
+
+    List<FilaJugador> listarPorPartida(Connection conexion, int partidaId) throws SQLException {
         String sql = "SELECT " + COLUMNAS + " FROM jugador WHERE partida_id = ? ORDER BY orden";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
             consulta.setInt(1, partidaId);
             try (ResultSet filas = consulta.executeQuery()) {
                 List<FilaJugador> jugadores = new ArrayList<>();
@@ -80,6 +91,13 @@ public class CrudJugador {
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
             consulta.setInt(1, id);
             return consulta.executeUpdate() == 1;
+        }
+    }
+
+    void borrarPorPartida(Connection conexion, int partidaId) throws SQLException {
+        try (PreparedStatement consulta = conexion.prepareStatement("DELETE FROM jugador WHERE partida_id = ?")) {
+            consulta.setInt(1, partidaId);
+            consulta.executeUpdate();
         }
     }
 

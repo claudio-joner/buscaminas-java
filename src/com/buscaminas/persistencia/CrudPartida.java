@@ -18,10 +18,16 @@ public class CrudPartida {
 
     /** Inserta la partida y devuelve el id que le asignó la base. */
     public int crear(FilaPartida partida) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return crear(conexion, partida);
+        }
+    }
+
+    /** Igual que {@link #crear(FilaPartida)}, dentro de una conexión que maneja quien llama. */
+    int crear(Connection conexion, FilaPartida partida) throws SQLException {
         String sql = "INSERT INTO partida (tamano, turno_actual, minas_pendientes, tipo) "
                 + "VALUES (?, ?, ?, ?)";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             cargarDatos(consulta, partida);
             consulta.executeUpdate();
             try (ResultSet claves = consulta.getGeneratedKeys()) {
@@ -33,9 +39,14 @@ public class CrudPartida {
 
     /** @return la partida con ese id, o null si no existe. */
     public FilaPartida leer(int id) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return leer(conexion, id);
+        }
+    }
+
+    FilaPartida leer(Connection conexion, int id) throws SQLException {
         String sql = "SELECT " + COLUMNAS + " FROM partida WHERE id = ?";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
             consulta.setInt(1, id);
             try (ResultSet filas = consulta.executeQuery()) {
                 return filas.next() ? armar(filas) : null;
@@ -59,10 +70,15 @@ public class CrudPartida {
 
     /** Modifica la fila y renueva su fecha de guardado. @return false si no existe. */
     public boolean actualizar(FilaPartida partida) throws IOException, SQLException {
+        try (Connection conexion = Conexion.abrir()) {
+            return actualizar(conexion, partida);
+        }
+    }
+
+    boolean actualizar(Connection conexion, FilaPartida partida) throws SQLException {
         String sql = "UPDATE partida SET tamano = ?, turno_actual = ?, minas_pendientes = ?, tipo = ?, "
                 + "fecha_guardado = CURRENT_TIMESTAMP WHERE id = ?";
-        try (Connection conexion = Conexion.abrir();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
             cargarDatos(consulta, partida);
             consulta.setInt(5, partida.id());
             return consulta.executeUpdate() == 1;
