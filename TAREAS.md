@@ -62,7 +62,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-049 | Hecha | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
 | T-050 | Hecha | Manejar los errores de base de datos sin que se cierre el juego |
 | T-051 | Hecha | Tests de la conexión y de los CRUD contra una base de pruebas |
-| T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
+| T-052 | Hecha | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
 | T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
 | T-079 | Hecha | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
