@@ -238,7 +238,7 @@ public class Juego implements Serializable {
         }
     }
 
-    /** Guarda la partida en "partida.dat" y avisa si no se pudo. */
+    /** Guarda la partida y avisa si no se pudo. */
     private boolean guardar(){
         boolean guardada = new GestorPartidas().guardar(this);
         if (!guardada) {

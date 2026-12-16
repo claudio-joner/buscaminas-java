@@ -1,6 +1,6 @@
 package com.buscaminas.menu;
 
-import com.buscaminas.RespaldoDePartidas;
+import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.ColorJugador;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** T-023: opciones de los menús. */
-@ExtendWith(RespaldoDePartidas.class)
+@ExtendWith(AlmacenDePrueba.class)
 class MenuPrincipalTest {
 
     private InputStream entradaOriginal;

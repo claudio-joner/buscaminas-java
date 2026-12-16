@@ -2,75 +2,66 @@ package com.buscaminas.persistencia;
 
 import com.buscaminas.juego.Juego;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-
+/**
+ * Lo que el juego usa para guardar y recuperar partidas. Ningún error sale de acá:
+ * se informa al jugador y el juego sigue.
+ */
 public class GestorPartidas {
-    private static final String ARCHIVO = "partida.dat";
-    private static final String ARCHIVO_AUTOGUARDADO = "autoguardado.dat";
+
+    private static Almacen almacen = new AlmacenBD();
+
+    /** Cambia dónde se guarda. Lo usan los tests para no tocar la base. */
+    public static void usarAlmacen(Almacen nuevo) {
+        almacen = nuevo;
+    }
 
     /**
-     * Metodo encargado de guardar el estado completo de la partida (tablero, jugadores y turno)
-     * en un archivo usando serializacion.
-     *
-     * Convierte el objeto Tablero en bytes y lo almacena
-     * en el archivo "partida.dat" para poder recuperarlo luego.
+     * Guarda la partida completa (tablero, jugadores y turno).
      *
      * @return true si se pudo guardar.
      */
     public boolean guardar(Juego juego){
         try {
-            escribir(juego, ARCHIVO);
+            almacen.guardar(juego, TipoPartida.MANUAL);
             System.out.println("Partida GUARDADA....");
             return true;
         } catch (Exception e) {
-            System.out.println("Error al guardar: " + e);
+            System.out.println("Error al guardar: " + e.getMessage());
             return false;
         }
     }
 
     /**
-     * Guarda la partida en "autoguardado.dat", sin tocar "partida.dat". Solo muestra un mensaje si falla.
-     *
-     * Escribe primero en un archivo temporal y despues lo renombra, para que cerrar el programa
-     * en medio de la escritura no deje el autoguardado a medias.
+     * Guarda la partida como autoguardado, sin tocar la guardada a mano. Solo muestra un mensaje si falla.
      *
      * @return true si se pudo guardar.
      */
     public boolean autoguardar(Juego juego){
-        String temporal = ARCHIVO_AUTOGUARDADO + ".tmp";
         try {
-            escribir(juego, temporal);
-            Files.move(Path.of(temporal), Path.of(ARCHIVO_AUTOGUARDADO),
-                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            almacen.guardar(juego, TipoPartida.AUTO);
             return true;
         } catch (Exception e) {
-            System.out.println("Error al autoguardar: " + e);
+            System.out.println("Error al autoguardar: " + e.getMessage());
             return false;
         }
     }
 
     /**
-     * Recupera una partida guardada desde el archivo partida.dat.
+     * Recupera la partida guardada a mano.
      *
-     * @return juego recuperado o null si ocurre un error.
+     * @return juego recuperado, o null si no hay o si ocurre un error.
      */
     public Juego recuperar(){
-        return leer(ARCHIVO);
+        return leer(TipoPartida.MANUAL);
     }
 
     /**
-     * Recupera la partida del archivo autoguardado.dat.
+     * Recupera el autoguardado.
      *
-     * @return juego recuperado o null si ocurre un error.
+     * @return juego recuperado, o null si no hay o si ocurre un error.
      */
     public Juego recuperarAutoguardado(){
-        Juego juego = leer(ARCHIVO_AUTOGUARDADO);
+        Juego juego = leer(TipoPartida.AUTO);
         if (juego != null) {
             juego.setAutoguardada(true);
         }
@@ -78,36 +69,38 @@ public class GestorPartidas {
     }
 
     public boolean existePartidaGuardada(){
-        return Files.exists(Path.of(ARCHIVO));
+        return existe(TipoPartida.MANUAL);
     }
 
     public boolean existeAutoguardado(){
-        return Files.exists(Path.of(ARCHIVO_AUTOGUARDADO));
+        return existe(TipoPartida.AUTO);
     }
 
     public void borrarAutoguardado(){
         try {
-            Files.deleteIfExists(Path.of(ARCHIVO_AUTOGUARDADO));
+            almacen.borrar(TipoPartida.AUTO);
         } catch (Exception e) {
-            System.out.println("Error al borrar el autoguardado: " + e);
+            System.out.println("Error al borrar el autoguardado: " + e.getMessage());
         }
     }
 
-    private void escribir(Juego juego, String archivo) throws Exception {
-        try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(archivo))) {
-            salida.writeObject(juego);
+    /** Si no se puede consultar devuelve false; el error se informa al intentar recuperar. */
+    private boolean existe(TipoPartida tipo){
+        try {
+            return almacen.existe(tipo);
+        } catch (Exception e) {
+            return false;
         }
     }
 
-    private Juego leer(String archivo){
-        try (ObjectInputStream partidaGuardada = new ObjectInputStream(new FileInputStream(archivo))) {
-            Juego juegoGuardado = (Juego) partidaGuardada.readObject();
-            System.out.println("Partida RECUPERADA...");
-            return juegoGuardado;
-
+    private Juego leer(TipoPartida tipo){
+        try {
+            Juego juego = almacen.recuperar(tipo);
+            System.out.println(juego == null ? "No hay una partida guardada." : "Partida RECUPERADA...");
+            return juego;
         } catch (Exception e) {
-            System.out.println("Error al recuperar partida."+
-                    "\nError: " + e.toString());
+            System.out.println("Error al recuperar partida." +
+                    "\nError: " + e.getMessage());
             return null;
         }
     }
