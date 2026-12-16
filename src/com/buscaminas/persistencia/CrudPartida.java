@@ -1,0 +1,99 @@
+package com.buscaminas.persistencia;
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Alta, lectura, modificación y baja de la tabla {@code partida}. */
+public class CrudPartida {
+
+    private static final String COLUMNAS =
+            "id, tamano, turno_actual, minas_pendientes, tipo, fecha_guardado";
+
+    /** Inserta la partida y devuelve el id que le asignó la base. */
+    public int crear(FilaPartida partida) throws IOException, SQLException {
+        String sql = "INSERT INTO partida (tamano, turno_actual, minas_pendientes, tipo) "
+                + "VALUES (?, ?, ?, ?)";
+        try (Connection conexion = Conexion.abrir();
+             PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            cargarDatos(consulta, partida);
+            consulta.executeUpdate();
+            try (ResultSet claves = consulta.getGeneratedKeys()) {
+                claves.next();
+                return claves.getInt("id");
+            }
+        }
+    }
+
+    /** @return la partida con ese id, o null si no existe. */
+    public FilaPartida leer(int id) throws IOException, SQLException {
+        String sql = "SELECT " + COLUMNAS + " FROM partida WHERE id = ?";
+        try (Connection conexion = Conexion.abrir();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            try (ResultSet filas = consulta.executeQuery()) {
+                return filas.next() ? armar(filas) : null;
+            }
+        }
+    }
+
+    /** @return todas las partidas, de la guardada más recientemente a la más antigua. */
+    public List<FilaPartida> listar() throws IOException, SQLException {
+        String sql = "SELECT " + COLUMNAS + " FROM partida ORDER BY fecha_guardado DESC, id DESC";
+        try (Connection conexion = Conexion.abrir();
+             PreparedStatement consulta = conexion.prepareStatement(sql);
+             ResultSet filas = consulta.executeQuery()) {
+            List<FilaPartida> partidas = new ArrayList<>();
+            while (filas.next()) {
+                partidas.add(armar(filas));
+            }
+            return partidas;
+        }
+    }
+
+    /** Modifica la fila y renueva su fecha de guardado. @return false si no existe. */
+    public boolean actualizar(FilaPartida partida) throws IOException, SQLException {
+        String sql = "UPDATE partida SET tamano = ?, turno_actual = ?, minas_pendientes = ?, tipo = ?, "
+                + "fecha_guardado = CURRENT_TIMESTAMP WHERE id = ?";
+        try (Connection conexion = Conexion.abrir();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            cargarDatos(consulta, partida);
+            consulta.setInt(5, partida.id());
+            return consulta.executeUpdate() == 1;
+        }
+    }
+
+    /** Borra la partida con sus jugadores y celdas. @return false si no existe. */
+    public boolean borrar(int id) throws IOException, SQLException {
+        String sql = "DELETE FROM partida WHERE id = ?";
+        try (Connection conexion = Conexion.abrir();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            return consulta.executeUpdate() == 1;
+        }
+    }
+
+    /** Completa los parámetros 1 a 4, comunes a insertar y actualizar. */
+    private void cargarDatos(PreparedStatement consulta, FilaPartida partida) throws SQLException {
+        consulta.setInt(1, partida.tamano());
+        consulta.setInt(2, partida.turnoActual());
+        consulta.setBoolean(3, partida.minasPendientes());
+        consulta.setString(4, partida.tipo().name());
+    }
+
+    private FilaPartida armar(ResultSet fila) throws SQLException {
+        return new FilaPartida(
+                fila.getInt("id"),
+                fila.getInt("tamano"),
+                fila.getInt("turno_actual"),
+                fila.getBoolean("minas_pendientes"),
+                TipoPartida.valueOf(fila.getString("tipo")),
+                fila.getObject("fecha_guardado", LocalDateTime.class));
+    }
+}

@@ -53,9 +53,9 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-040 | Hecha | Crear la base de datos y un usuario propio para la aplicación |
 | T-041 | Hecha | Escribir el script SQL de creación de tablas, claves y restricciones, y guardarlo en el repositorio |
 | T-042 | Hecha | Configurar los datos de conexión en un archivo fuera de Git, con un ejemplo versionado |
-| T-043 | Pendiente | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
-| T-044 | Pendiente | CRUD de jugadores (crear, leer, actualizar y borrar) |
-| T-045 | Pendiente | CRUD de partidas |
+| T-043 | Hecha | Crear la clase `Conexion` con JDBC, sin patrones de diseño |
+| T-044 | Hecha | CRUD de jugadores (crear, leer, actualizar y borrar) |
+| T-045 | Hecha | CRUD de partidas |
 | T-046 | Pendiente | CRUD de celdas |
 | T-047 | Pendiente | Guardar y recuperar una partida completa usando transacciones |
 | T-048 | Pendiente | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
