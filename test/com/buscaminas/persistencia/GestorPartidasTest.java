@@ -2,6 +2,7 @@ package com.buscaminas.persistencia;
 
 import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.AlmacenEnMemoria;
+import com.buscaminas.Guardadas;
 import com.buscaminas.juego.Juego;
 import com.buscaminas.jugadores.JugadorHumano;
 import org.junit.jupiter.api.Test;
@@ -22,9 +23,8 @@ class GestorPartidasTest {
 
     @Test
     void recuperarDevuelveNullSiNoHayPartida() {
-        assertFalse(gestor.existePartidaGuardada());
-        assertNull(gestor.recuperar());
-        assertNull(gestor.recuperarAutoguardado());
+        assertTrue(gestor.listar().isEmpty());
+        assertNull(gestor.recuperar(1));
     }
 
     @Test
@@ -34,12 +34,12 @@ class GestorPartidasTest {
         juego.setIndiceTurnoActual(1);
         assertTrue(gestor.autoguardar(juego));
 
-        assertEquals(0, gestor.recuperar().getIndiceTurnoActual());
-        assertEquals(1, gestor.recuperarAutoguardado().getIndiceTurnoActual());
+        assertEquals(0, Guardadas.manual().getIndiceTurnoActual());
+        assertEquals(1, Guardadas.autoguardado().getIndiceTurnoActual());
 
-        gestor.borrarAutoguardado();
-        assertFalse(gestor.existeAutoguardado());
-        assertTrue(gestor.existePartidaGuardada());
+        gestor.borrarAutoguardado(juego);
+        assertFalse(Guardadas.hayAutoguardado());
+        assertTrue(Guardadas.hayManual());
     }
 
     @Test
@@ -51,9 +51,10 @@ class GestorPartidasTest {
 
         assertFalse(gestor.guardar(juego));
         assertFalse(gestor.autoguardar(juego));
-        assertFalse(gestor.existePartidaGuardada());
-        assertNull(gestor.recuperar());
-        assertDoesNotThrow(gestor::borrarAutoguardado);
+        assertNull(gestor.recuperar(1));
+        assertTrue(gestor.listar().isEmpty());
+        assertDoesNotThrow(() -> gestor.borrarAutoguardado(juego));
+        assertDoesNotThrow(() -> gestor.borrar(1));
     }
 
     @Test
@@ -68,7 +69,8 @@ class GestorPartidasTest {
         try {
             gestor.guardar(juego);
             gestor.autoguardar(juego);
-            gestor.recuperar();
+            gestor.recuperar(1);
+            gestor.listar();
         } finally {
             System.setOut(original);
         }

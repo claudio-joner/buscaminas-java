@@ -1,5 +1,6 @@
 package com.buscaminas.juego;
 
+import com.buscaminas.Guardadas;
 import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.AlmacenEnMemoria;
 import com.buscaminas.jugadores.ColorJugador;
@@ -126,7 +127,7 @@ class JuegoTest {
         teclear("3", "1");
         juego.iniciar();
 
-        assertTrue(new GestorPartidas().existePartidaGuardada());
+        assertTrue(Guardadas.hayManual());
         assertFalse(juego.getJugando());
     }
 
@@ -135,7 +136,7 @@ class JuegoTest {
         teclear("3", "2");
         juego.iniciar();
 
-        assertFalse(new GestorPartidas().existePartidaGuardada());
+        assertFalse(Guardadas.hayManual());
         assertFalse(juego.getJugando());
     }
 
@@ -219,7 +220,7 @@ class JuegoTest {
         tablero.descubrirCelda(0, 1, ColorJugador.CIAN);
         new GestorPartidas().guardar(juego);
 
-        Juego recuperado = new GestorPartidas().recuperar();
+        Juego recuperado = Guardadas.manual();
 
         assertEquals(ColorJugador.CIAN, TableroTestUtil.celdas(recuperado.getTablero())[0][1].getColor());
     }

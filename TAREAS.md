@@ -59,7 +59,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-046 | Hecha | CRUD de celdas |
 | T-047 | Hecha | Guardar y recuperar una partida completa usando transacciones |
 | T-048 | Hecha | Reemplazar `partida.dat` y `autoguardado.dat` por la base de datos en el menú y en el autoguardado |
-| T-049 | Pendiente | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
+| T-049 | Hecha | Listar las partidas guardadas, elegir cuál recuperar y poder borrarlas |
 | T-050 | Hecha | Manejar los errores de base de datos sin que se cierre el juego |
 | T-051 | Pendiente | Tests de la conexión y de los CRUD contra una base de pruebas |
 | T-052 | Pendiente | Actualizar el README con la instalación de la base y la ejecución, incluido el `.jar` con el driver |
@@ -67,7 +67,7 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
 | T-079 | Hecha | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
 | T-080 | Hecha | Error al recuperar: no mostrar el detalle técnico ni la URL de la base; mostrar solo "No se pudo recuperar la partida." (también cuando no hay ninguna guardada) |
-| T-081 | Pendiente | Poder guardar y recuperar varias partidas, tanto con el guardado manual como con el autoguardado; hoy solo se conserva una de cada tipo (se relaciona con T-049) |
+| T-081 | Hecha | Poder guardar y recuperar varias partidas, tanto con el guardado manual como con el autoguardado; hoy solo se conserva una de cada tipo (se relaciona con T-049) |
 
 ## Versión 3: capas, Hibernate y JPA
 

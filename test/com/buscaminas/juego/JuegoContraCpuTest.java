@@ -1,5 +1,6 @@
 package com.buscaminas.juego;
 
+import com.buscaminas.Guardadas;
 import com.buscaminas.AlmacenDePrueba;
 import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
@@ -108,7 +109,7 @@ class JuegoContraCpuTest {
     void seGuardaYRecuperaUnaPartidaContraLaCpu() {
         new GestorPartidas().guardar(partida(new JugadorCPU("CPU")));
 
-        Juego recuperado = new GestorPartidas().recuperar();
+        Juego recuperado = Guardadas.manual();
 
         assertInstanceOf(JugadorCPU.class, recuperado.getJugadores().get(1));
     }

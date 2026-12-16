@@ -4,43 +4,46 @@ import com.buscaminas.juego.Juego;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Guarda las partidas en la base: una fila de tipo MANUAL y otra de tipo AUTO. */
+/** Guarda las partidas en la base: una fila por partida y tipo (MANUAL o AUTO). */
 public class AlmacenBD implements Almacen {
 
     private final GestorPartidasBD gestor = new GestorPartidasBD();
     private final CrudPartida partidas = new CrudPartida();
+    private final CrudJugador jugadores = new CrudJugador();
 
     @Override
     public void guardar(Juego juego, TipoPartida tipo) throws IOException, SQLException {
-        gestor.guardar(juego, tipo, buscarId(tipo));
+        gestor.guardar(juego, tipo);
     }
 
     @Override
-    public Juego recuperar(TipoPartida tipo) throws IOException, SQLException {
-        int id = buscarId(tipo);
-        return id == 0 ? null : gestor.recuperar(id);
-    }
-
-    @Override
-    public boolean existe(TipoPartida tipo) throws IOException, SQLException {
-        return buscarId(tipo) != 0;
-    }
-
-    @Override
-    public void borrar(TipoPartida tipo) throws IOException, SQLException {
-        int id = buscarId(tipo);
-        if (id != 0) {
-            partidas.borrar(id);
+    public List<PartidaGuardada> listar() throws IOException, SQLException {
+        List<PartidaGuardada> lista = new ArrayList<>();
+        for (FilaPartida partida : partidas.listar()) {
+            List<String> nombres = jugadores.listarPorPartida(partida.id()).stream()
+                    .map(FilaJugador::nombre)
+                    .toList();
+            lista.add(new PartidaGuardada(partida.id(), partida.tipo(), partida.fechaGuardado(),
+                    partida.tamano(), nombres));
         }
+        return lista;
     }
 
-    /** @return el id de la partida más reciente de ese tipo, o 0 si no hay. */
-    private int buscarId(TipoPartida tipo) throws IOException, SQLException {
-        return partidas.listar().stream()
-                .filter(p -> p.tipo() == tipo)
-                .mapToInt(FilaPartida::id)
-                .findFirst()
-                .orElse(0);
+    @Override
+    public Juego recuperar(int id) throws IOException, SQLException {
+        return gestor.recuperar(id);
+    }
+
+    @Override
+    public boolean borrar(int id) throws IOException, SQLException {
+        return partidas.borrar(id);
+    }
+
+    @Override
+    public void borrar(String codigo, TipoPartida tipo) throws IOException, SQLException {
+        partidas.borrar(codigo, tipo);
     }
 }

@@ -8,13 +8,17 @@ import com.buscaminas.jugadores.Jugador;
 import com.buscaminas.jugadores.JugadorCPU;
 import com.buscaminas.jugadores.JugadorHumano;
 import com.buscaminas.persistencia.GestorPartidas;
+import com.buscaminas.persistencia.PartidaGuardada;
+import com.buscaminas.persistencia.TipoPartida;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MenuPrincipal {
     private static final int LARGO_MAXIMO_NOMBRE = 15;
     private static final String NOMBRE_CPU = "CPU";
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public void iniciar(){
         int opcion;
@@ -48,48 +52,77 @@ public class MenuPrincipal {
 
     }
 
-    /** Carga la partida guardada o el autoguardado; si están los dos, pregunta cuál. */
+    /** Muestra las partidas guardadas para recuperar o borrar una. */
     private void recuperarPartida() {
         GestorPartidas gestor = new GestorPartidas();
+        List<PartidaGuardada> partidas = gestor.listar();
 
-        if (!gestor.existeAutoguardado()) {
-            continuar(gestor.recuperar());
-        } else if (!gestor.existePartidaGuardada()) {
-            continuar(gestor.recuperarAutoguardado());
-        } else {
-            menuRecuperarPartida(gestor);
+        if (partidas.isEmpty()) {
+            System.out.println("No se pudo recuperar la partida.");
+            return;
+        }
+
+        while (!partidas.isEmpty()) {
+            System.out.println("\n--- PARTIDAS GUARDADAS ---");
+            for (int i = 0; i < partidas.size(); i++) {
+                System.out.println((i + 1) + ". " + describir(partidas.get(i)));
+            }
+            System.out.println("Número de partida (0 para volver): ");
+
+            int numero = Consola.leerEntero();
+            if (numero == 0) {
+                return;
+            }
+            if (numero < 1 || numero > partidas.size()) {
+                System.out.println("Opción inválida");
+                continue;
+            }
+
+            if (menuPartidaElegida(gestor, partidas.get(numero - 1))) {
+                return;
+            }
+            partidas = gestor.listar();
         }
     }
 
-    private void menuRecuperarPartida(GestorPartidas gestor) {
-        String mensajeRecuperarPartida = "\n--- RECUPERAR PARTIDA ---" +
-                "\n1. Partida guardada" +
-                "\n2. Autoguardado (última jugada)" +
+    /** @return true si se jugó la partida y hay que volver al menú principal. */
+    private boolean menuPartidaElegida(GestorPartidas gestor, PartidaGuardada partida) {
+        String mensaje = "\n" + describir(partida) +
+                "\n1. Recuperar" +
+                "\n2. Borrar" +
                 "\n3. Volver" +
                 "\nSelecione una opción";
-        int opcion;
 
-        do {
-            System.out.println(mensajeRecuperarPartida);
+        while (true) {
+            System.out.println(mensaje);
 
-            opcion = Consola.leerEntero();
-
-            switch (opcion){
+            switch (Consola.leerEntero()) {
                 case 1:
-                    continuar(gestor.recuperar());
-                    return;
+                    continuar(gestor.recuperar(partida.id()));
+                    return true;
                 case 2:
-                    continuar(gestor.recuperarAutoguardado());
-                    return;
-
+                    confirmarBorrado(gestor, partida);
+                    return false;
                 case 3:
-                    return;
-
+                    return false;
                 default:
                     System.out.println("Opción inválida");
             }
+        }
+    }
 
-        }while (opcion != 3);
+    private void confirmarBorrado(GestorPartidas gestor, PartidaGuardada partida) {
+        System.out.println("¿Borrar esta partida? No se puede deshacer.\n1. Sí\n2. No");
+        if (Consola.leerEntero() == 1) {
+            gestor.borrar(partida.id());
+        }
+    }
+
+    private String describir(PartidaGuardada partida) {
+        String tipo = partida.tipo() == TipoPartida.AUTO ? "Autoguardado" : "Guardada";
+        return tipo + " | " + partida.fecha().format(FORMATO_FECHA)
+                + " | " + partida.tamano() + "x" + partida.tamano()
+                + " | " + String.join(", ", partida.jugadores());
     }
 
     private void continuar(Juego juego) {
