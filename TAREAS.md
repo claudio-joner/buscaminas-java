@@ -66,6 +66,8 @@ Estados: `Pendiente`, `En curso`, `Hecha`
 | T-053 | Pendiente | Publicar `v2.0`: release, etiqueta y merges |
 | T-054 | Pendiente | Preguntas teóricas y prácticas sobre la versión 2 |
 | T-079 | Hecha | Abrir en IntelliJ la carpeta del repositorio y borrar, si no son indispensables, los archivos `partida.dat` y `autoguardado.dat` y el directorio `.idea` sobrantes (antes de T-042) |
+| T-080 | Pendiente | Error al recuperar: no mostrar el detalle técnico ni la URL de la base; mostrar solo "No se pudo recuperar la partida." (también cuando no hay ninguna guardada) |
+| T-081 | Pendiente | Poder guardar y recuperar varias partidas, tanto con el guardado manual como con el autoguardado; hoy solo se conserva una de cada tipo (se relaciona con T-049) |
 
 ## Versión 3: capas, Hibernate y JPA
 
